@@ -17,8 +17,8 @@
         userinfoEndpoint: 'https://clerk.ducklingos.me/oauth/userinfo',
         revocationEndpoint: 'https://clerk.ducklingos.me/oauth/token/revoke',
         accountPortalUrl: 'https://accounts.ducklingos.me',
-        clientId: '0QlogjXqwl6Aygp5',
-        scopes: 'openid profile email offline_access',
+        clientId: '0QIogjXqwl6Aygp5',
+        scopes: 'profile email offline_access',
         // Optional: Trage hier deine deployte Cloudflare Worker URL ein (z.B. 'https://jlpt-duckling-sync.dein-account.workers.dev')
         // Kann auch jederzeit direkt im Duckling-Account-Modal in der App gesetzt werden.
         syncApiUrl: ''
@@ -69,7 +69,11 @@
     // HELFER: CONFIG, DEVICE ID, PKCE, BASE64URL
     // =========================================================================
     function getConfig() {
-        const savedClientId = (localStorage.getItem(STORAGE_KEYS.CLIENT_ID_OVERRIDE) || '').trim();
+        let savedClientId = (localStorage.getItem(STORAGE_KEYS.CLIENT_ID_OVERRIDE) || '').trim();
+        if (savedClientId === '0QlogjXqwl6Aygp5') {
+            localStorage.removeItem(STORAGE_KEYS.CLIENT_ID_OVERRIDE);
+            savedClientId = '';
+        }
         const savedSyncUrl = (localStorage.getItem(STORAGE_KEYS.SYNC_API_URL) || '').trim();
         return {
             ...DEFAULT_CONFIG,

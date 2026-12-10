@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jlpt-study-v14';
+const CACHE_NAME = 'jlpt-study-v15';
 const ASSETS = [
     './',
     './index.html',

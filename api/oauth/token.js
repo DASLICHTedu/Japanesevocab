@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
     }
 
     const issuer = (process.env.CLERK_ISSUER || 'https://clerk.ducklingos.me').replace(/\/+$/, '');
-    const clientId = body.client_id || process.env.CLERK_CLIENT_ID || '0QlogjXqwl6Aygp5';
+    const clientId = body.client_id || process.env.CLERK_CLIENT_ID || '0QIogjXqwl6Aygp5';
     const clientSecret = process.env.CLERK_CLIENT_SECRET || '';
 
     const params = new URLSearchParams();
