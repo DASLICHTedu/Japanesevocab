@@ -1,7 +1,9 @@
-const CACHE_NAME = 'jlpt-study-v15';
+const CACHE_NAME = 'jlpt-study-v16';
 const ASSETS = [
     './',
     './index.html',
+    './adaptive-learning.js',
+    './listening-module.js',
     './duckling-auth-sync.js',
     './App.css',
     './Vocab.json',

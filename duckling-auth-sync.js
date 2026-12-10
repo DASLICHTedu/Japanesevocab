@@ -39,6 +39,7 @@
     // Alle Lernfortschritts- & Einstellungs-Keys der App, die komplett synchronisiert werden
     const PROGRESS_KEYS = [
         'userStats',
+        'adaptiveLearningData',
         'pathProgress',
         'userXP',
         'streakCount',
@@ -557,6 +558,20 @@
             mergedData.userStats = mergeUserStats(loc.userStats, rem.userStats);
         }
 
+        // 1b. adaptiveLearningData (Schwächen, Fehler-Queue, Themen-Trefferquoten, JLPT-Reife)
+        if (loc.adaptiveLearningData || rem.adaptiveLearningData) {
+            if (window.AdaptiveLearning && typeof window.AdaptiveLearning.mergeAdaptiveDataStrings === 'function') {
+                mergedData.adaptiveLearningData = window.AdaptiveLearning.mergeAdaptiveDataStrings(
+                    loc.adaptiveLearningData,
+                    rem.adaptiveLearningData
+                );
+            } else {
+                mergedData.adaptiveLearningData = remNewer
+                    ? (rem.adaptiveLearningData || loc.adaptiveLearningData)
+                    : (loc.adaptiveLearningData || rem.adaptiveLearningData);
+            }
+        }
+
         // 2. pathProgress (Union aller abgeschlossenen Knoten)
         const pathA = safeJsonParse(loc.pathProgress, []);
         const pathB = safeJsonParse(rem.pathProgress, []);
@@ -646,6 +661,12 @@
             // App-UI & In-Memory-Daten live aktualisieren
             if (typeof window.loadUserStats === 'function') {
                 try { window.loadUserStats(); } catch (e) {}
+            }
+            if (window.AdaptiveLearning) {
+                try {
+                    window.AdaptiveLearning.loadData();
+                    window.AdaptiveLearning.renderLernHub();
+                } catch (e) {}
             }
             if (typeof window.syncPathProgressFromStorage === 'function') {
                 try { window.syncPathProgressFromStorage(); } catch (e) {}
@@ -1082,6 +1103,12 @@
         if (cidEl && document.activeElement !== cidEl) cidEl.value = cfg.clientId;
         const redirEl = document.getElementById('duckling-redirect-uri-display');
         if (redirEl) redirEl.textContent = getRedirectUri();
+
+        // Lern-Hub live aktualisieren, falls sichtbar
+        const hubView = document.getElementById('view-lernhub');
+        if (hubView && !hubView.classList.contains('hidden') && window.AdaptiveLearning && typeof window.AdaptiveLearning.renderLernHub === 'function') {
+            try { window.AdaptiveLearning.renderLernHub(); } catch (e) {}
+        }
     }
 
     function getSyncStatusText() {

@@ -1572,6 +1572,228 @@
         .duckling-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         .duckling-toast.success { background: #059669; }
         .duckling-toast.error { background: #dc2626; }
+
+        /* ========================================================
+           --- ADAPTIVE LEARNING HUB & LISTENING MODULE STYLES ---
+           ======================================================== */
+        .hub-card {
+            background: var(--card-bg, var(--white));
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        .hub-eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+        .hub-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .hub-pillar-chip {
+            background: var(--subtle-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 9px 11px;
+        }
+        .hub-lvl-pill {
+            border: 1.5px solid var(--border-color);
+            background: var(--white);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hub-lvl-pill:hover {
+            border-color: var(--accent-pink);
+            transform: translateY(-1px);
+        }
+        .hub-lvl-pill.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+        .hub-action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .hub-action-card {
+            background: var(--card-bg, var(--white));
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .hub-action-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-pink);
+        }
+        .hub-action-card.accent-red { border-top: 4px solid #ef4444; }
+        .hub-action-card.accent-purple { border-top: 4px solid #8b5cf6; }
+        .hub-action-card.accent-cyan { border-top: 4px solid #06b6d4; }
+        .hub-action-card.accent-amber { border-top: 4px solid #f59e0b; }
+        .hub-action-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .hub-action-card p {
+            font-size: 12.5px;
+            color: var(--text-light);
+            line-height: 1.45;
+            margin: 0;
+        }
+        .hub-weakness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .hub-weakness-row {
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--subtle-bg);
+            border: 1px solid var(--border-color);
+        }
+        .hub-path-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .hub-path-card {
+            background: var(--card-bg, var(--white));
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: var(--card-shadow);
+        }
+        .hub-topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+        .hub-topic-tile {
+            background: var(--card-bg, var(--white));
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .hub-topic-tile:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-pink);
+            background: var(--subtle-bg);
+        }
+        .hub-topic-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+        .hub-topic-title {
+            font-weight: 800;
+            font-size: 14.5px;
+            color: var(--primary-dark);
+        }
+        .hub-topic-meta {
+            font-size: 11.5px;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+        .adaptive-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .adaptive-modal-box {
+            background: var(--card-bg, #fff);
+            color: var(--text-main, #333);
+            border-radius: 22px;
+            padding: 22px;
+            max-width: 580px;
+            width: 94%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 18px 48px rgba(0,0,0,0.28);
+            border: 1px solid var(--border-color);
+        }
+        .adaptive-q-card {
+            background: var(--subtle-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .adaptive-options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .adaptive-options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .adaptive-opt-btn {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-bottom: 3px solid var(--border-color);
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .adaptive-opt-btn:hover:not(:disabled) {
+            border-color: var(--accent-pink);
+            background: var(--subtle-bg);
+            transform: translateY(-1px);
+        }
+        .adaptive-opt-btn.correct {
+            border-color: #16a34a !important;
+            background: #dcfce7 !important;
+            color: #166534 !important;
+        }
+        .adaptive-opt-btn.wrong {
+            border-color: #dc2626 !important;
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+        }
     </style>
     <!-- Drag and Drop Library -->
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
@@ -1604,16 +1826,18 @@
             <span id="duckling-header-dot" class="duckling-sync-dot hidden"></span>
         </div>
         <div class="tabs">
-            <button class="tab active" onclick="switchTab('lernen')" id="tab-lernen">Lernen</button>
-            <button class="tab" onclick="switchTab('reach')" id="tab-reach">🎯 JLPT Reach</button>
-            <button class="tab" onclick="switchTab('sensei')" id="tab-sensei">👨‍🏫 Sensei</button>
-            <button class="tab" onclick="switchTab('liste')" id="tab-liste">Liste</button>
+            <button class="tab active" onclick="switchTab('lernhub')" id="tab-lernhub">🏠 Lern-Hub</button>
+            <button class="tab" onclick="switchTab('lernen')" id="tab-lernen">Vokabeln</button>
+            <button class="tab" onclick="switchTab('hoeren')" id="tab-hoeren">🎧 Hören</button>
             <button class="tab" onclick="switchTab('lesen')" id="tab-lesen">Lesen</button>
-            <button class="tab" onclick="switchTab('kana')" id="tab-kana">あア Kana</button>
             <button class="tab" onclick="switchTab('kanji')" id="tab-kanji">Kanji</button>
             <button class="tab" onclick="switchTab('grammatik')" id="tab-grammatik">Grammatik</button>
-            <button class="tab" onclick="switchTab('alltag')" id="tab-alltag">Alltag</button>
+            <button class="tab" onclick="switchTab('kana')" id="tab-kana">あア Kana</button>
             <button class="tab" onclick="switchTab('pfad')" id="tab-pfad">Pfad</button>
+            <button class="tab" onclick="switchTab('alltag')" id="tab-alltag">Alltag</button>
+            <button class="tab" onclick="switchTab('liste')" id="tab-liste">Liste</button>
+            <button class="tab" onclick="switchTab('reach')" id="tab-reach">🎯 JLPT Reach</button>
+            <button class="tab" onclick="switchTab('sensei')" id="tab-sensei">👨‍🏫 Sensei</button>
             <button class="tab" onclick="switchTab('test')" id="tab-test">Tests & Quiz</button>
             <button class="tab" onclick="switchTab('stats')" id="tab-stats">Statistiken</button>
             <button class="tab" onclick="switchTab('test-center')" id="tab-test-center">JLPT Center</button>
@@ -1805,7 +2029,15 @@
     </div>
     
     <div class="container">
-    <main id="view-lernen" class="">
+    <main id="view-lernhub" class="">
+        <div id="lernhub-content"></div>
+    </main>
+
+    <main id="view-hoeren" class="hidden">
+        <div id="hoeren-content"></div>
+    </main>
+
+    <main id="view-lernen" class="hidden">
         <div class="daily-goal-banner">
             <div class="daily-goal-top">
                 <div>
@@ -2963,6 +3195,8 @@
         if (!activeTabId) return;
 
         const renderFunctions = {
+            'lernhub': () => { if (window.AdaptiveLearning) window.AdaptiveLearning.renderLernHub(); },
+            'hoeren': () => { if (window.ListeningModule) window.ListeningModule.renderListeningTab(true); },
             'lernen': updateStats,
             'reach': renderReachView,
             'sensei': renderSenseiView,
@@ -3279,7 +3513,9 @@
         const t = uiTranslations[state.lang];
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.innerText = val; };
         setTxt('ui-level-label', t.levelLabel);
-        setTxt('tab-lernen', t.tabLernen);
+        setTxt('tab-lernhub', state.lang === 'en' ? '🏠 Learn Hub' : '🏠 Lern-Hub');
+        setTxt('tab-lernen', state.lang === 'en' ? 'Vocab' : 'Vokabeln');
+        setTxt('tab-hoeren', state.lang === 'en' ? '🎧 Listening' : '🎧 Hören');
         setTxt('tab-liste', t.tabListe);
         setTxt('tab-lesen', t.tabLesen);
         setTxt('tab-kanji', t.tabKanji);
@@ -3688,6 +3924,29 @@
         });
 
         state.currentExam.results = { correct, wrong, skipped, total: state.currentExam.allQuestions.length };
+        if (window.AdaptiveLearning && state.currentExam.allQuestions.length > 0) {
+            const scorePct = (correct / state.currentExam.allQuestions.length) * 100;
+            window.AdaptiveLearning.recordExamScore(state.level, scorePct);
+            state.currentExam.allQuestions.forEach((q, idx) => {
+                const uAns = state.currentExam.userAnswers[idx];
+                if (uAns === null || uAns === undefined || String(uAns).trim() === '') return;
+                const ok = q.type === 'sentence-ordering'
+                    ? JSON.stringify(uAns) === JSON.stringify(q.correctOrder)
+                    : String(uAns).trim().toLowerCase() === String(q.correctAnswer || '').trim().toLowerCase();
+                const qType = String(q.type || '').toLowerCase();
+                const topic = qType.includes('kanji') ? 'kanji'
+                    : (qType.includes('grammar') || qType.includes('sentence') ? 'grammar'
+                    : (qType.includes('read') ? 'reading'
+                    : (qType.includes('listen') ? 'listening' : 'vocab')));
+                window.AdaptiveLearning.recordAttempt(topic, state.level, {
+                    id: q.id || `exam-${state.level}-${idx}`,
+                    prompt: q.question || '',
+                    answer: String(q.correctAnswer || ''),
+                    options: q.options || null,
+                    explanation: q.explanation || ''
+                }, ok);
+            });
+        }
     }
 
     function renderExamResults() {
@@ -23384,7 +23643,16 @@
             const cleanCorrect = String(rawCorrect || '').trim().replace(/\s+/g, '');
 
             feedbackEl.classList.remove('hidden');
-            if (userAnswer.toLowerCase() === cleanCorrect.toLowerCase() || isRomajiMatch(userAnswer, cleanCorrect)) {
+            const isRight = (userAnswer.toLowerCase() === cleanCorrect.toLowerCase() || isRomajiMatch(userAnswer, cleanCorrect));
+            if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
+                window.AdaptiveLearning.recordAttempt('grammar', state.level, {
+                    id: `gram-${item.title}-${exIdx}-${qIdx}`,
+                    prompt: q.sentence || q.verb || item.title,
+                    answer: String(rawCorrect || ''),
+                    explanation: q.explanation || ''
+                }, isRight);
+            }
+            if (isRight) {
                 playSound('correct');
                 feedbackEl.innerHTML = `<span class="feedback-correct">✓ Richtig!</span> ${q.explanation || ''}`;
             } else {
@@ -25439,6 +25707,14 @@
             word.mistakeCount = (word.mistakeCount || 0) + 1;
             addXP(2);
         }
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
+            window.AdaptiveLearning.recordAttempt('vocab', state.level, {
+                id: word.kana,
+                prompt: word.kanji && word.kanji !== word.kana ? `${word.kanji} (${word.kana})` : word.kana,
+                answer: word.de,
+                audio: word.kana
+            }, isCorrect);
+        }
     }
 
     function addXP(amount) {
@@ -25574,13 +25850,22 @@
 
     // --- ZENTRALE INITIALISIERUNG NACH DEM LADEN ALLER DATEN ---
     function initializeApp() {
+        // Globale Referenzen für adaptive-learning.js & listening-module.js bereitstellen
+        window.state = state;
+        window.kanjiData = kanjiData;
+        window.readingData = readingData;
+        window.addXP = addXP;
+        window.incrementDailyProgress = incrementDailyProgress;
+        window.playSound = playSound;
+        window.selectLevel = selectLevel;
+
         // Die Daten sind jetzt garantiert geladen und verarbeitet
         loadUserStats(); // Zuerst den alten Fortschritt laden
         updateUILanguage(); // Sprache der UI setzen
         renderPath();
         updateStats();
         renderStats();
-        switchTab('lernen'); // Startansicht erst jetzt festlegen
+        switchTab('lernhub'); // Neuer Lern-Hub als Startseite
 
         // Fortschritt automatisch speichern, wenn die Seite verlassen wird
         window.addEventListener('beforeunload', saveUserStats); 
@@ -25588,6 +25873,7 @@
 
 
     function switchTab(tabId) {
+        if (window.ListeningAudio) window.ListeningAudio.stop();
         document.querySelectorAll('main').forEach(el => el.classList.add('hidden'));
         document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
 
@@ -25599,6 +25885,8 @@
             tabBtn.classList.add('active');
         }
 
+        if (tabId === 'lernhub' && window.AdaptiveLearning) window.AdaptiveLearning.renderLernHub();
+        if (tabId === 'hoeren' && window.ListeningModule) window.ListeningModule.renderListeningTab(false);
         if (tabId === 'lernen') updateStats();
         if (tabId === 'reach' && typeof renderReachView === 'function') renderReachView();
         if (tabId === 'sensei' && typeof renderSenseiView === 'function') renderSenseiView();
@@ -26985,7 +27273,16 @@
 
     function checkKanjiQuiz(choice, correct, btn) {
         const feedback = document.getElementById('kq-feedback');
-        if (choice === correct) {
+        const isCorrect = (choice === correct);
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
+            const curKanji = state.kanji && state.kanji.currentBlock ? state.kanji.currentBlock[state.kanji.currentIndex] : null;
+            window.AdaptiveLearning.recordAttempt('kanji', state.level, {
+                id: curKanji ? curKanji.kanji : String(correct),
+                prompt: curKanji ? curKanji.kanji : '',
+                answer: String(correct || '')
+            }, isCorrect);
+        }
+        if (isCorrect) {
             playSound('correct');
             btn.classList.add('correct');
             feedback.innerHTML = '<span class="feedback-correct">Richtig! ✓</span>';
@@ -30761,6 +31058,8 @@
     loadAllData();
     setTimeout(initAppTheme, 100); // Startet den gesamten Lade- und Initialisierungsprozess
 </script>
+<script src="listening-module.js"></script>
+<script src="adaptive-learning.js"></script>
 <script src="duckling-auth-sync.js"></script>
 
 </body>
