@@ -1,7 +1,8 @@
-const CACHE_NAME = 'jlpt-study-v12';
+const CACHE_NAME = 'jlpt-study-v14';
 const ASSETS = [
     './',
     './index.html',
+    './duckling-auth-sync.js',
     './App.css',
     './Vocab.json',
     './grammar.json',
@@ -38,6 +39,12 @@ self.addEventListener('message', event => {
 // Network-First strategy: Always fetch latest version when online, fall back to cache when offline
 self.addEventListener('fetch', event => {
     if (event.request.method !== 'GET') return;
+
+    const reqUrl = new URL(event.request.url);
+    // OAuth-Callbacks, API-Routen und externe Auth/Sync-APIs niemals aus dem Cache bedienen
+    if (reqUrl.origin !== self.location.origin) return;
+    if (reqUrl.pathname.startsWith('/api/')) return;
+    if (reqUrl.searchParams.has('code') || reqUrl.searchParams.has('error')) return;
 
     event.respondWith(
         fetch(event.request)
