@@ -268,9 +268,9 @@
         const p = el.play();
         if (p && typeof p.then === 'function') {
             p.then(() => {
-                if (statusEl) statusEl.innerHTML = `🔊 Spielt Original-MP3 ab (${el.playbackRate}x) · JapaneseTest4You`;
+                if (statusEl) statusEl.innerHTML = `Spielt Original-MP3 ab (${el.playbackRate}x) · JapaneseTest4You`;
             }).catch(() => {
-                if (statusEl) statusEl.innerHTML = '▶️ Klicke auf den Play-Button im Audio-Player unten.';
+                if (statusEl) statusEl.innerHTML = 'Klicke auf den Play-Button im Audio-Player unten.';
             });
         }
     }
@@ -284,21 +284,21 @@
             const audio = new Audio(url);
             audio.playbackRate = rate;
             activeAudioEl = audio;
-            if (statusEl) statusEl.innerHTML = `🔊 Lädt Original-Audio (${rate}x)...`;
+            if (statusEl) statusEl.innerHTML = `Lädt Original-Audio (${rate}x)...`;
             audio.onplaying = () => {
-                if (statusEl) statusEl.innerHTML = `🔊 Spielt Original-MP3 ab (${rate}x) · JapaneseTest4You`;
+                if (statusEl) statusEl.innerHTML = `Spielt Original-MP3 ab (${rate}x) · JapaneseTest4You`;
             };
             audio.onended = () => {
-                if (statusEl) statusEl.innerHTML = '✅ Wiedergabe beendet – erneut abspielbar.';
+                if (statusEl) statusEl.innerHTML = 'Wiedergabe beendet – erneut abspielbar.';
             };
             audio.onerror = () => {
-                if (statusEl) statusEl.innerHTML = '⚠️ Audio konnte nicht direkt geladen werden. Öffne die Übung direkt über den Link unten.';
+                if (statusEl) statusEl.innerHTML = 'Audio konnte nicht direkt geladen werden. Öffne die Übung direkt über den Link unten.';
             };
             audio.play().catch(() => {
-                if (statusEl) statusEl.innerHTML = '▶️ Bitte Play im Audio-Player anklicken.';
+                if (statusEl) statusEl.innerHTML = 'Bitte Play im Audio-Player anklicken.';
             });
         } catch (e) {
-            if (statusEl) statusEl.innerHTML = '⚠️ Audio-Fehler.';
+            if (statusEl) statusEl.innerHTML = 'Audio-Fehler.';
         }
     }
 
@@ -388,7 +388,7 @@
             id: pick.id,
             topic: 'listening',
             prompt: `${pick.setTitle} – Frage ${pick.qNum}`,
-            subPrompt: `🎧 Höre dir die Original-Aufnahme (JLPT ${lvl}) an und wähle die richtige Antwort (1–${pick.options.length}).`,
+            subPrompt: `Höre dir die Original-Aufnahme (JLPT ${lvl}) an und wähle die richtige Antwort (1–${pick.options.length}).`,
             audioUrl: pick.audioUrl,
             imageUrl: pick.imageUrl,
             transcriptPdf: pick.transcriptPdf,
@@ -472,10 +472,10 @@
         container.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                 <div>
-                    <h1 style="margin-bottom:4px;">🎧 JLPT ${level} Hörverständnis</h1>
+                    <h1 style="margin-bottom:4px;">JLPT ${level} Hörverständnis</h1>
                     <p class="subtitle" style="margin-bottom:0;">Original-MP3 Audio-Übungen für alle JLPT-Level (N5–N1) – funktioniert direkt im Browser ohne Sprach-Client-Extensions.</p>
                 </div>
-                <span class="adaptive-pill" style="background:#dcfce7; color:#166534;">🎵 Echtes MP3-Audio · Kein TTS nötig</span>
+                <span class="adaptive-pill" style="background:#dcfce7; color:#166534;">Echtes MP3-Audio · Kein TTS nötig</span>
             </div>
 
             <!-- Adaptive Category Banner Placeholder -->
@@ -492,8 +492,8 @@
 
             <!-- Mode Tabs -->
             <div class="kana-hub-tabs" style="margin-bottom:14px;">
-                <button class="kana-hub-tab ${listenState.mode === 'sets' ? 'active' : ''}" onclick="window.ListeningModule.setMode('sets')">🎧 JapaneseTest4You Übungen</button>
-                <button class="kana-hub-tab ${listenState.mode === 'adaptive' ? 'active' : ''}" onclick="window.ListeningModule.setMode('adaptive')">🧠 Adaptives Hören (Fehler-Fokus)</button>
+                <button class="kana-hub-tab ${listenState.mode === 'sets' ? 'active' : ''}" onclick="window.ListeningModule.setMode('sets')">JapaneseTest4You Übungen</button>
+                <button class="kana-hub-tab ${listenState.mode === 'adaptive' ? 'active' : ''}" onclick="window.ListeningModule.setMode('adaptive')">Adaptives Hören (Fehler-Fokus)</button>
             </div>
 
             ${listenState.mode === 'sets' ? `
@@ -511,7 +511,7 @@
             <!-- Credits Box -->
             <div class="hub-card" style="margin-top:18px; padding:16px 20px; background:var(--subtle-bg); border:1px solid var(--border-color);">
                 <div style="font-size:13px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">
-                    🙏 Credits &amp; Quellenangabe – JapaneseTest4You
+                    Credits &amp; Quellenangabe – JapaneseTest4You
                 </div>
                 <p style="font-size:12.5px; color:var(--text-light); line-height:1.55; margin-bottom:10px;">
                     Alle JLPT-Hörverständnis-Audiodateien (MP3), Aufgaben-Illustrationen und Transkript-PDFs für die Level N5 bis N1 stammen von
@@ -520,15 +520,12 @@
                 </p>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <a href="${catUrl}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
-                        🔗 Alle JLPT ${level} Listening Tests auf JapaneseTest4You ↗
-                    </a>
+                        Alle JLPT ${level} Listening Tests auf JapaneseTest4You </a>
                     ${item ? `
                         <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
-                            🌐 Original-Übungsseite ↗
-                        </a>
+                            Original-Übungsseite </a>
                         <a href="${item.transcriptPdf}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
-                            📄 Transkript (PDF) ↗
-                        </a>
+                            Transkript (PDF) </a>
                     ` : ''}
                 </div>
             </div>
@@ -551,7 +548,7 @@
                         <span class="adaptive-pill" style="background:var(--badge-blue-bg); color:var(--badge-blue-text);">
                             ${escapeHtml(item.setTitle)} · Frage ${item.qNum}
                         </span>
-                        ${item.isMistakeRepeat ? `<span class="adaptive-pill" style="background:#fee2e2; color:#b91c1c;">🔁 Fehler-Repeat</span>` : ''}
+                        ${item.isMistakeRepeat ? `<span class="adaptive-pill" style="background:#fee2e2; color:#b91c1c;">Fehler-Repeat</span>` : ''}
                     </div>
                     <span style="font-size:12.5px; font-weight:700; color:var(--text-light);">
                         Aufgabe ${listenState.currentIndex + 1} / ${total} · Treffer: ${listenState.sessionCorrect}/${listenState.sessionTotal}
@@ -572,8 +569,8 @@
                 <!-- Native HTML5 MP3 Player Box -->
                 <div style="background:var(--subtle-bg); border:1px solid var(--border-color); border-radius:16px; padding:18px; text-align:center; margin-bottom:18px;">
                     <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
-                        <button class="duo-audio-btn" style="width:62px; height:62px; font-size:26px; margin:0;"
-                                onclick="window.ListeningModule.playCurrent()" title="Original-MP3 abspielen">▶️</button>
+                        <button class="duo-audio-btn" style="width:62px; height:62px; font-size:15px; font-weight:800; margin:0;"
+                                onclick="window.ListeningModule.playCurrent()" title="Original-MP3 abspielen">Play</button>
                         <audio id="${audioId}" class="jt4y-audio-el" controls preload="none" referrerpolicy="no-referrer"
                                src="${escapeHtml(item.audioUrl)}"
                                style="flex:1; min-width:220px; max-width:440px; height:42px; border-radius:10px;"
@@ -583,16 +580,15 @@
                     </div>
 
                     <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-                        <button class="btn-stroke-ctl ${listenState.rate === 0.75 ? 'active' : ''}" onclick="window.ListeningModule.setRate(0.75)">🐢 0.75x</button>
-                        <button class="btn-stroke-ctl ${listenState.rate === 1.0 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.0)">▶️ 1.0x Normal</button>
-                        <button class="btn-stroke-ctl ${listenState.rate === 1.15 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.15)">⚡ 1.15x</button>
-                        <button class="btn-stroke-ctl ${listenState.rate === 1.25 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.25)">🚀 1.25x</button>
+                        <button class="btn-stroke-ctl ${listenState.rate === 0.75 ? 'active' : ''}" onclick="window.ListeningModule.setRate(0.75)">0.75x</button>
+                        <button class="btn-stroke-ctl ${listenState.rate === 1.0 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.0)">1.0x Normal</button>
+                        <button class="btn-stroke-ctl ${listenState.rate === 1.15 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.15)">1.15x</button>
+                        <button class="btn-stroke-ctl ${listenState.rate === 1.25 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.25)">1.25x</button>
                         <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none;">
-                            📄 Transkript (PDF) ↗
-                        </a>
+                            Transkript (PDF) </a>
                     </div>
                     <div id="hoeren-audio-status" style="font-size:12px; color:var(--text-light); min-height:16px;">
-                        Klicke auf ▶️ oder nutze den Player oben, um die JLPT ${level} Aufnahme anzuhören.
+                        Klicke auf oder nutze den Player oben, um die JLPT ${level} Aufnahme anzuhören.
                     </div>
                 </div>
 
@@ -603,13 +599,13 @@
                              alt="${escapeHtml(item.setTitle)} Frage ${item.qNum}"
                              referrerpolicy="no-referrer"
                              style="max-width:100%; max-height:360px; height:auto; border-radius:8px; display:inline-block;"
-                             onerror="this.parentElement.innerHTML='<div style=\\'color:#64748b;font-size:12.5px;padding:10px;\\'>🖼️ Bild konnte nicht geladen werden – öffne die <a href=\\'${escapeHtml(item.sourceUrl)}\\' target=\\'_blank\\'>Original-Übungsseite ↗</a>.</div>';" />
+                             onerror="this.parentElement.innerHTML='<div style=\\'color:#64748b;font-size:12.5px;padding:10px;\\'>Bild konnte nicht geladen werden – öffne die <a href=\\'${escapeHtml(item.sourceUrl)}\\' target=\\'_blank\\'>Original-Übungsseite </a>.</div>';" />
                     </div>
                 ` : ''}
 
                 <!-- Answer Options -->
                 <div style="font-size:15.5px; font-weight:800; color:var(--primary-dark); margin-bottom:12px;">
-                    ❓ Wähle die richtige Antwort (JLPT ${level} · Frage ${item.qNum}):
+                    Wähle die richtige Antwort (JLPT ${level} · Frage ${item.qNum}):
                 </div>
 
                 <div class="adaptive-options-grid" id="hoeren-options">
@@ -626,8 +622,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:10px; flex-wrap:wrap;">
                     <button class="btn-stroke-ctl" onclick="window.ListeningModule.prev()">← Vorherige</button>
                     <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:var(--text-light); text-decoration:underline;">
-                        Quelle: JapaneseTest4You ↗
-                    </a>
+                        Quelle: JapaneseTest4You </a>
                     <button class="btn-stroke-ctl active" onclick="window.ListeningModule.next()">Nächste Frage →</button>
                 </div>
             </div>
@@ -699,7 +694,7 @@
             window.AdaptiveLearning.recordAttempt('listening', getActiveLevel(), {
                 id: item.id,
                 prompt: `${item.setTitle} – Frage ${item.qNum}`,
-                subPrompt: `🎧 JapaneseTest4You JLPT ${getActiveLevel()}`,
+                subPrompt: `JapaneseTest4You JLPT ${getActiveLevel()}`,
                 audioUrl: item.audioUrl,
                 imageUrl: item.imageUrl,
                 options: item.options,
@@ -707,7 +702,7 @@
                 explanation: `Offizielle Lösung: ${item.correct} (Quelle: JapaneseTest4You)`,
                 task: {
                     prompt: `${item.setTitle} – Frage ${item.qNum}`,
-                    subPrompt: `🎧 Höre dir die Original-Aufnahme (JLPT ${getActiveLevel()}) an und wähle die richtige Antwort.`,
+                    subPrompt: `Höre dir die Original-Aufnahme (JLPT ${getActiveLevel()}) an und wähle die richtige Antwort.`,
                     audioUrl: item.audioUrl,
                     imageUrl: item.imageUrl,
                     transcriptPdf: item.transcriptPdf,
@@ -733,11 +728,9 @@
                 ${!isCorrect ? `<div>Offizielle Lösung: <b>${escapeHtml(item.correct)}</b></div>` : ''}
                 <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
                     <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
-                        📄 Transkript-PDF ansehen ↗
-                    </a>
+                        Transkript-PDF ansehen </a>
                     <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
-                        🌐 Auf JapaneseTest4You öffnen ↗
-                    </a>
+                        Auf JapaneseTest4You öffnen </a>
                 </div>
             `;
         }
@@ -779,7 +772,7 @@
         el.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                 <div>
-                    <div style="font-weight:800; font-size:15px; color:var(--primary-dark);">🎧 ${escapeHtml(item.setTitle)} · Frage ${item.qNum}</div>
+                    <div style="font-weight:800; font-size:15px; color:var(--primary-dark);">${escapeHtml(item.setTitle)} · Frage ${item.qNum}</div>
                     <div style="font-size:12px; color:var(--text-light);">Echtes MP3-Audio von <a href="https://japanesetest4you.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-pink); font-weight:700;">JapaneseTest4You</a> (kein Sprach-Client nötig)</div>
                 </div>
                 <button class="btn-stroke-ctl" onclick="switchTab('hoeren')">Alle ${all.length} Übungen →</button>
@@ -790,7 +783,7 @@
                        src="${escapeHtml(item.audioUrl)}"
                        style="flex:1; min-width:200px; height:38px;">
                 </audio>
-                <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:11.5px;">📄 PDF</a>
+                <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:11.5px;">PDF</a>
             </div>
 
             ${item.imageUrl ? `
@@ -837,7 +830,7 @@
             window.AdaptiveLearning.recordAttempt('listening', item.level, {
                 id: item.id,
                 prompt: `${item.setTitle} – Frage ${item.qNum}`,
-                subPrompt: `🎧 JapaneseTest4You JLPT ${item.level}`,
+                subPrompt: `JapaneseTest4You JLPT ${item.level}`,
                 audioUrl: item.audioUrl,
                 imageUrl: item.imageUrl,
                 options: item.options,
@@ -845,7 +838,7 @@
                 explanation: `Offizielle Lösung: ${item.correct} (JapaneseTest4You)`,
                 task: {
                     prompt: `${item.setTitle} – Frage ${item.qNum}`,
-                    subPrompt: `🎧 Höre dir die Original-Aufnahme (JLPT ${item.level}) an und wähle die richtige Antwort.`,
+                    subPrompt: `Höre dir die Original-Aufnahme (JLPT ${item.level}) an und wähle die richtige Antwort.`,
                     audioUrl: item.audioUrl,
                     imageUrl: item.imageUrl,
                     transcriptPdf: item.transcriptPdf,
@@ -866,7 +859,7 @@
                 <b>${isCorrect ? '✓ Richtig!' : '✕ Falsch – Richtig: ' + escapeHtml(item.correct)}</b>
                 <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                     <button class="btn-stroke-ctl" style="padding:4px 10px; font-size:11.5px;" onclick="window.ListeningModule.nextMini()">Nächste Hör-Übung →</button>
-                    <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; color:inherit; text-decoration:underline;">Transkript-PDF ↗</a>
+                    <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; color:inherit; text-decoration:underline;">Transkript-PDF </a>
                 </div>
             `;
         }

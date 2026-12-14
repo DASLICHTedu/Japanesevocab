@@ -29,7 +29,7 @@
             --subtle-bg: #f5f6fa;
         }
 
-        /* 🌸 SAKURA THEME (Kirschblüte) */
+        /* SAKURA THEME (Kirschblüte) */
         [data-theme="sakura"] {
             --bg-color: #fff5f8;
             --text-main: #2e1822;
@@ -47,7 +47,7 @@
             --subtle-bg: #fff0f5;
         }
 
-        /* 🍵 MATCHA THEME (Zen Garten & Grüner Tee) */
+        /* MATCHA THEME (Zen Garten & Grüner Tee) */
         [data-theme="matcha"] {
             --bg-color: #f3f7f4;
             --text-main: #1c2b20;
@@ -65,7 +65,7 @@
             --subtle-bg: #eaf1ec;
         }
 
-        /* 🗻 FUJI NACHT THEME (Dark Mode / Mitternacht am Fuji) */
+        /* FUJI NACHT THEME (Dark Mode / Mitternacht am Fuji) */
         [data-theme="fuji"] {
             --bg-color: #0b101d;
             --text-main: #f1f5f9;
@@ -84,7 +84,7 @@
             color-scheme: dark;
         }
 
-        /* 🏮 TOKYO AKANE THEME (Abendrot & Laternen) */
+        /* TOKYO AKANE THEME (Abendrot & Laternen) */
         [data-theme="sunset"] {
             --bg-color: #fff8f3;
             --text-main: #331b14;
@@ -102,7 +102,7 @@
             --subtle-bg: #fff1eb;
         }
 
-        /* 🌌 CYBER TOKYO THEME (Neon Night) */
+        /* CYBER TOKYO THEME (Neon Night) */
         [data-theme="cyber"] {
             --bg-color: #090714;
             --text-main: #f3e8ff;
@@ -121,7 +121,7 @@
             color-scheme: dark;
         }
 
-        /* ⛩️ KYOTO HERBST THEME (Momiji / Gold & Ahornrot) */
+        /* KYOTO HERBST THEME (Momiji / Gold & Ahornrot) */
         [data-theme="kyoto"] {
             --bg-color: #fdfaf5;
             --text-main: #2c1a11;
@@ -492,7 +492,8 @@
             background: var(--primary-dark);
             color: var(--white);
             border: none;
-            font-size: 36px;
+            font-size: 16px;
+            font-weight: 800;
             cursor: pointer;
             margin: 0 auto 24px auto;
             display: flex;
@@ -1074,7 +1075,7 @@
         .block-card.completed-block { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
         .block-progress-mini { font-size: 11px; color: var(--text-light); font-weight: 600; }
 
-        .icon-btn { background: var(--subtle-bg); color: var(--text-main); border: 1px solid var(--border-color); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; transition: 0.2s; }
+        .icon-btn { background: var(--subtle-bg); color: var(--text-main); border: 1px solid var(--border-color); min-width: 34px; height: 32px; padding: 0 10px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; transition: 0.2s; }
         .icon-btn:hover { background: var(--accent-pink-light); border-color: var(--accent-pink); transform: scale(1.08); }
         .star-btn { background: transparent; border: none; font-size: 20px; cursor: pointer; color: var(--border-color); transition: 0.2s; padding: 4px; }
         .star-btn.active { color: #f59e0b; transform: scale(1.1); }
@@ -1814,21 +1815,21 @@
             <span onclick="changeLevel(1)" style="padding: 5px 10px; cursor: pointer;">&gt;</span>
         </div>
         <div class="theme-switch" onclick="toggleThemeModal()" id="theme-btn" title="Theme wechseln" style="cursor:pointer; font-weight:bold; color:var(--text-main); padding: 5px 12px; background: var(--white); border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid var(--border-color); display:flex; align-items:center; gap:6px; user-select:none;">
-                <span id="current-theme-icon">🌸</span>
+                <span id="current-theme-icon"></span>
                 <span id="current-theme-name" style="font-size:13px;">Sakura</span>
             </div>
         <div class="language-switch" onclick="toggleLanguage()" style="cursor:pointer; font-weight:bold; color:var(--accent-pink); padding: 5px 15px; background: var(--white); border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid var(--border-color);">
             <span id="current-lang-display">DE</span>
         </div>
         <div class="duckling-account-pill" id="duckling-account-btn" onclick="window.DucklingAuth && DucklingAuth.toggleModal()" title="Duckling Account & Cross-Platform Auto-Sync">
-            <span id="duckling-header-avatar">🦆</span>
+            <span id="duckling-header-avatar">D</span>
             <span id="duckling-header-label">Duckling Login</span>
             <span id="duckling-header-dot" class="duckling-sync-dot hidden"></span>
         </div>
         <div class="tabs">
-            <button class="tab active" onclick="switchTab('lernhub')" id="tab-lernhub">🏠 Lern-Hub</button>
+            <button class="tab active" onclick="switchTab('lernhub')" id="tab-lernhub">Lern-Hub</button>
             <button class="tab" onclick="switchTab('lernen')" id="tab-lernen">Vokabeln</button>
-            <button class="tab" onclick="switchTab('hoeren')" id="tab-hoeren">🎧 Hören</button>
+            <button class="tab" onclick="switchTab('hoeren')" id="tab-hoeren">Hören</button>
             <button class="tab" onclick="switchTab('lesen')" id="tab-lesen">Lesen</button>
             <button class="tab" onclick="switchTab('kanji')" id="tab-kanji">Kanji</button>
             <button class="tab" onclick="switchTab('grammatik')" id="tab-grammatik">Grammatik</button>
@@ -1836,8 +1837,8 @@
             <button class="tab" onclick="switchTab('pfad')" id="tab-pfad">Pfad</button>
             <button class="tab" onclick="switchTab('alltag')" id="tab-alltag">Alltag</button>
             <button class="tab" onclick="switchTab('liste')" id="tab-liste">Liste</button>
-            <button class="tab" onclick="switchTab('reach')" id="tab-reach">🎯 JLPT Reach</button>
-            <button class="tab" onclick="switchTab('sensei')" id="tab-sensei">👨‍🏫 Sensei</button>
+            <button class="tab" onclick="switchTab('reach')" id="tab-reach">JLPT Reach</button>
+            <button class="tab" onclick="switchTab('sensei')" id="tab-sensei">Sensei</button>
             <button class="tab" onclick="switchTab('test')" id="tab-test">Tests & Quiz</button>
             <button class="tab" onclick="switchTab('stats')" id="tab-stats">Statistiken</button>
             <button class="tab" onclick="switchTab('test-center')" id="tab-test-center">JLPT Center</button>
@@ -1851,7 +1852,7 @@
     <div id="duckling-account-modal" class="theme-modal-backdrop hidden" onclick="if(event.target === this) window.DucklingAuth && DucklingAuth.toggleModal(false)">
         <div class="duckling-modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h3 style="font-size:18px; font-weight:800; margin:0; display:flex; align-items:center; gap:8px;">🦆 Duckling Account &amp; Sync</h3>
+                <h3 style="font-size:18px; font-weight:800; margin:0; display:flex; align-items:center; gap:8px;">Duckling Account &amp; Sync</h3>
                 <button onclick="window.DucklingAuth && DucklingAuth.toggleModal(false)" style="background:none; border:none; font-size:22px; cursor:pointer; color:var(--text-light); line-height:1;">&times;</button>
             </div>
 
@@ -1860,17 +1861,16 @@
             <!-- LOGGED OUT VIEW -->
             <div id="duckling-logged-out-view">
                 <div class="duckling-card">
-                    <div style="font-weight:700; font-size:14px; margin-bottom:6px;">☁️ Plattformübergreifend lernen</div>
+                    <div style="font-weight:700; font-size:14px; margin-bottom:6px;">Plattformübergreifend lernen</div>
                     <p style="font-size:12.5px; color:var(--text-light); margin:0 0 12px; line-height:1.5;">
                         Logge dich mit deinem <b>Duckling Account</b> (Clerk OAuth) ein, um deinen gesamten Lernfortschritt – Vokabeln, SRS, Kanji, Grammatik, Pfad, XP, Streak, Prüfungen &amp; Design – automatisch auf allen Geräten synchron zu halten.
                     </p>
                     <button class="duckling-btn-primary" onclick="window.DucklingAuth && DucklingAuth.login()">
-                        🦆 Mit Duckling Account einloggen
+                        Mit Duckling Account einloggen
                     </button>
                     <div style="text-align:center; margin-top:10px; font-size:12px;">
                         <a href="https://accounts.ducklingos.me" target="_blank" rel="noopener noreferrer" style="color:var(--accent-pink); font-weight:700; text-decoration:none;">
-                            Account erstellen oder verwalten (accounts.ducklingos.me) ↗
-                        </a>
+                            Account erstellen oder verwalten (accounts.ducklingos.me) </a>
                     </div>
                 </div>
             </div>
@@ -1878,18 +1878,18 @@
             <!-- LOGGED IN VIEW -->
             <div id="duckling-logged-in-view" class="hidden">
                 <div class="duckling-card" style="display:flex; align-items:center; gap:12px;">
-                    <div id="duckling-profile-avatar" style="width:46px; height:46px; border-radius:50%; background:var(--white); border:1px solid var(--border-color); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">🦆</div>
+                    <div id="duckling-profile-avatar" style="width:46px; height:46px; border-radius:50%; background:var(--white); border:1px solid var(--border-color); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">D</div>
                     <div style="min-width:0; flex:1;">
                         <div id="duckling-profile-name" style="font-weight:800; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Duckling User</div>
                         <div id="duckling-profile-email" style="font-size:12px; color:var(--text-light); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
-                        <a href="https://accounts.ducklingos.me" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--accent-pink); font-weight:700; text-decoration:none;">Duckling Profil verwalten ↗</a>
+                        <a href="https://accounts.ducklingos.me" target="_blank" rel="noopener noreferrer" style="font-size:11px; color:var(--accent-pink); font-weight:700; text-decoration:none;">Duckling Profil verwalten </a>
                     </div>
                 </div>
 
                 <div class="duckling-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                        <span style="font-weight:700; font-size:13px;">☁️ Automatische Synchronisation</span>
-                        <span id="duckling-sync-status-badge" class="duckling-status-badge">⚪ Bereit</span>
+                        <span style="font-weight:700; font-size:13px;">Automatische Synchronisation</span>
+                        <span id="duckling-sync-status-badge" class="duckling-status-badge">Bereit</span>
                     </div>
 
                     <div id="duckling-cloud-setup-hint" class="hidden" style="font-size:11.5px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); color:var(--text-main); border-radius:8px; padding:8px 10px; margin-bottom:10px; line-height:1.45;">
@@ -1905,7 +1905,7 @@
                     </div>
 
                     <div style="display:flex; gap:8px;">
-                        <button class="duckling-btn-primary" style="flex:1; padding:10px;" onclick="window.DucklingAuth && DucklingAuth.syncNow()">🔄 Jetzt synchronisieren</button>
+                        <button class="duckling-btn-primary" style="flex:1; padding:10px;" onclick="window.DucklingAuth && DucklingAuth.syncNow()">Jetzt synchronisieren</button>
                         <button class="duckling-btn-secondary" onclick="window.DucklingAuth && DucklingAuth.logout()">Abmelden</button>
                     </div>
                 </div>
@@ -1914,10 +1914,10 @@
             <!-- AKTUELLER LERNFORTSCHRITT -->
             <div class="duckling-card">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-weight:700; font-size:13px;">📊 Gespeicherter Fortschritt</span>
+                    <span style="font-weight:700; font-size:13px;">Gespeicherter Fortschritt</span>
                     <div style="display:flex; gap:6px;">
-                        <button class="duckling-btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="window.DucklingAuth && DucklingAuth.exportBackup()" title="Als JSON-Backup sichern">⬇️ Export</button>
-                        <button class="duckling-btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="window.DucklingAuth && DucklingAuth.triggerImport()" title="JSON-Backup laden &amp; mergen">⬆️ Import</button>
+                        <button class="duckling-btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="window.DucklingAuth && DucklingAuth.exportBackup()" title="Als JSON-Backup sichern">Export</button>
+                        <button class="duckling-btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="window.DucklingAuth && DucklingAuth.triggerImport()" title="JSON-Backup laden &amp; mergen">Import</button>
                         <input type="file" id="duckling-import-file" accept=".json,application/json" class="hidden" onchange="window.DucklingAuth && DucklingAuth.handleImportFile(event)" />
                     </div>
                 </div>
@@ -1930,13 +1930,13 @@
     <div id="theme-modal" class="theme-modal-backdrop hidden" onclick="if(event.target === this) toggleThemeModal(false)">
         <div class="theme-modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h3 style="font-size:18px; font-weight:800; display:flex; align-items:center; gap:8px;">🎨 App-Design (Themes)</h3>
+                <h3 style="font-size:18px; font-weight:800; display:flex; align-items:center; gap:8px;">App-Design (Themes)</h3>
                 <button onclick="toggleThemeModal(false)" style="background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-light);">&times;</button>
             </div>
             <p style="font-size:13px; color:var(--text-light); margin-bottom:15px;">Wähle dein bevorzugtes Farbschema für das Japanisch-Lernen.</p>
             <div class="theme-grid">
                 <div class="theme-card-option" id="theme-opt-sakura" onclick="setAppTheme('sakura')">
-                    <div style="font-weight:700; font-size:14px;">🌸 Sakura</div>
+                    <div style="font-weight:700; font-size:14px;">Sakura</div>
                     <div style="font-size:11px; color:var(--text-light);">Kirschblüte (Rosa/Rot)</div>
                     <div class="theme-swatches">
                         <div class="theme-dot" style="background:#b82d5c;"></div>
@@ -1945,7 +1945,7 @@
                     </div>
                 </div>
                 <div class="theme-card-option" id="theme-opt-matcha" onclick="setAppTheme('matcha')">
-                    <div style="font-weight:700; font-size:14px;">🍵 Matcha</div>
+                    <div style="font-weight:700; font-size:14px;">Matcha</div>
                     <div style="font-size:11px; color:var(--text-light);">Zen-Garten (Grün)</div>
                     <div class="theme-swatches">
                         <div class="theme-dot" style="background:#2a5839;"></div>
@@ -1954,7 +1954,7 @@
                     </div>
                 </div>
                 <div class="theme-card-option" id="theme-opt-fuji" onclick="setAppTheme('fuji')">
-                    <div style="font-weight:700; font-size:14px;">🗻 Fuji Nacht</div>
+                    <div style="font-weight:700; font-size:14px;">Fuji Nacht</div>
                     <div style="font-size:11px; color:var(--text-light);">Dark Mode (Slate/Pink)</div>
                     <div class="theme-swatches">
                         <div class="theme-dot" style="background:#0f1422;"></div>
@@ -1963,7 +1963,7 @@
                     </div>
                 </div>
                 <div class="theme-card-option" id="theme-opt-sunset" onclick="setAppTheme('sunset')">
-                    <div style="font-weight:700; font-size:14px;">🏮 Tokyo Akane</div>
+                    <div style="font-weight:700; font-size:14px;">Tokyo Akane</div>
                     <div style="font-size:11px; color:var(--text-light);">Abendrot (Warm/Rot)</div>
                     <div class="theme-swatches">
                         <div class="theme-dot" style="background:#992812;"></div>
@@ -1972,7 +1972,7 @@
                     </div>
                 </div>
                 <div class="theme-card-option" id="theme-opt-classic" onclick="setAppTheme('classic')">
-                    <div style="font-weight:700; font-size:14px;">🌊 Kanagawa</div>
+                    <div style="font-weight:700; font-size:14px;">Kanagawa</div>
                     <div style="font-size:11px; color:var(--text-light);">Klassisch (Navy/Pink)</div>
                     <div class="theme-swatches">
                         <div class="theme-dot" style="background:#272a48;"></div>
@@ -1981,7 +1981,7 @@
                     </div>
                 </div>
                 <div class="theme-card-option" id="theme-opt-cyber" onclick="setAppTheme('cyber')">
-                    <div style="font-weight:700; font-size:14px;">🌌 Cyber Tokyo</div>
+                    <div style="font-weight:700; font-size:14px;">Cyber Tokyo</div>
                     <div style="font-size:11px; color:var(--text-light);">Neon Night (Dark/Violet)</div>
                     <div class="theme-swatches">
                         <div class="theme-dot" style="background:#090714;"></div>
@@ -1990,7 +1990,7 @@
                     </div>
                 </div>
                 <div class="theme-card-option" id="theme-opt-kyoto" onclick="setAppTheme('kyoto')">
-                    <div style="font-weight:700; font-size:14px;">⛩️ Kyoto Herbst</div>
+                    <div style="font-weight:700; font-size:14px;">Kyoto Herbst</div>
                     <div style="font-size:11px; color:var(--text-light);">Momiji (Ahornrot/Gold)</div>
                     <div class="theme-swatches">
                         <div class="theme-dot" style="background:#8c2d19;"></div>
@@ -2001,7 +2001,7 @@
             </div>
             <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
                 <label style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; cursor:pointer;">
-                    <input type="checkbox" id="sakura-petals-toggle" onchange="togglePetalsAnimation(this.checked)" checked /> 🌸 Blütenblätter animieren
+                    <input type="checkbox" id="sakura-petals-toggle" onchange="togglePetalsAnimation(this.checked)" checked /> Blütenblätter animieren
                 </label>
                 <button class="btn-main btn-small" onclick="toggleThemeModal(false)" style="width:auto; padding:6px 16px;">Fertig</button>
             </div>
@@ -2021,11 +2021,11 @@
         <div class="daily-goal-banner">
             <div class="daily-goal-top">
                 <div>
-                    <div style="font-size: 18px; font-weight: 800;" id="xp-level-display">⭐ Level 1 · 0 XP</div>
+                    <div style="font-size: 18px; font-weight: 800;" id="xp-level-display">Level 1 · 0 XP</div>
                     <div style="font-size: 12px; opacity: 0.85; margin-top: 2px;">Tagesziel: <span id="daily-progress-text">0 / 20</span> Vokabeln gelernt</div>
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center;">
-                    <span class="xp-badge" id="home-streak-badge">🔥 0 Tage</span>
+                    <span class="xp-badge" id="home-streak-badge">Streak: 0 Tage</span>
                     <button class="xp-badge" style="border: 1px solid rgba(255,255,255,0.4); cursor: pointer; color: white;" onclick="switchTab('kana')">あア Kana-Trainer</button>
                 </div>
             </div>
@@ -2035,28 +2035,28 @@
         </div>
 
         <h1 id="ui-learn-title">Vokabeln lernen</h1>
-        <p class="subtitle"><span id="vocab-count">0</span> <span id="ui-vocab-count-label">Vokabeln</span> · <span id="learned-count">0</span> <span id="ui-learned-label">gelernt</span> · <span id="fav-count-display">0</span> ⭐</p>
+        <p class="subtitle"><span id="vocab-count">0</span> <span id="ui-vocab-count-label">Vokabeln</span> · <span id="learned-count">0</span> <span id="ui-learned-label">gelernt</span> · <span id="fav-count-display">0</span> </p>
 
         <div class="section-label" id="ui-mode-label">Lernmodus</div>
         <div class="card-grid">
             <div class="option-card active" id="mode-karteikarten" onclick="setMode('karteikarten', this)">
-                <h3 id="ui-mode-flash">🗂️ Karteikarten</h3>
+                <h3 id="ui-mode-flash">Karteikarten</h3>
                 <p id="ui-mode-flash-desc">3D-Karte umdrehen, Beispielsatz, Audio & SRS</p>
             </div>
             <div class="option-card" id="mode-schreiben" onclick="setMode('schreiben', this)">
-                <h3 id="ui-mode-write">✍️ Schreib-Training</h3>
+                <h3 id="ui-mode-write">Schreib-Training</h3>
                 <p id="ui-mode-write-desc">Antwort in der jeweiligen Sprache schreiben</p>
             </div>
             <div class="option-card" id="mode-multiple" onclick="setMode('multiple', this)">
-                <h3 id="ui-mode-mc">🎯 Multiple Choice</h3>
+                <h3 id="ui-mode-mc">Multiple Choice</h3>
                 <p id="ui-mode-mc-desc">4 Optionen & Hörverständnis</p>
             </div>
             <div class="option-card" id="mode-match" onclick="setMode('match', this)">
-                <h3 id="ui-mode-match">🧩 Speed-Match</h3>
+                <h3 id="ui-mode-match">Speed-Match</h3>
                 <p id="ui-mode-match-desc">Paare auf Zeit zuordnen</p>
             </div>
             <div class="option-card" id="mode-satz" onclick="setMode('satz', this)" style="grid-column: 1 / -1; border-color: var(--accent-pink);">
-                <h3 id="ui-mode-sentence">💬 Satz-Kontext (Im Satz lernen) <span class="badge" style="background:var(--accent-pink); color:white; margin-left:6px;">NEU</span></h3>
+                <h3 id="ui-mode-sentence">Satz-Kontext (Im Satz lernen) <span class="badge" style="background:var(--accent-pink); color:white; margin-left:6px;">NEU</span></h3>
                 <p id="ui-mode-sentence-desc">Vokabeln im ganzen japanischen Satz mit deutscher Übersetzung, Audio & Lückentext-Training lernen statt nur einzeln</p>
             </div>
         </div>
@@ -2065,7 +2065,7 @@
         <div class="toggle-group">
             <button class="toggle-btn active" id="dir-jp-de" onclick="setDirection('jp-de')">JP → Deutsch</button>
             <button class="toggle-btn" id="dir-de-jp" onclick="setDirection('de-jp')">Deutsch → JP</button>
-            <button class="toggle-btn" id="dir-mix" onclick="setDirection('mix')">🔀 Beide Sprachen</button>
+            <button class="toggle-btn" id="dir-mix" onclick="setDirection('mix')">Beide Sprachen</button>
         </div>
 
         <button class="btn-main" style="margin-top: 25px;" id="ui-start-btn" onclick="startLearning(-1)">Lernen starten</button>
@@ -2074,21 +2074,21 @@
         <div class="smart-review-grid">
             <div class="smart-card srs-due" onclick="startSRSReview()">
                 <div class="smart-card-title">
-                    <span>🧠 Smart Review</span>
+                    <span>Smart Review</span>
                     <span class="smart-count-pill" id="srs-due-count" style="background:#6b46c1;">0</span>
                 </div>
                 <div class="smart-card-sub">Fällige Vokabeln nach Spaced Repetition wiederholen</div>
             </div>
             <div class="smart-card mistakes" onclick="startProblemWords()">
                 <div class="smart-card-title">
-                    <span>⚠️ Problemwörter</span>
+                    <span>Problemwörter</span>
                     <span class="smart-count-pill" id="problem-words-count" style="background:var(--accent-pink);">0</span>
                 </div>
                 <div class="smart-card-sub">Schwierige & zuletzt verfehlte Vokabeln gezielt üben</div>
             </div>
             <div class="smart-card favorites" onclick="startFavoritesLearning()">
                 <div class="smart-card-title">
-                    <span>⭐ Favoriten</span>
+                    <span>Favoriten</span>
                     <span class="smart-count-pill" id="favorites-card-count" style="background:#f59e0b;">0</span>
                 </div>
                 <div class="smart-card-sub">Deine markierten Lieblings- & Fokuswörter üben</div>
@@ -2186,9 +2186,9 @@
     <main id="view-level-up" class="hidden">
         <canvas id="confetti-canvas"></canvas>
         <div class="level-up-container">
-            <div class="level-up-star">🌟</div>
+            <div class="level-up-star">LEVEL UP</div>
             <h1 class="level-up-title">UNIT ABGESCHLOSSEN!</h1>
-            <div class="streak-badge">🔥 <span id="streak-count-display">0</span> TAGE STREAK!</div>
+            <div class="streak-badge"><span id="streak-count-display">0</span> TAGE STREAK!</div>
             <p class="level-up-msg">Du wirst immer besser. Weiter so!</p>
             <button class="btn-main" onclick="switchTab('pfad')">Zum Pfad →</button>
         </div>
@@ -2212,8 +2212,8 @@
                 <option value="Alle">Alle Status</option>
                 <option value="ungelernt">○ Ungelernt</option>
                 <option value="gelernt">✓ Gelernt</option>
-                <option value="favoriten">⭐ Favoriten</option>
-                <option value="srs">🧠 SRS Fällig</option>
+                <option value="favoriten">Favoriten</option>
+                <option value="srs">SRS Fällig</option>
             </select>
         </div>
         <div class="section-label" style="display:flex; justify-content:space-between;">
@@ -2247,7 +2247,7 @@
                 <p class="subtitle" style="margin-bottom:0;">Lerne wichtige Grammatikregeln und teste dein Wissen.</p>
             </div>
             <div style="display:flex; gap:8px;">
-                <button class="btn-main" style="width:auto; padding:10px 18px; font-size:13px;" onclick="startQuickGrammarTest()">📐 Grammatik-Test (<span class="current-lvl">N5</span>) starten</button>
+                <button class="btn-main" style="width:auto; padding:10px 18px; font-size:13px;" onclick="startQuickGrammarTest()">Grammatik-Test (<span class="current-lvl">N5</span>) starten</button>
             </div>
         </div>
         
@@ -2260,7 +2260,7 @@
                 <button class="tab" onclick="showGrammarList()">← Zurück zur Übersicht</button>
                 <div style="display:flex; gap:8px;">
                     <button class="btn-stroke-ctl" id="btn-mark-grammar-learned" onclick="toggleCurrentGrammarLearned()">✓ Als gelernt markieren</button>
-                    <button class="btn-stroke-ctl" style="border-color:var(--accent-pink); color:var(--accent-pink);" onclick="askSenseiAboutCurrentGrammar()">👨‍🏫 Sensei: Einfach erklären & Tipps</button>
+                    <button class="btn-stroke-ctl" style="border-color:var(--accent-pink); color:var(--accent-pink);" onclick="askSenseiAboutCurrentGrammar()">Sensei: Einfach erklären & Tipps</button>
                 </div>
             </div>
             <div class="typing-container" style="text-align: left; box-shadow: none; border: 1px solid var(--border-color);">
@@ -2283,7 +2283,7 @@
         <div class="section-label">Wähle einen 5er Block</div>
 
         <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-            <button class="btn-main" style="flex: 1;" onclick="toggleKanjiOverview()">📖 Übersicht anzeigen</button>
+            <button class="btn-main" style="flex: 1;" onclick="toggleKanjiOverview()">Übersicht anzeigen</button>
         </div>
 
         <div id="kanji-overview-area" class="hidden">
@@ -2322,11 +2322,11 @@
 
                 <!-- Steuerung für Strichfolge aus der Lib -->
                 <div class="stroke-lib-controls">
-                    <button class="btn-stroke-ctl" id="btn-play-strokes" onclick="playKanjiStrokeAnimation()">▶ Strichfolge abspielen</button>
-                    <button class="btn-stroke-ctl" onclick="stepKanjiStroke(-1)">⏮ Zurück</button>
-                    <button class="btn-stroke-ctl" onclick="stepKanjiStroke(1)">⏭ Weiter</button>
-                    <button class="btn-stroke-ctl active" id="btn-toggle-numbers" onclick="toggleStrokeNumbers()">🔢 Nummern (1 2 3)</button>
-                    <button class="btn-stroke-ctl" onclick="clearKanjiCanvas()">🧹 Löschen</button>
+                    <button class="btn-stroke-ctl" id="btn-play-strokes" onclick="playKanjiStrokeAnimation()">Strichfolge abspielen</button>
+                    <button class="btn-stroke-ctl" onclick="stepKanjiStroke(-1)">Zurück</button>
+                    <button class="btn-stroke-ctl" onclick="stepKanjiStroke(1)">Weiter</button>
+                    <button class="btn-stroke-ctl active" id="btn-toggle-numbers" onclick="toggleStrokeNumbers()">Nummern (1 2 3)</button>
+                    <button class="btn-stroke-ctl" onclick="clearKanjiCanvas()">Löschen</button>
                 </div>
                 
                 <!-- Strich-für-Strich Diagramm (Evolution des Kanji aus Lib) -->
@@ -2417,11 +2417,11 @@
             <div class="section-label" style="margin-top: 0;">1. Test-Kategorie wählen</div>
             <div class="card-grid" style="margin-bottom: 18px;">
                 <div class="option-card active" id="custom-cat-vocab" onclick="setCustomTestCategory('vocab', this)">
-                    <h3>📚 Vokabel-Test</h3>
+                    <h3>Vokabel-Test</h3>
                     <p>Bedeutungen, Lesungen & Kontext für <span class="current-lvl">N5</span></p>
                 </div>
                 <div class="option-card" id="custom-cat-grammar" onclick="setCustomTestCategory('grammar', this)">
-                    <h3>📐 Grammatik-Test</h3>
+                    <h3>Grammatik-Test</h3>
                     <p>Partikeln, Satzbau (★), Lückentexte & Formen</p>
                 </div>
                 <div class="option-card" id="custom-cat-kanji" onclick="setCustomTestCategory('kanji', this)">
@@ -2429,30 +2429,30 @@
                     <p>On-/Kun-Lesungen, Bedeutungen & Komposita</p>
                 </div>
                 <div class="option-card" id="custom-cat-listening" onclick="setCustomTestCategory('listening', this)">
-                    <h3>🔊 Hörverständnis (Chōkai)</h3>
+                    <h3>Hörverständnis (Chōkai)</h3>
                     <p>Audio-Sätze & Vokabeln nach Gehör verstehen</p>
                 </div>
                 <div class="option-card" id="custom-cat-reading" onclick="setCustomTestCategory('reading', this)">
-                    <h3>📖 Leseverständnis (Dokkai)</h3>
+                    <h3>Leseverständnis (Dokkai)</h3>
                     <p>Sätze & Kurztexte ohne Furigana analysieren</p>
                 </div>
                 <div class="option-card" id="custom-cat-mix" onclick="setCustomTestCategory('mix', this)">
-                    <h3>🏆 JLPT Reach Mix-Test</h3>
+                    <h3>JLPT Reach Mix-Test</h3>
                     <p>Kompletter Querschnitt (Vokabeln, Kanji, Grammatik, Hören)</p>
                 </div>
             </div>
 
             <div class="section-label">2. Antwort-Format</div>
             <div class="toggle-group" style="margin-bottom: 18px;">
-                <button class="toggle-btn active" id="custom-fmt-mc" onclick="setCustomTestFormat('mc', this)">🎯 Multiple Choice</button>
-                <button class="toggle-btn" id="custom-fmt-write" onclick="setCustomTestFormat('write', this)">✍️ Selbst schreiben</button>
-                <button class="toggle-btn" id="custom-fmt-mix" onclick="setCustomTestFormat('mix', this)">🔀 Gemischt</button>
+                <button class="toggle-btn active" id="custom-fmt-mc" onclick="setCustomTestFormat('mc', this)">Multiple Choice</button>
+                <button class="toggle-btn" id="custom-fmt-write" onclick="setCustomTestFormat('write', this)">Selbst schreiben</button>
+                <button class="toggle-btn" id="custom-fmt-mix" onclick="setCustomTestFormat('mix', this)">Gemischt</button>
             </div>
 
             <div class="section-label">3. Richtung (für Vokabeln)</div>
             <div class="toggle-group" style="margin-bottom: 18px;">
-                <button class="toggle-btn active" onclick="setTestDirection('jp-de', this)">🇯🇵 JP → 🇩🇪 Deutsch</button>
-                <button class="toggle-btn" onclick="setTestDirection('de-jp', this)">🇩🇪 DE → 🇯🇵 Japanisch</button>
+                <button class="toggle-btn active" onclick="setTestDirection('jp-de', this)">JP → Deutsch</button>
+                <button class="toggle-btn" onclick="setTestDirection('de-jp', this)">DE → Japanisch</button>
             </div>
 
             <div class="section-label">4. Anzahl Fragen</div>
@@ -2463,13 +2463,13 @@
                 <button class="toggle-btn" onclick="setTestCount(50, this)">50 Fragen</button>
             </div>
 
-            <button class="btn-main" onclick="startCustomModularTest()">🚀 Individuellen Test starten</button>
+            <button class="btn-main" onclick="startCustomModularTest()">Individuellen Test starten</button>
         </div>
 
         <div class="reach-card" style="border-color: var(--accent-pink);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                 <div>
-                    <h3 style="color:var(--primary-dark); font-size:18px; margin-bottom:4px;">🏛️ Offizielle JLPT Prüfungs-Simulationen</h3>
+                    <h3 style="color:var(--primary-dark); font-size:18px; margin-bottom:4px;">Offizielle JLPT Prüfungs-Simulationen</h3>
                     <p style="font-size:13px; color:var(--text-light);">Vollständige Probetests mit Sektionen, Timer, ★-Satzbau, Lesetexten und Hörverständnis (聴解).</p>
                 </div>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -2495,8 +2495,8 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
                 <span class="badge" id="mod-test-cat-badge">Grammatik</span>
                 <div style="display:flex; gap:8px;">
-                    <button type="button" class="btn-stroke-ctl" id="mod-test-audio-btn" onclick="speakModularTestCurrent()" title="Frage vorlesen">🔊 Anhören</button>
-                    <button type="button" class="btn-stroke-ctl" onclick="askSenseiAboutModularQuestion()" style="border-color:var(--accent-pink); color:var(--accent-pink);">👨‍🏫 Sensei um Tipp / Erklärung bitten</button>
+                    <button type="button" class="btn-stroke-ctl" id="mod-test-audio-btn" onclick="speakModularTestCurrent()" title="Frage vorlesen">Anhören</button>
+                    <button type="button" class="btn-stroke-ctl" onclick="askSenseiAboutModularQuestion()" style="border-color:var(--accent-pink); color:var(--accent-pink);">Sensei um Tipp / Erklärung bitten</button>
                 </div>
             </div>
 
@@ -2525,7 +2525,7 @@
     <main id="view-reach" class="hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
             <div>
-                <h1>🎯 JLPT Reach & Lernplan <span class="badge current-lvl">N5</span></h1>
+                <h1>JLPT Reach & Lernplan <span class="badge current-lvl">N5</span></h1>
                 <p class="subtitle" style="margin-bottom:0;">Was du für <span class="current-lvl">N5</span> lernen musst, wie weit du bist und was deine nächsten Schritte zur Bestehensgrenze sind.</p>
             </div>
             <div style="display:flex; gap:6px; background:var(--white); padding:6px; border-radius:14px; border:1px solid var(--border-color);">
@@ -2547,14 +2547,14 @@
         <div class="reach-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                 <div>
-                    <h3 style="font-size:18px; color:var(--primary-dark);">📋 Offizieller Lernkatalog: Was du für <span class="current-lvl">N5</span> beherrschen musst</h3>
+                    <h3 style="font-size:18px; color:var(--primary-dark);">Offizieller Lernkatalog: Was du für <span class="current-lvl">N5</span> beherrschen musst</h3>
                     <p style="font-size:12px; color:var(--text-light);">Klicke auf einen Eintrag, um ihn dir sofort vom Sensei erklären zu lassen oder direkt zu üben.</p>
                 </div>
                 <div class="syllabus-tabs" style="margin-bottom:0;">
-                    <button class="syllabus-tab active" id="syl-tab-roadmap" onclick="switchSyllabusTab('roadmap')">🗺️ Level-Guide & Tipps</button>
-                    <button class="syllabus-tab" id="syl-tab-grammar" onclick="switchSyllabusTab('grammar')">📐 Pflicht-Grammatik</button>
+                    <button class="syllabus-tab active" id="syl-tab-roadmap" onclick="switchSyllabusTab('roadmap')">Level-Guide & Tipps</button>
+                    <button class="syllabus-tab" id="syl-tab-grammar" onclick="switchSyllabusTab('grammar')">Pflicht-Grammatik</button>
                     <button class="syllabus-tab" id="syl-tab-kanji" onclick="switchSyllabusTab('kanji')">漢 Pflicht-Kanji</button>
-                    <button class="syllabus-tab" id="syl-tab-vocab" onclick="switchSyllabusTab('vocab')">📚 Kern-Vokabular</button>
+                    <button class="syllabus-tab" id="syl-tab-vocab" onclick="switchSyllabusTab('vocab')">Kern-Vokabular</button>
                 </div>
             </div>
             <div id="reach-syllabus-content"></div>
@@ -2563,7 +2563,7 @@
 
     <!-- NEUE ANSICHT: SENSEI / TUTOREN-LOUNGE (OHNE PERMANENTE INTRO-HEADER-BOX) -->
     <main id="view-sensei" class="hidden">
-        <h1>👨‍🏫 Dein JLPT Sensei</h1>
+        <h1>Dein JLPT Sensei</h1>
         <p class="subtitle">Frag nach Vokabeln (DE/JP/Romaji), Verb-Konjugationen, Kanji, Partikeln, Grammatik oder lass ganze japanische Sätze zerlegen.</p>
 
         <!-- Tutor Selection Cards -->
@@ -2574,14 +2574,14 @@
             <div class="sensei-chat-messages" id="sensei-chat-messages"></div>
 
             <div class="sensei-quick-chips" id="sensei-quick-chips">
-                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('what_to_learn')">📋 Was muss ich für <span class="current-lvl">N5</span> lernen?</button>
-                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('explain_grammar')">📐 Grammatikpunkt erklären</button>
-                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('wa_vs_ga')">⚖️ は (wa) vs. が (ga)</button>
-                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('ni_vs_de')">📍 に (ni) vs. で (de)</button>
-                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('te_form')">🔄 て-Form Regeln</button>
+                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('what_to_learn')">Was muss ich für <span class="current-lvl">N5</span> lernen?</button>
+                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('explain_grammar')">Grammatikpunkt erklären</button>
+                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('wa_vs_ga')">は (wa) vs. が (ga)</button>
+                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('ni_vs_de')">に (ni) vs. で (de)</button>
+                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('te_form')">て-Form Regeln</button>
                 <button class="sensei-chip" onclick="sendSenseiQuickPrompt('kanji_tip')">漢 Kanji-Analyse</button>
-                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('weak_words')">⚠️ Meine Problemwörter</button>
-                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('exam_strategy')">🏛️ JLPT Strategie</button>
+                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('weak_words')">Meine Problemwörter</button>
+                <button class="sensei-chip" onclick="sendSenseiQuickPrompt('exam_strategy')">JLPT Strategie</button>
             </div>
 
             <div class="sensei-input-bar">
@@ -2595,22 +2595,22 @@
     <main id="view-sentence-context" class="hidden">
         <div class="fc-header">
             <span style="cursor:pointer;" onclick="switchTab('lernen')">← Menü</span>
-            <span id="sctx-header-title" style="font-weight:800; color:var(--primary-dark);">💬 Satz-Kontext Training</span>
+            <span id="sctx-header-title" style="font-weight:800; color:var(--primary-dark);">Satz-Kontext Training</span>
             <span style="font-weight:700;"><span id="sctx-current-num">1</span>/<span id="sctx-total-num">20</span></span>
         </div>
 
         <div class="toggle-group" style="margin-bottom: 12px;">
-            <button class="toggle-btn" onclick="switchActiveBlockMode('karteikarten')">🗂️ Karten</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('schreiben')">✍️ Schreiben</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('multiple')">🎯 Multiple Choice</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('match')">🧩 Match</button>
-            <button class="toggle-btn active" onclick="switchActiveBlockMode('satz')">💬 Satz</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('karteikarten')">Karten</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('schreiben')">Schreiben</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('multiple')">Multiple Choice</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('match')">Match</button>
+            <button class="toggle-btn active" onclick="switchActiveBlockMode('satz')">Satz</button>
         </div>
 
         <div class="toggle-group" style="margin-bottom: 14px; background: var(--subtle-bg);">
-            <button class="toggle-btn active" id="sctx-sub-study" onclick="setSentenceContextSubMode('study')" style="padding:9px; font-size:12.5px;">📖 Kontext-Karte (Satz & Übersetzung)</button>
-            <button class="toggle-btn" id="sctx-sub-cloze" onclick="setSentenceContextSubMode('cloze')" style="padding:9px; font-size:12.5px;">🧩 Satz-Lückentext (Quiz)</button>
-            <button class="toggle-btn" id="sctx-sub-write" onclick="setSentenceContextSubMode('write')" style="padding:9px; font-size:12.5px;">✍️ Im Satz schreiben</button>
+            <button class="toggle-btn active" id="sctx-sub-study" onclick="setSentenceContextSubMode('study')" style="padding:9px; font-size:12.5px;">Kontext-Karte (Satz & Übersetzung)</button>
+            <button class="toggle-btn" id="sctx-sub-cloze" onclick="setSentenceContextSubMode('cloze')" style="padding:9px; font-size:12.5px;">Satz-Lückentext (Quiz)</button>
+            <button class="toggle-btn" id="sctx-sub-write" onclick="setSentenceContextSubMode('write')" style="padding:9px; font-size:12.5px;">Im Satz schreiben</button>
         </div>
 
         <div class="progress-bar" style="margin-bottom: 18px;">
@@ -2624,8 +2624,8 @@
                     <span class="srs-pill" id="sctx-srs-badge">Box 1</span>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
-                    <button type="button" class="btn-stroke-ctl" onclick="speakCurrentContextSentence()" title="Ganzen Beispielsatz vorlesen">🔊 Satz anhören</button>
-                    <button type="button" class="btn-stroke-ctl" onclick="speakCurrentWord(event)" title="Einzelne Vokabel vorlesen">🔊 Wort</button>
+                    <button type="button" class="btn-stroke-ctl" onclick="speakCurrentContextSentence()" title="Ganzen Beispielsatz vorlesen">Satz anhören</button>
+                    <button type="button" class="btn-stroke-ctl" onclick="speakCurrentWord(event)" title="Einzelne Vokabel vorlesen">Wort</button>
                     <button type="button" class="star-btn" id="sctx-fav-btn" onclick="toggleCurrentWordFavorite(event)" title="Als Favorit markieren">★</button>
                 </div>
             </div>
@@ -2642,7 +2642,7 @@
 
             <!-- Sub-Mode 1: Kontext-Karte Aktionen -->
             <div id="sctx-study-area" style="margin-top: 18px;">
-                <button type="button" id="sctx-btn-reveal" class="btn-main" style="background: var(--primary-light); margin-bottom: 14px;" onclick="revealSentenceContextCard()">👁️ Übersetzung & Wortbedeutung aufdecken</button>
+                <button type="button" id="sctx-btn-reveal" class="btn-main" style="background: var(--primary-light); margin-bottom: 14px;" onclick="revealSentenceContextCard()">Übersetzung & Wortbedeutung aufdecken</button>
                 <div id="sctx-study-actions" class="hidden" style="display:flex; gap:14px; justify-content:center;">
                     <button type="button" class="btn-fc btn-nochmal" style="flex:1;" onclick="gradeSentenceContextCard(false)">✕ Nochmal üben</button>
                     <button type="button" class="btn-fc btn-gewusst" style="flex:1;" onclick="gradeSentenceContextCard(true)">✓ Im Kontext verstanden</button>
@@ -2729,9 +2729,9 @@
         <p class="subtitle">Verfolge deinen Lernfortschritt, dein SRS-Gedächtnis und deine Erfolge.</p>
 
         <div class="stats-grid">
-            <div class="result-stat"><span class="stat-val" id="stats-streak">0</span><span class="stat-label">🔥 Tage Streak</span></div>
-            <div class="result-stat"><span class="stat-val" id="stats-xp">0</span><span class="stat-label">⭐ Gesamt-XP</span></div>
-            <div class="result-stat"><span class="stat-val" id="stats-vocab">0</span><span class="stat-label">📚 Vokabeln gelernt</span></div>
+            <div class="result-stat"><span class="stat-val" id="stats-streak">0</span><span class="stat-label">Tage Streak</span></div>
+            <div class="result-stat"><span class="stat-val" id="stats-xp">0</span><span class="stat-label">Gesamt-XP</span></div>
+            <div class="result-stat"><span class="stat-val" id="stats-vocab">0</span><span class="stat-label">Vokabeln gelernt</span></div>
             <div class="result-stat"><span class="stat-val" id="stats-kanji">0</span><span class="stat-label">漢 Kanji gelernt</span></div>
         </div>
 
@@ -2751,15 +2751,15 @@
     <main id="view-match" class="hidden">
         <div class="fc-header">
             <span style="cursor:pointer;" onclick="stopMatchGame(); switchTab('lernen')">← Menü</span>
-            <span style="font-weight:700; color:var(--primary-dark);">🧩 Speed-Match · Runde <span id="match-round-num">1</span></span>
-            <span style="font-weight:700; color:var(--accent-pink);">⏱ <span id="match-timer">0.0</span>s · 🔥 <span id="match-combo">0</span>x</span>
+            <span style="font-weight:700; color:var(--primary-dark);">Speed-Match · Runde <span id="match-round-num">1</span></span>
+            <span style="font-weight:700; color:var(--accent-pink);">Zeit: <span id="match-timer">0.0</span>s · Combo: <span id="match-combo">0</span>x</span>
         </div>
         <div class="toggle-group" style="margin-bottom: 18px;">
-            <button class="toggle-btn" onclick="switchActiveBlockMode('karteikarten')">🗂️ Karten</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('schreiben')">✍️ Schreiben</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('multiple')">🎯 Multiple Choice</button>
-            <button class="toggle-btn active" onclick="switchActiveBlockMode('match')">🧩 Match</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('satz')">💬 Satz</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('karteikarten')">Karten</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('schreiben')">Schreiben</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('multiple')">Multiple Choice</button>
+            <button class="toggle-btn active" onclick="switchActiveBlockMode('match')">Match</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('satz')">Satz</button>
         </div>
         <p class="subtitle" style="text-align:center; margin-bottom:10px;">Finde die zusammenpassenden Paare aus Japanisch und Bedeutung!</p>
         <div class="match-grid">
@@ -2777,7 +2777,7 @@
         
         <!-- KANA HUB NAVIGATION -->
         <div class="kana-hub-tabs">
-            <button class="kana-hub-tab active" id="btn-kana-tab-duo" onclick="switchKanaHubView('duo')">🚀 Duolingo-Übungen</button>
+            <button class="kana-hub-tab active" id="btn-kana-tab-duo" onclick="switchKanaHubView('duo')">Duolingo-Übungen</button>
             <button class="kana-hub-tab" id="btn-kana-tab-hiragana" onclick="switchKanaHubView('hiragana')">あ Hiragana</button>
             <button class="kana-hub-tab" id="btn-kana-tab-katakana" onclick="switchKanaHubView('katakana')">ア Katakana</button>
         </div>
@@ -2791,7 +2791,7 @@
                 
                 <div class="section-label" style="margin-top:0;">Wähle dein Zeichensystem</div>
                 <div class="toggle-group" style="margin-bottom:20px;">
-                    <button class="toggle-btn active" id="duo-scope-all" onclick="setDuoScope('all')">🔀 Hiragana & Katakana</button>
+                    <button class="toggle-btn active" id="duo-scope-all" onclick="setDuoScope('all')">Hiragana & Katakana</button>
                     <button class="toggle-btn" id="duo-scope-hira" onclick="setDuoScope('hiragana')">あ Nur Hiragana</button>
                     <button class="toggle-btn" id="duo-scope-kata" onclick="setDuoScope('katakana')">ア Nur Katakana</button>
                 </div>
@@ -2799,24 +2799,24 @@
                 <div class="section-label">Wähle deinen Übungs-Modus</div>
                 <div class="card-grid" style="margin-bottom:24px;">
                     <div class="option-card active" id="duo-mode-mix" onclick="setDuoMode('mix')">
-                        <h3>🌟 Duolingo Lektion</h3>
+                        <h3>Duolingo Lektion</h3>
                         <p>10 abwechslungsreiche Übungen (Hören, Lesen, Paare verbinden, Wörter bilden)</p>
                     </div>
                     <div class="option-card" id="duo-mode-pairs" onclick="setDuoMode('pairs')">
-                        <h3>🧩 Paare verbinden</h3>
+                        <h3>Paare verbinden</h3>
                         <p>Das beliebte Duolingo Match-Minispiel: Finde passende Kana- & Romaji-Paare</p>
                     </div>
                     <div class="option-card" id="duo-mode-listening" onclick="setDuoMode('listening')">
-                        <h3>🔊 Hörverständnis</h3>
+                        <h3>Hörverständnis</h3>
                         <p>Höre die Aussprache und wähle das passende Schriftzeichen</p>
                     </div>
                     <div class="option-card" id="duo-mode-words" onclick="setDuoMode('words')">
-                        <h3>🔤 Wörter zusammensetzen</h3>
+                        <h3>Wörter zusammensetzen</h3>
                         <p>Bilde japanische Alltagswörter Silbe für Silbe (z. B. Sushi, Neko, Sakura)</p>
                     </div>
                 </div>
 
-                <button class="btn-main" onclick="startDuolingoKanaSession()" style="font-size:17px; padding:16px;">🚀 Übung jetzt starten (+15 XP)</button>
+                <button class="btn-main" onclick="startDuolingoKanaSession()" style="font-size:17px; padding:16px;">Übung jetzt starten (+15 XP)</button>
             </div>
 
             <!-- Aktive Duolingo Lektion -->
@@ -2826,7 +2826,7 @@
                     <div class="duo-progress-track">
                         <div class="duo-progress-bar" id="duo-progress-bar" style="width: 0%;"></div>
                     </div>
-                    <div class="duo-xp-badge" id="duo-xp-counter">⭐ 0 XP</div>
+                    <div class="duo-xp-badge" id="duo-xp-counter">0 XP</div>
                 </div>
 
                 <!-- Dynamischer Aufgaben-Container -->
@@ -2836,7 +2836,7 @@
                 <div id="duo-feedback-sheet" class="duo-feedback-sheet hidden">
                     <div class="duo-feedback-content">
                         <div style="display:flex; align-items:center; gap:12px;">
-                            <span id="duo-feedback-icon" style="font-size:32px;">✅</span>
+                            <span id="duo-feedback-icon" style="font-size:24px; font-weight:800;">OK</span>
                             <div>
                                 <div class="duo-feedback-text" id="duo-feedback-title">Super gemacht!</div>
                                 <div class="duo-feedback-sub" id="duo-feedback-subtitle"></div>
@@ -2850,7 +2850,7 @@
             <!-- Lektions-Abschluss (Duolingo Style Celebration) -->
             <div id="duo-completion-view" class="duo-lesson-container hidden">
                 <div class="duo-complete-card">
-                    <div class="duo-trophy">🎉</div>
+                    <div class="duo-trophy" style="font-size:28px; font-weight:800;">Fertig!</div>
                     <h2 style="font-size:28px; color:var(--primary-dark); margin-bottom:8px;">Lektion abgeschlossen!</h2>
                     <p style="color:var(--text-light); font-size:15px;">Du hast deine Kana-Kenntnisse erfolgreich trainiert.</p>
                     
@@ -2883,22 +2883,22 @@
         <div class="fc-header">
             <span style="cursor:pointer;" onclick="switchTab('lernen')">← Menü</span>
             <span style="background: #f0f0f0; padding: 2px 8px; border-radius: 10px;" id="fc-direction-display">JP→DE</span>
-            <span style="color: var(--accent-pink); font-weight:bold;"><span id="fc-learned-count">0</span> ✔</span>
+            <span style="color: var(--accent-pink); font-weight:bold;"><span id="fc-learned-count">0</span> gelernt</span>
         </div>
 
         <div class="toggle-group" style="margin-bottom: 16px;">
-            <button class="toggle-btn active" onclick="switchActiveBlockMode('karteikarten')">🗂️ Karten</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('schreiben')">✍️ Schreiben</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('multiple')">🎯 Multiple Choice</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('match')">🧩 Match</button>
-            <button class="toggle-btn" onclick="switchActiveBlockMode('satz')">💬 Satz</button>
+            <button class="toggle-btn active" onclick="switchActiveBlockMode('karteikarten')">Karten</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('schreiben')">Schreiben</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('multiple')">Multiple Choice</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('match')">Match</button>
+            <button class="toggle-btn" onclick="switchActiveBlockMode('satz')">Satz</button>
         </div>
         
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-light); margin-bottom:5px;">
             <span>Karte <span id="fc-current-num">1</span>/<span id="fc-total-num">20</span> · <span id="fc-srs-badge" class="srs-pill">Box 1</span></span>
             <div style="display:flex; gap:8px; align-items:center;">
-                <button class="btn-stroke-ctl" style="padding:4px 10px; font-size:11px; border-color:var(--accent-pink); color:var(--accent-pink);" onclick="explainCurrentVocabWithSensei('fc')" title="Nuancen & Beispielsatz anzeigen">💡 Details</button>
-                <button class="icon-btn" onclick="speakCurrentWord(event)" title="Aussprache anhören">🔊</button>
+                <button class="btn-stroke-ctl" style="padding:4px 10px; font-size:11px; border-color:var(--accent-pink); color:var(--accent-pink);" onclick="explainCurrentVocabWithSensei('fc')" title="Nuancen & Beispielsatz anzeigen">Details</button>
+                <button class="icon-btn" onclick="speakCurrentWord(event)" title="Aussprache anhören">Audio</button>
                 <button class="star-btn" id="fc-fav-btn" onclick="toggleCurrentWordFavorite(event)" title="Als Favorit markieren">★</button>
             </div>
         </div>
@@ -2935,22 +2935,22 @@
     <main id="view-typing" class="hidden">
         <div class="fc-header">
             <span style="cursor:pointer;" onclick="switchTab('lernen')">← Menü</span>
-            <span id="typing-mode-header-label" style="font-weight:700; color:var(--primary-dark);">✍️ Schreib-Training</span>
+            <span id="typing-mode-header-label" style="font-weight:700; color:var(--primary-dark);">Schreib-Training</span>
             <span><span id="type-current-num">1</span>/<span id="type-total-num">20</span></span>
         </div>
 
         <div id="typing-block-mode-bar" class="toggle-group" style="margin-bottom: 12px;">
-            <button class="toggle-btn" id="bm-btn-fc" onclick="switchActiveBlockMode('karteikarten')">🗂️ Karten</button>
-            <button class="toggle-btn active" id="bm-btn-write" onclick="switchActiveBlockMode('schreiben')">✍️ Schreiben</button>
-            <button class="toggle-btn" id="bm-btn-mc" onclick="switchActiveBlockMode('multiple')">🎯 Multiple Choice</button>
-            <button class="toggle-btn" id="bm-btn-match" onclick="switchActiveBlockMode('match')">🧩 Match</button>
-            <button class="toggle-btn" id="bm-btn-satz" onclick="switchActiveBlockMode('satz')">💬 Satz</button>
+            <button class="toggle-btn" id="bm-btn-fc" onclick="switchActiveBlockMode('karteikarten')">Karten</button>
+            <button class="toggle-btn active" id="bm-btn-write" onclick="switchActiveBlockMode('schreiben')">Schreiben</button>
+            <button class="toggle-btn" id="bm-btn-mc" onclick="switchActiveBlockMode('multiple')">Multiple Choice</button>
+            <button class="toggle-btn" id="bm-btn-match" onclick="switchActiveBlockMode('match')">Match</button>
+            <button class="toggle-btn" id="bm-btn-satz" onclick="switchActiveBlockMode('satz')">Satz</button>
         </div>
 
         <div id="typing-dir-switch-bar" class="toggle-group" style="margin-bottom: 14px; background:#eaeef6;">
-            <button class="toggle-btn active" id="inline-dir-jp-de" style="padding:8px; font-size:12px;" onclick="setDirectionInline('jp-de')">🇯🇵 JP → 🇩🇪 Deutsch schreiben</button>
-            <button class="toggle-btn" id="inline-dir-de-jp" style="padding:8px; font-size:12px;" onclick="setDirectionInline('de-jp')">🇩🇪 DE → 🇯🇵 Japanisch schreiben</button>
-            <button class="toggle-btn" id="inline-dir-mix" style="padding:8px; font-size:12px;" onclick="setDirectionInline('mix')">🔀 Beide Sprachen</button>
+            <button class="toggle-btn active" id="inline-dir-jp-de" style="padding:8px; font-size:12px;" onclick="setDirectionInline('jp-de')">JP → Deutsch schreiben</button>
+            <button class="toggle-btn" id="inline-dir-de-jp" style="padding:8px; font-size:12px;" onclick="setDirectionInline('de-jp')">DE → Japanisch schreiben</button>
+            <button class="toggle-btn" id="inline-dir-mix" style="padding:8px; font-size:12px;" onclick="setDirectionInline('mix')">Beide Sprachen</button>
         </div>
 
         <div class="progress-bar" style="margin-bottom: 20px;">
@@ -2961,9 +2961,9 @@
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span class="badge" id="type-badge">Verben</span>
                 <div style="display:flex; gap:8px; align-items:center;">
-                    <button class="btn-stroke-ctl" style="padding:4px 10px; font-size:11px; border-color:var(--accent-pink); color:var(--accent-pink);" onclick="explainCurrentVocabWithSensei('type')" title="Details & Kanji-Bausteine zu dieser Vokabel">💡 Details</button>
-                    <button class="icon-btn" onclick="speakCurrentWord(event)" title="Aussprache anhören">🔊</button>
-                    <button class="icon-btn" id="btn-typing-hint" onclick="showTypingHint()" title="Buchstaben-Tipp anzeigen">💡</button>
+                    <button class="btn-stroke-ctl" style="padding:4px 10px; font-size:11px; border-color:var(--accent-pink); color:var(--accent-pink);" onclick="explainCurrentVocabWithSensei('type')" title="Details & Kanji-Bausteine zu dieser Vokabel">Details</button>
+                    <button class="icon-btn" onclick="speakCurrentWord(event)" title="Aussprache anhören">Audio</button>
+                    <button class="icon-btn" id="btn-typing-hint" onclick="showTypingHint()" title="Buchstaben-Tipp anzeigen">Tipp</button>
                     <button class="star-btn" id="type-fav-btn" onclick="toggleCurrentWordFavorite(event)" title="Favorit">★</button>
                 </div>
             </div>
@@ -2972,7 +2972,7 @@
             <div class="fc-word" id="type-word" style="margin-top:4px; color:var(--primary-dark);">ある</div>
             <div id="type-ctx-box" class="ctx-sentence-box"></div>
             <div>
-                <span id="type-target-lang-badge" class="target-lang-banner">✍️ Schreibe auf Deutsch</span>
+                <span id="type-target-lang-badge" class="target-lang-banner">Schreibe auf Deutsch</span>
             </div>
             <p id="type-hint" style="color:var(--text-light); font-size:13px; margin-bottom:10px;">Übersetze das Wort in die gesuchte Sprache</p>
             
@@ -3380,17 +3380,17 @@
             vocabCountLabel: "Vokabeln",
             learnedLabel: "gelernt",
             modeLabel: "Lernmodus",
-            modeFlash: "🗂️ Karteikarten",
+            modeFlash: "Karteikarten",
             modeFlashDesc: "3D-Karte umdrehen, Beispielsatz, Audio & SRS",
-            modeWrite: "✍️ Schreib-Training",
+            modeWrite: "Schreib-Training",
             modeWriteDesc: "Antwort in der jeweiligen Sprache schreiben",
-            modeQuiz: "✍️ Schreib-Training",
+            modeQuiz: "Schreib-Training",
             modeQuizDesc: "Antwort in der jeweiligen Sprache schreiben",
-            modeMc: "🎯 Multiple Choice",
+            modeMc: "Multiple Choice",
             modeMcDesc: "4 Optionen & Hörverständnis",
-            modeMatch: "🧩 Speed-Match",
+            modeMatch: "Speed-Match",
             modeMatchDesc: "Paare auf Zeit zuordnen",
-            modeSentence: "💬 Satz-Kontext (Im Satz lernen)",
+            modeSentence: "Satz-Kontext (Im Satz lernen)",
             modeSentenceDesc: "Vokabeln im ganzen japanischen Satz mit deutscher Übersetzung, Audio & Lückentext-Training lernen statt nur einzeln",
             dirLabel: "Richtung / Zielsprache",
             startBtn: "Lernen starten",
@@ -3426,17 +3426,17 @@
             vocabCountLabel: "Vocabulary",
             learnedLabel: "learned",
             modeLabel: "Learning Mode",
-            modeFlash: "🗂️ Flashcards",
+            modeFlash: "Flashcards",
             modeFlashDesc: "Flip 3D card, context sentence, audio & SRS",
-            modeWrite: "✍️ Writing Training",
+            modeWrite: "Writing Training",
             modeWriteDesc: "Write the answer in the respective language",
-            modeQuiz: "✍️ Writing Training",
+            modeQuiz: "Writing Training",
             modeQuizDesc: "Write the answer in the respective language",
-            modeMc: "🎯 Multiple Choice",
+            modeMc: "Multiple Choice",
             modeMcDesc: "4 options & audio",
-            modeMatch: "🧩 Speed-Match",
+            modeMatch: "Speed-Match",
             modeMatchDesc: "Match pairs against the clock",
-            modeSentence: "💬 Sentence Context (Learn in Context)",
+            modeSentence: "Sentence Context (Learn in Context)",
             modeSentenceDesc: "Learn vocabulary in full Japanese sentences with translations, audio & cloze exercises instead of isolated words",
             dirLabel: "Direction / Target Language",
             startBtn: "Start Learning",
@@ -3497,9 +3497,9 @@
         const t = uiTranslations[state.lang];
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.innerText = val; };
         setTxt('ui-level-label', t.levelLabel);
-        setTxt('tab-lernhub', state.lang === 'en' ? '🏠 Learn Hub' : '🏠 Lern-Hub');
+        setTxt('tab-lernhub', state.lang === 'en' ? 'Learn Hub' : 'Lern-Hub');
         setTxt('tab-lernen', state.lang === 'en' ? 'Vocab' : 'Vokabeln');
-        setTxt('tab-hoeren', state.lang === 'en' ? '🎧 Listening' : '🎧 Hören');
+        setTxt('tab-hoeren', state.lang === 'en' ? 'Listening' : 'Hören');
         setTxt('tab-liste', t.tabListe);
         setTxt('tab-lesen', t.tabLesen);
         setTxt('tab-kanji', t.tabKanji);
@@ -3528,10 +3528,10 @@
         setTxt('ui-dir-label', t.dirLabel);
         setTxt('dir-jp-de', state.lang === 'en' ? 'JP → English' : 'JP → Deutsch');
         setTxt('dir-de-jp', state.lang === 'en' ? 'English → JP' : 'Deutsch → JP');
-        setTxt('dir-mix', state.lang === 'en' ? '🔀 Both Languages' : '🔀 Beide Sprachen');
-        setTxt('inline-dir-jp-de', state.lang === 'en' ? '🇯🇵 JP → 🇬🇧 Write English' : '🇯🇵 JP → 🇩🇪 Deutsch schreiben');
-        setTxt('inline-dir-de-jp', state.lang === 'en' ? '🇬🇧 EN → 🇯🇵 Write Japanese' : '🇩🇪 DE → 🇯🇵 Japanisch schreiben');
-        setTxt('inline-dir-mix', state.lang === 'en' ? '🔀 Both Languages' : '🔀 Beide Sprachen');
+        setTxt('dir-mix', state.lang === 'en' ? 'Both Languages' : 'Beide Sprachen');
+        setTxt('inline-dir-jp-de', state.lang === 'en' ? 'JP → Write English' : 'JP → Deutsch schreiben');
+        setTxt('inline-dir-de-jp', state.lang === 'en' ? 'EN → Write Japanese' : 'DE → Japanisch schreiben');
+        setTxt('inline-dir-mix', state.lang === 'en' ? 'Both Languages' : 'Beide Sprachen');
         setTxt('ui-start-btn', t.startBtn);
         setTxt('ui-block-label', state.lang === 'en' ? `Select a block (${state.blockSize} words each)` : `Wähle einen Block (je ${state.blockSize} Vokabeln)`);
         setTxt('ui-block-size-text', state.lang === 'en' ? 'Words per block:' : 'Vokabeln pro Block:');
@@ -3605,9 +3605,9 @@
                     <div>
                         <h3>${exam.title}</h3>
                         <div class="exam-meta-tags">
-                            <span class="exam-tag">⏱ ${totalMinutes} Min.</span>
-                            <span class="exam-tag">📝 ${totalQ} Fragen</span>
-                            <span class="exam-tag">📚 ${exam.sections.length} Sektionen</span>
+                            <span class="exam-tag">${totalMinutes} Min.</span>
+                            <span class="exam-tag">${totalQ} Fragen</span>
+                            <span class="exam-tag">${exam.sections.length} Sektionen</span>
                         </div>
                     </div>
                     <button class="btn-main" style="width: auto; padding: 10px 24px; font-size: 14px; white-space: nowrap;">Starten →</button>
@@ -3677,7 +3677,7 @@
         let html = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                 <div class="exam-question-title" style="margin-bottom:0;">Frage ${qIndex + 1} von ${state.currentExam.allQuestions.length}</div>
-                <button type="button" class="btn-stroke-ctl" style="border-color:var(--accent-pink); color:var(--accent-pink); padding:4px 12px; font-size:12px;" onclick="showExamSenseiHint(${qIndex})">👨‍🏫 Sensei-Tipp anzeigen</button>
+                <button type="button" class="btn-stroke-ctl" style="border-color:var(--accent-pink); color:var(--accent-pink); padding:4px 12px; font-size:12px;" onclick="showExamSenseiHint(${qIndex})">Sensei-Tipp anzeigen</button>
             </div>
             <div class="exam-question-text">${question.question}</div>
             <div id="exam-sensei-hint-box" class="tutor-explain-box hidden" style="margin-bottom:20px;"></div>
@@ -3687,8 +3687,8 @@
             const escAudio = String(question.audioText).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             html += `
                 <div class="listening-task" style="text-align:center; margin-bottom:24px; border:1px solid var(--border-color);">
-                    <div style="font-size:13px; font-weight:700; color:var(--badge-blue-text); margin-bottom:10px;">🎧 Hörverständnis-Aufgabe (聴解) – Klicke zum Abspielen</div>
-                    <button type="button" class="btn-speak" style="font-size:16px; padding:12px 28px;" onclick="speak('${escAudio}')">🔊 Audio abspielen</button>
+                    <div style="font-size:13px; font-weight:700; color:var(--badge-blue-text); margin-bottom:10px;">Hörverständnis-Aufgabe (聴解) – Klicke zum Abspielen</div>
+                    <button type="button" class="btn-speak" style="font-size:16px; padding:12px 28px;" onclick="speak('${escAudio}')">Audio abspielen</button>
                 </div>
             `;
         }
@@ -3976,7 +3976,7 @@
             html += `
                     </div>
                     <div class="exam-feedback">
-                        <h4>👨‍🏫 Sensei-Erklärung & Übersetzung</h4>
+                        <h4>Sensei-Erklärung & Übersetzung</h4>
                         ${q.translation ? `<p style="font-style:italic; color:var(--text-light); margin-bottom:6px;">„${q.translation}“</p>` : ''}
                         <p>${q.explanation || 'Keine Erklärung verfügbar.'}</p>
                     </div>
@@ -4105,7 +4105,7 @@
                 lessonNode.className = 'path-step-wrapper path-lesson-node';
                 lessonNode.innerHTML = `
                     <div class="path-step ${statusClass}" onclick="startSubLesson('${unit.id}', '${lesson.id}')">
-                        ${isAlreadyPassed ? '✓' : (isLocked ? '🔒' : '★')}
+                        ${isAlreadyPassed ? '✓' : (isLocked ? '' : '★')}
                     </div>
                     <div class="path-step-label">${lesson.title}</div>
                 `;
@@ -4126,7 +4126,7 @@
             const completionDiv = document.createElement('div'); 
             completionDiv.className = 'level-complete-card';
             completionDiv.innerHTML = `
-                <h3>🎉 ${state.level} GEMEISTERT!</h3>
+                <h3>${state.level} GEMEISTERT!</h3>
                 <p>Du hast alle Units abgeschlossen. Bereit für die nächste Herausforderung?</p>
                 <button class="btn-main" style="margin-top:15px;" onclick="changeLevel(1)">Zum nächsten JLPT Level →</button>
             `;
@@ -23553,7 +23553,7 @@
                         <div style="margin-top:15px; padding-left:15px; border-left: 3px solid var(--accent-pink);">
                             ${section.examples.map(ex => {
                                 const escJp = (ex.jp || '').replace(/'/g, "\\'");
-                                return `<p style="margin-bottom:10px;"><strong style="cursor:pointer;" onclick="speak('${escJp}')" title="Klicken zum Anhören">${ex.jp} 🔊</strong><br><span style="color:var(--text-light); font-size:14px;">${ex.de}</span></p>`;
+                                return `<p style="margin-bottom:10px;"><strong style="cursor:pointer;" onclick="speak('${escJp}')" title="Klicken zum Anhören">${ex.jp} </strong><br><span style="color:var(--text-light); font-size:14px;">${ex.de}</span></p>`;
                             }).join('')}
                         </div>
                     ` : ''}
@@ -25702,14 +25702,51 @@
         }
     }
 
+    function getLocalDateStr(dateObj) {
+        const d = dateObj || new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+    window.getLocalDateStr = getLocalDateStr;
+
+    function getEffectiveStreak() {
+        const today = getLocalDateStr();
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = getLocalDateStr(yesterday);
+
+        let streak = parseInt(localStorage.getItem('streakCount') || '0', 10);
+        if (isNaN(streak) || streak < 0) streak = 0;
+        const lastDate = localStorage.getItem('lastPracticeDate') || '';
+
+        if (lastDate === today) {
+            if (streak < 1) {
+                streak = 1;
+                localStorage.setItem('streakCount', '1');
+            }
+            return streak;
+        }
+        if (lastDate === yesterdayStr) {
+            return streak;
+        }
+        if (streak > 0 && lastDate) {
+            localStorage.setItem('streakCount', '0');
+        }
+        return 0;
+    }
+    window.getEffectiveStreak = getEffectiveStreak;
+
     function addXP(amount) {
         const currentXP = parseInt(localStorage.getItem('userXP') || '0', 10) + amount;
         localStorage.setItem('userXP', String(currentXP));
+        if (amount > 0) updateStreak();
         updateDailyGoalUI();
     }
 
     function incrementDailyProgress() {
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getLocalDateStr();
         const savedDate = localStorage.getItem('dailyGoalDate');
         let count = parseInt(localStorage.getItem('dailyGoalCount') || '0', 10);
         if (savedDate !== today) {
@@ -25725,24 +25762,28 @@
     function updateDailyGoalUI() {
         const xp = parseInt(localStorage.getItem('userXP') || '0', 10);
         const playerLvl = Math.floor(xp / 100) + 1;
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getLocalDateStr();
         const savedDate = localStorage.getItem('dailyGoalDate');
         const dailyCount = savedDate === today ? parseInt(localStorage.getItem('dailyGoalCount') || '0', 10) : 0;
-        const streak = parseInt(localStorage.getItem('streakCount') || '0', 10);
+        const streak = getEffectiveStreak();
 
         const xpEl = document.getElementById('xp-level-display');
         const progTextEl = document.getElementById('daily-progress-text');
         const fillEl = document.getElementById('daily-goal-fill');
         const streakBadgeEl = document.getElementById('home-streak-badge');
+        const statsStreakEl = document.getElementById('stats-streak');
+        const pathStreakEl = document.getElementById('streak-count-display');
 
-        if (xpEl) xpEl.innerText = `⭐ Level ${playerLvl} · ${xp} XP`;
+        if (xpEl) xpEl.innerText = `Level ${playerLvl} · ${xp} XP`;
         if (progTextEl) progTextEl.innerText = `${dailyCount} / 20`;
         if (fillEl) fillEl.style.width = `${Math.min(100, (dailyCount / 20) * 100)}%`;
-        if (streakBadgeEl) streakBadgeEl.innerText = `🔥 ${streak} ${streak === 1 ? 'Tag' : 'Tage'}`;
+        if (streakBadgeEl) streakBadgeEl.innerText = `Streak: ${streak} ${streak === 1 ? 'Tag' : 'Tage'}`;
+        if (statsStreakEl) statsStreakEl.innerText = String(streak);
+        if (pathStreakEl) pathStreakEl.innerText = String(streak);
     }
 
     function renderStats() {
-        const streak = parseInt(localStorage.getItem('streakCount') || '0', 10);
+        const streak = getEffectiveStreak();
         const xp = parseInt(localStorage.getItem('userXP') || '0', 10);
         let totalLearnedVocab = 0;
         let totalLearnedKanji = 0;
@@ -25822,7 +25863,7 @@
             }
             return `
                 <div class="achievement-card ${unlocked ? 'unlocked' : ''}">
-                    <div class="achievement-icon">${ach.icon || '🏆'}</div>
+                    <div class="achievement-icon">${ach.icon || ''}</div>
                     <div class="achievement-info">
                         <h4>${ach.title} ${unlocked ? '✓' : ''}</h4>
                         <p>${ach.description}</p>
@@ -25940,7 +25981,7 @@
         recognition.start();
         
         const feedback = document.getElementById('path-feedback-area');
-        feedback.innerHTML = "Ich höre zu... 🎤";
+        feedback.innerHTML = "Ich höre zu... ";
         
         recognition.onresult = (event) => {
             const transcript = event.results[0][0].transcript;
@@ -25965,26 +26006,34 @@
 
     // --- STREAK LOGIC ---
     function updateStreak() {
-        const today = new Date().toISOString().slice(0, 10);
-        let streak = parseInt(localStorage.getItem('streakCount') || '0');
-        const lastDate = localStorage.getItem('lastPracticeDate');
+        const today = getLocalDateStr();
+        let streak = parseInt(localStorage.getItem('streakCount') || '0', 10);
+        if (isNaN(streak) || streak < 0) streak = 0;
+        const lastDate = localStorage.getItem('lastPracticeDate') || '';
 
-        if (lastDate === today) return streak;
+        if (lastDate === today) {
+            if (streak < 1) {
+                streak = 1;
+                localStorage.setItem('streakCount', '1');
+            }
+            return streak;
+        }
 
         const yesterday = new Date();
         yesterday.setDate(yesterday.getDate() - 1);
-        const yesterdayStr = yesterday.toISOString().slice(0, 10);
+        const yesterdayStr = getLocalDateStr(yesterday);
 
         if (lastDate === yesterdayStr) {
-            streak++;
+            streak = Math.max(1, streak + 1);
         } else {
             streak = 1;
         }
 
-        localStorage.setItem('streakCount', streak);
+        localStorage.setItem('streakCount', String(streak));
         localStorage.setItem('lastPracticeDate', today);
         return streak;
     }
+    window.updateStreak = updateStreak;
 
     // --- CONFETTI ANIMATION ---
     function startConfetti() {
@@ -26090,11 +26139,11 @@
                     <div style="font-weight:700;">${state.level} – Block ${i + 1} (${start}–${end})</div>
                     <div class="block-progress-mini">${learnedInSlice}/${slice.length} gelernt ${isComplete ? '✓' : ''}</div>
                     <div class="block-mode-actions">
-                        <button type="button" class="block-mode-pill" onclick="startBlockWithMode(${i}, 'karteikarten', event)" title="Als Karteikarten lernen">🗂️ Karten</button>
-                        <button type="button" class="block-mode-pill write-pill" onclick="startBlockWithMode(${i}, 'schreiben', event)" title="Schreib-Training starten">✍️ Schreiben</button>
-                        <button type="button" class="block-mode-pill" onclick="startBlockWithMode(${i}, 'multiple', event)" title="Multiple Choice starten">🎯 Quiz</button>
-                        <button type="button" class="block-mode-pill" onclick="startBlockWithMode(${i}, 'match', event)" title="Speed-Match starten">🧩 Match</button>
-                        <button type="button" class="block-mode-pill write-pill" onclick="startBlockWithMode(${i}, 'satz', event)" title="Im Satz-Kontext lernen">💬 Satz</button>
+                        <button type="button" class="block-mode-pill" onclick="startBlockWithMode(${i}, 'karteikarten', event)" title="Als Karteikarten lernen">Karten</button>
+                        <button type="button" class="block-mode-pill write-pill" onclick="startBlockWithMode(${i}, 'schreiben', event)" title="Schreib-Training starten">Schreiben</button>
+                        <button type="button" class="block-mode-pill" onclick="startBlockWithMode(${i}, 'multiple', event)" title="Multiple Choice starten">Quiz</button>
+                        <button type="button" class="block-mode-pill" onclick="startBlockWithMode(${i}, 'match', event)" title="Speed-Match starten">Match</button>
+                        <button type="button" class="block-mode-pill write-pill" onclick="startBlockWithMode(${i}, 'satz', event)" title="Im Satz-Kontext lernen">Satz</button>
                     </div>
                 </div>`;
         }
@@ -26224,12 +26273,12 @@
             html += `
                 <div class="list-item" style="align-items:flex-start;">
                     <div class="list-num" style="margin-top:4px;">${index + 1}</div>
-                    <button class="icon-btn" style="margin-top:2px;" onclick="speak('${escapedSpeak}')" title="Wort anhören">🔊</button>
+                    <button class="icon-btn" style="margin-top:2px;" onclick="speak('${escapedSpeak}')" title="Wort anhören">Audio</button>
                     <div class="list-content">
                         <div class="list-jp">${displayJp} ${srsBadge}</div>
                         <div class="list-de" style="font-weight:600;">${word[state.lang] || word.de}</div>
                         ${ctx ? `<div style="margin-top:6px; padding:6px 10px; border-radius:8px; background:var(--subtle-bg); border-left:3px solid var(--accent-pink); font-size:12.5px; cursor:pointer;" onclick="speak('${escSentence}')" title="Klicken, um den Beispielsatz anzuhören">
-                            <div style="color:var(--primary-dark); font-weight:600;">💬 ${ctx.jpHighlighted} <span style="font-size:11px; opacity:0.75;">🔊</span></div>
+                            <div style="color:var(--primary-dark); font-weight:600;">${ctx.jpHighlighted} </div>
                             <div style="color:var(--text-light); margin-top:2px;">→ ${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>
                         </div>` : ''}
                     </div>
@@ -26358,7 +26407,7 @@
 
         const targetLangCode = state.lang === 'en' ? 'EN' : 'DE';
         document.getElementById('fc-direction-display').innerText = state.direction === 'mix'
-            ? `🔀 ${isJpToDe ? `JP → ${targetLangCode}` : `${targetLangCode} → JP`}`
+            ? `${isJpToDe ? `JP → ${targetLangCode}` : `${targetLangCode} → JP`}`
             : (isJpToDe ? `JP → ${targetLangCode}` : `${targetLangCode} → JP`);
         document.getElementById('fc-current-num').innerText = state.currentIndex + 1;
         document.getElementById('fc-total-num').innerText = state.currentQueue.length;
@@ -26386,10 +26435,10 @@
             document.getElementById('fc-word-back').innerText = word.kanji || word.kana;
             document.getElementById('fc-trans-back').innerText = word[state.lang] || word.de;
             if (fcCtxFront && ctx) {
-                fcCtxFront.innerHTML = `<div style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-light); margin-bottom:3px;">💬 Beispielsatz (Tippen für Audio 🔊)</div><div>${ctx.jpHighlighted}</div>`;
+                fcCtxFront.innerHTML = `<div style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-light); margin-bottom:3px;">Beispielsatz (Tippen für Audio )</div><div>${ctx.jpHighlighted}</div>`;
             }
             if (fcCtxBack && ctx) {
-                fcCtxBack.innerHTML = `<div style="font-weight:700; margin-bottom:3px;">${ctx.jpPlain} 🔊</div><div style="opacity:0.92;">${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>`;
+                fcCtxBack.innerHTML = `<div style="font-weight:700; margin-bottom:3px;">${ctx.jpPlain} </div><div style="opacity:0.92;">${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>`;
             }
         } else {
             document.getElementById('fc-word-front').innerText = word[state.lang] || word.de;
@@ -26397,10 +26446,10 @@
             document.getElementById('fc-word-back').innerText = word[state.lang] || word.de;
             document.getElementById('fc-trans-back').innerText = word.kanji ? `${word.kanji} (${word.kana})` : word.kana;
             if (fcCtxFront && ctx) {
-                fcCtxFront.innerHTML = `<div style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-light); margin-bottom:3px;">💬 Satz-Kontext</div><div>${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>`;
+                fcCtxFront.innerHTML = `<div style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-light); margin-bottom:3px;">Satz-Kontext</div><div>${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>`;
             }
             if (fcCtxBack && ctx) {
-                fcCtxBack.innerHTML = `<div style="font-weight:700; margin-bottom:3px;">${ctx.jpPlain} 🔊</div><div style="opacity:0.92;">${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>`;
+                fcCtxBack.innerHTML = `<div style="font-weight:700; margin-bottom:3px;">${ctx.jpPlain} </div><div style="opacity:0.92;">${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>`;
             }
         }
     }
@@ -26509,8 +26558,8 @@
         const headerLabel = document.getElementById('typing-mode-header-label');
         if (headerLabel) {
             headerLabel.innerText = state.currentBlockTitle
-                ? `✍️ Schreib-Training · ${state.currentBlockTitle}`
-                : '✍️ Schreib-Training';
+                ? `Schreib-Training · ${state.currentBlockTitle}`
+                : 'Schreib-Training';
         }
         document.getElementById('type-current-num').innerText = state.currentIndex + 1;
         document.getElementById('type-total-num').innerText = state.currentQueue.length;
@@ -26562,8 +26611,8 @@
                 typeCtxBox.classList.remove('hidden');
                 typeCtxBox.innerHTML = `
                     <div class="ctx-sentence-jp">
-                        <span>💬 ${ctx.jpHighlighted}</span>
-                        <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">🔊</button>
+                        <span>${ctx.jpHighlighted}</span>
+                        <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">Audio</button>
                     </div>
                     <div class="ctx-sentence-de" id="type-ctx-de" style="opacity:0.75; font-style:italic;">Tipp: Übersetze das markierte Wort aus dem Satzkontext.</div>
                 `;
@@ -26571,8 +26620,8 @@
             if (targetBadge) {
                 targetBadge.className = 'target-lang-banner';
                 targetBadge.innerText = state.lang === 'en'
-                    ? '🇬🇧 Write answer in English'
-                    : '🇩🇪 Antwort auf Deutsch schreiben';
+                    ? 'Write answer in English'
+                    : 'Antwort auf Deutsch schreiben';
             }
             document.getElementById('type-hint').innerText = t.typingHint;
             input.placeholder = state.lang === 'en'
@@ -26587,7 +26636,7 @@
                 typeCtxBox.classList.remove('hidden');
                 typeCtxBox.innerHTML = `
                     <div class="ctx-sentence-jp">
-                        <span>💬 ${ctx.jpCloze}</span>
+                        <span>${ctx.jpCloze}</span>
                     </div>
                     <div class="ctx-sentence-de" id="type-ctx-de">→ ${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>
                 `;
@@ -26595,8 +26644,8 @@
             if (targetBadge) {
                 targetBadge.className = 'target-lang-banner lang-jp';
                 targetBadge.innerText = state.lang === 'en'
-                    ? '🇯🇵 Write answer in Japanese (Kana / Kanji / Romaji)'
-                    : '🇯🇵 Antwort auf Japanisch schreiben (Kana / Kanji / Romaji)';
+                    ? 'Write answer in Japanese (Kana / Kanji / Romaji)'
+                    : 'Antwort auf Japanisch schreiben (Kana / Kanji / Romaji)';
             }
             document.getElementById('type-hint').innerText = t.typingHintJp;
             input.placeholder = state.lang === 'en'
@@ -26621,7 +26670,7 @@
             const revealed = rawTarget.slice(0, state.hintRevealCount);
             const remaining = Math.max(0, rawTarget.length - state.hintRevealCount);
             const dots = '·'.repeat(remaining);
-            hintDisplay.innerText = `💡 Tipp: "${revealed}${dots}" (${rawTarget.length} Zeichen${!isJpToDe && word.kanji && word.kanji !== word.kana ? ` · Kanji: ${word.kanji}` : ''})`;
+            hintDisplay.innerText = `Tipp: "${revealed}${dots}" (${rawTarget.length} Zeichen${!isJpToDe && word.kanji && word.kanji !== word.kana ? ` · Kanji: ${word.kanji}` : ''})`;
         }
     }
     window.showTypingHint = showTypingHint;
@@ -26641,7 +26690,7 @@
         document.getElementById('bm-btn-mc')?.classList.add('active');
 
         const headerLabel = document.getElementById('typing-mode-header-label');
-        if (headerLabel) headerLabel.innerText = '🎯 Multiple Choice';
+        if (headerLabel) headerLabel.innerText = 'Multiple Choice';
         document.getElementById('type-current-num').innerText = state.currentIndex + 1;
         document.getElementById('type-total-num').innerText = state.currentQueue.length;
         const progressEl = document.getElementById('type-progress');
@@ -26675,15 +26724,15 @@
                 typeCtxBox.classList.remove('hidden');
                 typeCtxBox.innerHTML = `
                     <div class="ctx-sentence-jp">
-                        <span>💬 ${ctx.jpHighlighted}</span>
-                        <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">🔊</button>
+                        <span>${ctx.jpHighlighted}</span>
+                        <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">Audio</button>
                     </div>
                     <div class="ctx-sentence-de" id="type-ctx-de" style="opacity:0.75; font-style:italic;">Beispielsatz im Kontext (Übersetzung erscheint nach Antwort)</div>
                 `;
             }
             if (targetBadge) {
                 targetBadge.className = 'target-lang-banner';
-                targetBadge.innerText = state.lang === 'en' ? '🎯 Choose English meaning' : '🎯 Richtige Bedeutung wählen';
+                targetBadge.innerText = state.lang === 'en' ? 'Choose English meaning' : 'Richtige Bedeutung wählen';
             }
         } else {
             document.getElementById('type-word').innerText = word[state.lang] || word.de;
@@ -26692,14 +26741,14 @@
                 typeCtxBox.classList.remove('hidden');
                 typeCtxBox.innerHTML = `
                     <div class="ctx-sentence-jp">
-                        <span>💬 ${ctx.jpCloze}</span>
+                        <span>${ctx.jpCloze}</span>
                     </div>
                     <div class="ctx-sentence-de" id="type-ctx-de">→ ${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>
                 `;
             }
             if (targetBadge) {
                 targetBadge.className = 'target-lang-banner lang-jp';
-                targetBadge.innerText = state.lang === 'en' ? '🎯 Choose Japanese word' : '🎯 Passendes japanisches Wort wählen';
+                targetBadge.innerText = state.lang === 'en' ? 'Choose Japanese word' : 'Passendes japanisches Wort wählen';
             }
         }
 
@@ -26732,8 +26781,8 @@
         if (typeCtxBox && ctx) {
             typeCtxBox.innerHTML = `
                 <div class="ctx-sentence-jp">
-                    <span>💬 ${ctx.jpHighlighted}</span>
-                    <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">🔊</button>
+                    <span>${ctx.jpHighlighted}</span>
+                    <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">Audio</button>
                 </div>
                 <div class="ctx-sentence-de">→ ${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>
             `;
@@ -26899,8 +26948,8 @@
         if (typeCtxBox && ctx) {
             typeCtxBox.innerHTML = `
                 <div class="ctx-sentence-jp">
-                    <span>💬 ${ctx.jpHighlighted}</span>
-                    <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">🔊</button>
+                    <span>${ctx.jpHighlighted}</span>
+                    <button type="button" class="icon-btn" style="width:28px; height:28px; font-size:13px; flex-shrink:0;" onclick="speakCurrentContextSentence()" title="Satz anhören">Audio</button>
                 </div>
                 <div class="ctx-sentence-de">→ ${state.lang === 'en' ? (ctx.en || ctx.de) : ctx.de}</div>
             `;
@@ -26943,7 +26992,7 @@
             const rightSolution = isJpToDe
                 ? (word[state.lang] || word.de)
                 : (word.kanji && word.kanji !== word.kana ? `${word.kanji} (${word.kana})` : word.kana);
-            feedback.innerHTML = `<span class="feedback-wrong">Falsch! Richtig ist: <strong>${rightSolution}</strong></span><div style="font-size:12px; color:var(--text-light); margin-top:4px;">✍️ Tipp: Schreibe die richtige Antwort direkt nochmal ab oder klicke auf Weiter.</div>`;
+            feedback.innerHTML = `<span class="feedback-wrong">Falsch! Richtig ist: <strong>${rightSolution}</strong></span><div style="font-size:12px; color:var(--text-light); margin-top:4px;">Tipp: Schreibe die richtige Antwort direkt nochmal ab oder klicke auf Weiter.</div>`;
             updateWordSRS(word, false);
             if (!state.sessionMistakes.includes(word)) state.sessionMistakes.push(word);
             saveUserStats();
@@ -27661,13 +27710,13 @@
     // --- APP THEMES (SAKURA, MATCHA, FUJI NACHT, SUNSET, CLASSIC, CYBER, KYOTO) ---
     // =========================================================================
     const APP_THEMES = {
-        sakura: { name: 'Sakura', icon: '🌸' },
-        matcha: { name: 'Matcha', icon: '🍵' },
-        fuji: { name: 'Fuji Nacht', icon: '🗻' },
-        sunset: { name: 'Tokyo Akane', icon: '🏮' },
-        classic: { name: 'Kanagawa', icon: '🌊' },
-        cyber: { name: 'Cyber Tokyo', icon: '🌌' },
-        kyoto: { name: 'Kyoto Herbst', icon: '⛩️' }
+        sakura: { name: 'Sakura', icon: '' },
+        matcha: { name: 'Matcha', icon: '' },
+        fuji: { name: 'Fuji Nacht', icon: '' },
+        sunset: { name: 'Tokyo Akane', icon: '' },
+        classic: { name: 'Kanagawa', icon: '' },
+        cyber: { name: 'Cyber Tokyo', icon: '' },
+        kyoto: { name: 'Kyoto Herbst', icon: '' }
     };
 
     let currentAppTheme = localStorage.getItem('jlpt_app_theme') || 'sakura';
@@ -27995,13 +28044,13 @@
         }
 
         const playBtn = document.getElementById('btn-play-strokes');
-        if (playBtn) playBtn.innerText = '⏹ Stopp';
+        if (playBtn) playBtn.innerText = 'Stopp';
 
         function drawNext() {
             if (current >= total) {
                 clearInterval(kanjiStrokeState.animationTimer);
                 kanjiStrokeState.isAnimating = false;
-                if (playBtn) playBtn.innerText = '▶ Strichfolge abspielen';
+                if (playBtn) playBtn.innerText = 'Strichfolge abspielen';
                 // Reset all to visible
                 for (let i = 0; i < total; i++) {
                     const el = document.getElementById('kvg-stroke-' + i);
@@ -28039,7 +28088,7 @@
         if (kanjiStrokeState.animationTimer) clearInterval(kanjiStrokeState.animationTimer);
         kanjiStrokeState.isAnimating = false;
         const playBtn = document.getElementById('btn-play-strokes');
-        if (playBtn) playBtn.innerText = '▶ Strichfolge abspielen';
+        if (playBtn) playBtn.innerText = 'Strichfolge abspielen';
 
         const total = kanjiStrokeState.strokes.length;
         if (kanjiStrokeState.activeStrokeIdx === -1) {
@@ -28146,28 +28195,28 @@
 
     // Everyday vocabulary for word builder exercises
     const KANA_WORDS = [
-        { word: 'すし', katakana: 'スシ', romaji: 'sushi', de: 'Sushi', icon: '🍣' },
-        { word: 'ねこ', katakana: 'ネコ', romaji: 'neko', de: 'Katze', icon: '🐱' },
-        { word: 'いぬ', katakana: 'イヌ', romaji: 'inu', de: 'Hund', icon: '🐶' },
-        { word: 'みず', katakana: 'ミズ', romaji: 'mizu', de: 'Wasser', icon: '💧' },
-        { word: 'さくら', katakana: 'サクラ', romaji: 'sakura', de: 'Kirschblüte', icon: '🌸' },
-        { word: 'やま', katakana: 'ヤマ', romaji: 'yama', de: 'Berg', icon: '⛰️' },
-        { word: 'はな', katakana: 'ハナ', romaji: 'hana', de: 'Blume', icon: '🌼' },
-        { word: 'とり', katakana: 'トリ', romaji: 'tori', de: 'Vogel', icon: '🐦' },
-        { word: 'あさ', katakana: 'アサ', romaji: 'asa', de: 'Morgen', icon: '🌅' },
-        { word: 'よる', katakana: 'ヨル', romaji: 'yoru', de: 'Nacht', icon: '🌙' },
-        { word: 'てんき', katakana: 'テンキ', romaji: 'tenki', de: 'Wetter', icon: '☀️' },
-        { word: 'ほん', katakana: 'ホン', romaji: 'hon', de: 'Buch', icon: '📖' },
-        { word: 'くるま', katakana: 'クルマ', romaji: 'kuruma', de: 'Auto', icon: '🚗' },
-        { word: 'りんご', katakana: 'リンゴ', romaji: 'ringo', de: 'Apfel', icon: '🍎' },
-        { word: 'おちゃ', katakana: 'オチャ', romaji: 'ocha', de: 'Grüner Tee', icon: '🍵' },
-        { word: 'ラーメン', katakana: 'ラーメン', romaji: 'raamen', de: 'Ramen', icon: '🍜' },
-        { word: 'パン', katakana: 'パン', romaji: 'pan', de: 'Brot', icon: '🍞' },
-        { word: 'コーヒー', katakana: 'コーヒー', romaji: 'koohii', de: 'Kaffee', icon: '☕' },
-        { word: 'カメラ', katakana: 'カメラ', romaji: 'kamera', de: 'Kamera', icon: '📷' },
-        { word: 'バス', katakana: 'バス', romaji: 'basu', de: 'Bus', icon: '🚌' },
-        { word: 'ありがとう', katakana: 'アリガトウ', romaji: 'arigatou', de: 'Danke', icon: '🙏' },
-        { word: 'さようなら', katakana: 'サヨウナラ', romaji: 'sayounara', de: 'Auf Wiedersehen', icon: '👋' }
+        { word: 'すし', katakana: 'スシ', romaji: 'sushi', de: 'Sushi', icon: '' },
+        { word: 'ねこ', katakana: 'ネコ', romaji: 'neko', de: 'Katze', icon: '' },
+        { word: 'いぬ', katakana: 'イヌ', romaji: 'inu', de: 'Hund', icon: '' },
+        { word: 'みず', katakana: 'ミズ', romaji: 'mizu', de: 'Wasser', icon: '' },
+        { word: 'さくら', katakana: 'サクラ', romaji: 'sakura', de: 'Kirschblüte', icon: '' },
+        { word: 'やま', katakana: 'ヤマ', romaji: 'yama', de: 'Berg', icon: '' },
+        { word: 'はな', katakana: 'ハナ', romaji: 'hana', de: 'Blume', icon: '' },
+        { word: 'とり', katakana: 'トリ', romaji: 'tori', de: 'Vogel', icon: '' },
+        { word: 'あさ', katakana: 'アサ', romaji: 'asa', de: 'Morgen', icon: '' },
+        { word: 'よる', katakana: 'ヨル', romaji: 'yoru', de: 'Nacht', icon: '' },
+        { word: 'てんき', katakana: 'テンキ', romaji: 'tenki', de: 'Wetter', icon: '' },
+        { word: 'ほん', katakana: 'ホン', romaji: 'hon', de: 'Buch', icon: '' },
+        { word: 'くるま', katakana: 'クルマ', romaji: 'kuruma', de: 'Auto', icon: '' },
+        { word: 'りんご', katakana: 'リンゴ', romaji: 'ringo', de: 'Apfel', icon: '' },
+        { word: 'おちゃ', katakana: 'オチャ', romaji: 'ocha', de: 'Grüner Tee', icon: '' },
+        { word: 'ラーメン', katakana: 'ラーメン', romaji: 'raamen', de: 'Ramen', icon: '' },
+        { word: 'パン', katakana: 'パン', romaji: 'pan', de: 'Brot', icon: '' },
+        { word: 'コーヒー', katakana: 'コーヒー', romaji: 'koohii', de: 'Kaffee', icon: '' },
+        { word: 'カメラ', katakana: 'カメラ', romaji: 'kamera', de: 'Kamera', icon: '' },
+        { word: 'バス', katakana: 'バス', romaji: 'basu', de: 'Bus', icon: '' },
+        { word: 'ありがとう', katakana: 'アリガトウ', romaji: 'arigatou', de: 'Danke', icon: '' },
+        { word: 'さようなら', katakana: 'サヨウナラ', romaji: 'sayounara', de: 'Auf Wiedersehen', icon: '' }
     ];
 
     let duoState = {
@@ -28219,7 +28268,7 @@
                 <div class="kana-category-box">
                     <div class="kana-category-title">
                         <span>${sec.title}</span>
-                        <span style="font-size:12px; font-weight:600; color:var(--text-light);">Tippen zum Anhören 🔊</span>
+                        <span style="font-size:12px; font-weight:600; color:var(--text-light);">Tippen zum Anhören </span>
                     </div>
                     <div class="kana-grid-responsive">
                         ${sec.data.map(item => {
@@ -28404,7 +28453,7 @@
         const bar = document.getElementById('duo-progress-bar');
         if (bar) bar.style.width = progress + '%';
         const xpCounter = document.getElementById('duo-xp-counter');
-        if (xpCounter) xpCounter.innerText = `⭐ ${duoState.correctCount * 2} XP`;
+        if (xpCounter) xpCounter.innerText = `${duoState.correctCount * 2} XP`;
 
         const container = document.getElementById('duo-exercise-container');
         if (!container) return;
@@ -28413,7 +28462,7 @@
             container.innerHTML = `
                 <div class="duo-card">
                     <div class="duo-question-prompt">${step.prompt}</div>
-                    <button class="duo-audio-btn" onclick="speak('${step.audioChar}')">🔊</button>
+                    <button class="duo-audio-btn" onclick="speak('${step.audioChar}')">Audio</button>
                     <div class="duo-options-grid">
                         ${step.options.map(opt => `
                             <button class="duo-opt-btn" onclick="selectDuoChoice('${opt}', '${step.correct}', this)">${opt}</button>
@@ -28428,7 +28477,7 @@
                     <div class="duo-question-prompt">${step.prompt}</div>
                     ${step.displayChar ? `
                         <div style="font-size:72px; font-weight:800; color:var(--primary-dark); margin:10px 0 20px 0; cursor:pointer;" onclick="speak('${step.displayChar}')">
-                            ${step.displayChar} <span style="font-size:24px; vertical-align:middle;">🔊</span>
+                            ${step.displayChar} 
                         </div>
                     ` : `
                         <div style="font-size:36px; font-weight:800; color:var(--accent-pink); margin:15px 0 25px 0;">${step.displayRomaji}</div>
@@ -28466,7 +28515,7 @@
                     <div class="duo-question-prompt">${step.prompt}</div>
                     <div style="font-size:16px; color:var(--text-light); margin-bottom:10px;">
                         Romaji: <b>${step.wordObj.romaji}</b>
-                        <button class="btn-stroke-ctl" style="margin-left:8px; padding:4px 10px;" onclick="speak('${step.correctWord}')">🔊 Anhören</button>
+                        <button class="btn-stroke-ctl" style="margin-left:8px; padding:4px 10px;" onclick="speak('${step.correctWord}')">Anhören</button>
                     </div>
                     
                     <!-- Leere Zielfelder -->
@@ -28621,7 +28670,7 @@
         if (!sheet) return;
 
         sheet.className = 'duo-feedback-sheet ' + (isCorrect ? 'correct' : 'wrong');
-        if (icon) icon.innerText = isCorrect ? '✅' : '❌';
+        if (icon) icon.innerText = isCorrect ? '' : '';
         if (titleEl) titleEl.innerText = title;
         if (subEl) subEl.innerText = subtitle;
 
@@ -28828,7 +28877,7 @@
         } else if (step.type === 'listening') {
             html = `<div class="typing-container">
                         <p class="exercise-question">${step.question}</p>
-                        <button class="btn-speak" onclick="speak('${step.audio}')">🔊 Anhören</button>
+                        <button class="btn-speak" onclick="speak('${step.audio}')">Anhören</button>
                         <input type="text" class="typing-input" id="path-input" onkeypress="if(event.key === 'Enter') checkPathAnswer(this.value, '${step.correct}', '${step.romaji}')">
                         <button class="btn-main" style="margin-top:20px;" onclick="checkPathAnswer(document.getElementById('path-input').value, '${step.correct}', '${step.romaji}')">Prüfen</button>
                     </div>`;
@@ -28836,7 +28885,7 @@
             html = `<div class="typing-container">
                         <p class="exercise-question">${step.question}</p>
                         <div class="fc-word" style="color:var(--primary-dark);">${step.word}</div>
-                        <button class="btn-speak" onclick="runSpeechRec('${step.word}')">🎤 Sprechen</button>
+                        <button class="btn-speak" onclick="runSpeechRec('${step.word}')">Sprechen</button>
                         <div id="path-feedback-area" style="margin-top:15px;"></div>
                     </div>`;
         } else if (step.type === 'path_flashcard') {
@@ -28878,7 +28927,7 @@
             feedbackCard.className = 'path-feedback-card correct';
             feedbackTitle.innerText = 'Sehr gut!';
             feedbackMsg.innerText = '';
-            feedbackIcon.innerText = '✅';
+            feedbackIcon.innerText = '';
             playSound('correct');
             pathCorrectAnswers++;
             nextBtn.classList.remove('hidden');
@@ -28886,7 +28935,7 @@
             feedbackCard.className = 'path-feedback-card wrong';
             feedbackTitle.innerText = 'Richtige Lösung:';
             feedbackMsg.innerHTML = `<span style="font-size:20px; font-weight:bold;">${correct}</span>`;
-            feedbackIcon.innerText = '❌';
+            feedbackIcon.innerText = '';
             playSound('wrong');
             nextBtn.classList.remove('hidden');
         }
@@ -29096,34 +29145,34 @@
         {
             id: 'hana',
             name: 'Hana-sensei (花先生)',
-            avatar: '🌸',
+            avatar: '',
             role: 'Grundlagen & Motivation (N5–N4)',
             tagline: 'Geduldig, herzlich und erklärt Schritt für Schritt mit Alltagsbeispielen.',
-            greeting: 'こんにちは！ Ich bin Hana-sensei 🌸. Egal ob Partikeln, Verbgruppen oder deine ersten Sätze – ich erkläre dir alles ganz entspannt Schritt für Schritt!'
+            greeting: 'こんにちは！ Ich bin Hana-sensei . Egal ob Partikeln, Verbgruppen oder deine ersten Sätze – ich erkläre dir alles ganz entspannt Schritt für Schritt!'
         },
         {
             id: 'kenji',
             name: 'Kenji-sensei (健司先生)',
-            avatar: '🥷',
+            avatar: 'N',
             role: 'Grammatik-Architekt & Satzbau',
             tagline: 'Zerlegt jeden Satz logisch in seine Bausteine und zeigt den Unterschied ähnlicher Formen.',
-            greeting: 'よっ！ Ich bin Kenji-sensei 🥷. Japanische Grammatik ist wie Lego: Wenn du die Verbindung (Partikel & Verbform) kennst, kannst du jeden Satz knacken!'
+            greeting: 'よっ！ Ich bin Kenji-sensei . Japanische Grammatik ist wie Lego: Wenn du die Verbindung (Partikel & Verbform) kennst, kannst du jeden Satz knacken!'
         },
         {
             id: 'akira',
             name: 'Prof. Akira (明教授)',
-            avatar: '🦉',
+            avatar: '',
             role: 'Kanji, Etymologie & N2/N1 Meister',
             tagline: 'Meister der Schriftzeichen, Radikale, Eselsbrücken und gehobenen Schriftsprache.',
-            greeting: 'ようこそ。 Ich bin Professor Akira 🦉. Jedes Kanji erzählt eine Geschichte aus Radikalen. Lass uns gemeinsam die Struktur hinter den Zeichen und N2/N1-Texten entdecken.'
+            greeting: 'ようこそ。 Ich bin Professor Akira . Jedes Kanji erzählt eine Geschichte aus Radikalen. Lass uns gemeinsam die Struktur hinter den Zeichen und N2/N1-Texten entdecken.'
         },
         {
             id: 'yuki',
             name: 'Yuki-coach (雪コーチ)',
-            avatar: '🎯',
+            avatar: '',
             role: 'JLPT Prüfungs-Coach & Strategie',
             tagline: 'Trainiert dich auf Zeitmanagement, typische JLPT-Fallen und ★-Stern-Fragen.',
-            greeting: '頑張ろう！ Ich bin Yuki, dein JLPT-Prüfungscoach 🎯. Ich zeige dir, worauf die Prüfer achten, wie du ★-Fragen in Sekunden löst und deine Punkte maximierst!'
+            greeting: '頑張ろう！ Ich bin Yuki, dein JLPT-Prüfungscoach . Ich zeige dir, worauf die Prüfer achten, wie du ★-Fragen in Sekunden löst und deine Punkte maximierst!'
         }
     ];
 
@@ -29183,8 +29232,8 @@
         const overviewEl = document.getElementById('reach-overview-card');
         if (overviewEl) {
             const statusText = stats.overallReach >= 75
-                ? '🟢 Prüfungsreif! Du bist auf bestem Kurs für das Zertifikat.'
-                : (stats.overallReach >= 40 ? '🟡 Gute Basis! Trainiere gezielt deine schwächeren Säulen.' : '🌱 Aufbauphase – Starte mit dem Pflichtkatalog unten!');
+                ? 'Prüfungsreif! Du bist auf bestem Kurs für das Zertifikat.'
+                : (stats.overallReach >= 40 ? 'Gute Basis! Trainiere gezielt deine schwächeren Säulen.' : 'Aufbauphase – Starte mit dem Pflichtkatalog unten!');
             overviewEl.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
                     <div>
@@ -29205,11 +29254,11 @@
                 <div class="reach-meter-row">
                     <div class="reach-pillar" style="cursor:pointer;" onclick="switchSyllabusTab('vocab')">
                         <div class="reach-pillar-val">${stats.vPct}%</div>
-                        <div class="reach-pillar-lbl">📚 Vokabeln (${stats.vLearned}/${stats.vTotal})</div>
+                        <div class="reach-pillar-lbl">Vokabeln (${stats.vLearned}/${stats.vTotal})</div>
                     </div>
                     <div class="reach-pillar" style="cursor:pointer;" onclick="switchSyllabusTab('grammar')">
                         <div class="reach-pillar-val">${stats.gPct}%</div>
-                        <div class="reach-pillar-lbl">📐 Grammatik (${stats.gLearned}/${stats.gTotal})</div>
+                        <div class="reach-pillar-lbl">Grammatik (${stats.gLearned}/${stats.gTotal})</div>
                     </div>
                     <div class="reach-pillar" style="cursor:pointer;" onclick="switchSyllabusTab('kanji')">
                         <div class="reach-pillar-val">${stats.kPct}%</div>
@@ -29217,7 +29266,7 @@
                     </div>
                     <div class="reach-pillar" style="cursor:pointer;" onclick="switchTab('test-center')">
                         <div class="reach-pillar-val">${stats.examsCompleted}</div>
-                        <div class="reach-pillar-lbl">🏛️ Probetests absolviert</div>
+                        <div class="reach-pillar-lbl">Probetests absolviert</div>
                     </div>
                 </div>
             `;
@@ -29227,16 +29276,16 @@
         if (recEl) {
             recEl.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                    <h3 style="font-size:17px; color:var(--primary-dark);">🚀 Dein JLPT Reach Trainings-Plan für heute (${lvl})</h3>
+                    <h3 style="font-size:17px; color:var(--primary-dark);">Dein JLPT Reach Trainings-Plan für heute (${lvl})</h3>
                     <span style="font-size:12px; color:var(--text-light);">Wähle eine Aktion, um deinen Reach-Score direkt zu steigern:</span>
                 </div>
                 <div class="smart-review-grid" style="margin-bottom:0;">
                     <div class="smart-card" onclick="startQuickVocabTest()">
-                        <div class="smart-card-title"><span>📚 ${lvl} Vokabel-Test</span><span class="smart-count-pill">+XP</span></div>
+                        <div class="smart-card-title"><span>${lvl} Vokabel-Test</span><span class="smart-count-pill">+XP</span></div>
                         <div class="smart-card-sub">Prüfe die wichtigsten ${lvl}-Wörter im Quiz</div>
                     </div>
                     <div class="smart-card" onclick="startQuickGrammarTest()">
-                        <div class="smart-card-title"><span>📐 ${lvl} Grammatik-Test</span><span class="smart-count-pill">+XP</span></div>
+                        <div class="smart-card-title"><span>${lvl} Grammatik-Test</span><span class="smart-count-pill">+XP</span></div>
                         <div class="smart-card-sub">Partikeln, Satzstrukturen & Formen mit Sensei-Feedback</div>
                     </div>
                     <div class="smart-card" onclick="startQuickKanjiTest()">
@@ -29244,7 +29293,7 @@
                         <div class="smart-card-sub">Lesungen & Bedeutungen der ${lvl}-Pflichtkanji testen</div>
                     </div>
                     <div class="smart-card" onclick="setMode('satz'); startLearning(-1);">
-                        <div class="smart-card-title"><span>💬 ${lvl} Satz-Kontext</span><span class="smart-count-pill" style="background:var(--accent-pink);">NEU</span></div>
+                        <div class="smart-card-title"><span>${lvl} Satz-Kontext</span><span class="smart-count-pill" style="background:var(--accent-pink);">NEU</span></div>
                         <div class="smart-card-sub">Lerne ${lvl}-Vokabeln direkt im ganzen Satz mit Übersetzung</div>
                     </div>
                 </div>
@@ -29274,26 +29323,26 @@
             container.innerHTML = `
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
                     <div style="background:var(--subtle-bg); padding:16px; border-radius:14px; border:1px solid var(--border-color);">
-                        <h4 style="color:var(--primary-dark); margin-bottom:10px;">✅ Was du für ${lvl} können musst (Can-Do)</h4>
+                        <h4 style="color:var(--primary-dark); margin-bottom:10px;">Was du für ${lvl} können musst (Can-Do)</h4>
                         <ul style="padding-left:18px; font-size:13.5px; line-height:1.6; color:var(--text-main);">
                             ${bp.canDo.map(c => `<li style="margin-bottom:6px;">${c}</li>`).join('')}
                         </ul>
                     </div>
                     <div style="background:var(--subtle-bg); padding:16px; border-radius:14px; border:1px solid var(--border-color);">
-                        <h4 style="color:var(--primary-dark); margin-bottom:10px;">🔥 Wichtigste Prüfungs-Schwerpunkte (${lvl})</h4>
+                        <h4 style="color:var(--primary-dark); margin-bottom:10px;">Wichtigste Prüfungs-Schwerpunkte (${lvl})</h4>
                         <ul style="padding-left:18px; font-size:13.5px; line-height:1.6; color:var(--text-main);">
                             ${bp.focusAreas.map(f => `<li style="margin-bottom:6px;">${f}</li>`).join('')}
                         </ul>
-                        <button class="btn-main" style="margin-top:12px; padding:10px; font-size:13px;" onclick="setMode('satz'); startLearning(-1);">💬 Vokabeln im Satz-Kontext üben</button>
+                        <button class="btn-main" style="margin-top:12px; padding:10px; font-size:13px;" onclick="setMode('satz'); startLearning(-1);">Vokabeln im Satz-Kontext üben</button>
                     </div>
                 </div>
                 <div style="margin-top:16px; background:var(--subtle-bg); padding:16px; border-radius:14px; border:1px solid var(--border-color);">
-                    <h4 style="color:var(--primary-dark); margin-bottom:10px;">⏱️ Offizieller Prüfungsaufbau für JLPT ${lvl}</h4>
+                    <h4 style="color:var(--primary-dark); margin-bottom:10px;">Offizieller Prüfungsaufbau für JLPT ${lvl}</h4>
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
                         ${bp.sectionsInfo.map(s => `
                             <div style="background:var(--white); padding:12px; border-radius:10px; border:1px solid var(--border-color);">
                                 <div style="font-weight:800; font-size:14px; color:var(--primary-dark);">${s.name}</div>
-                                <div style="font-size:12px; font-weight:700; color:var(--accent-pink); margin:4px 0;">⏱ ${s.time}</div>
+                                <div style="font-size:12px; font-weight:700; color:var(--accent-pink); margin:4px 0;">${s.time}</div>
                                 <div style="font-size:12px; color:var(--text-light);">${s.details}</div>
                             </div>
                         `).join('')}
@@ -29305,7 +29354,7 @@
             container.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                     <span style="font-size:13px; font-weight:700; color:var(--text-light);">${gList.length} Grammatik-Konstruktionen im ${lvl}-Lehrplan:</span>
-                    <button class="btn-stroke-ctl" style="background:var(--primary-dark); color:white;" onclick="startQuickGrammarTest()">📐 Alle ${lvl}-Grammatikpunkte testen</button>
+                    <button class="btn-stroke-ctl" style="background:var(--primary-dark); color:white;" onclick="startQuickGrammarTest()">Alle ${lvl}-Grammatikpunkte testen</button>
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:12px;">
                     ${gList.map((g, i) => {
@@ -29351,8 +29400,8 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                     <span style="font-size:13px; font-weight:700; color:var(--text-light);">Vorschau der wichtigsten Kern-Vokabeln für ${lvl} (Gesamt: ${totalV} Wörter):</span>
                     <div style="display:flex; gap:8px;">
-                        <button class="btn-stroke-ctl" onclick="switchTab('liste')">📖 Komplette Liste (${totalV})</button>
-                        <button class="btn-stroke-ctl" style="background:var(--primary-dark); color:white;" onclick="startQuickVocabTest()">📚 ${lvl} Vokabel-Test</button>
+                        <button class="btn-stroke-ctl" onclick="switchTab('liste')">Komplette Liste (${totalV})</button>
+                        <button class="btn-stroke-ctl" style="background:var(--primary-dark); color:white;" onclick="startQuickVocabTest()">${lvl} Vokabel-Test</button>
                     </div>
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap:10px; max-height:460px; overflow-y:auto; padding:4px;">
@@ -29361,7 +29410,7 @@
                         return `
                             <div class="option-card" style="padding:12px; ${v.learned ? 'border-color:#10b981;' : ''}" onclick="speak('${esc}')">
                                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                                    <span style="font-weight:800; font-size:16px; color:var(--primary-dark);">${v.kanji || v.kana} 🔊</span>
+                                    <span style="font-weight:800; font-size:16px; color:var(--primary-dark);">${v.kanji || v.kana} </span>
                                     <span class="badge">${v.type || 'Wort'}</span>
                                 </div>
                                 ${v.kanji && v.kanji !== v.kana ? `<div style="font-size:12px; color:var(--text-light);">${v.kana}</div>` : ''}
@@ -29466,16 +29515,16 @@
 
         let html = `<b>${active.avatar} ${active.name} – Mini-Lektion für JLPT ${lvl}:</b><br><br>`;
         if (gItem) {
-            html += `📐 <b>1. Grammatik-Fokus: ${gItem.title}</b><br>${gItem.summary}<br>`;
+            html += `<b>1. Grammatik-Fokus: ${gItem.title}</b><br>${gItem.summary}<br>`;
             if (gEx) html += `<i>Beispiel:</i> <b>${gEx.jp}</b> (${gEx.de})<br><br>`;
         }
         if (vItem) {
-            html += `📚 <b>2. Schlüssel-Vokabel: ${vItem.kanji || vItem.kana} (${vItem.kana})</b> = <b>${vItem.de}</b> [${vItem.type}]<br><br>`;
+            html += `<b>2. Schlüssel-Vokabel: ${vItem.kanji || vItem.kana} (${vItem.kana})</b> = <b>${vItem.de}</b> [${vItem.type}]<br><br>`;
         }
         if (kItem) {
             html += `漢 <b>3. Pflicht-Kanji: ${kItem.kanji}</b> (${kItem.de}) · On: ${kItem.on || '-'} | Kun: ${kItem.kun || '-'}<br>`;
         }
-        html += `<div style="margin-top:10px;"><button class="sensei-chip" onclick="triggerSenseiQuizMe()">🎯 Teste mich jetzt dazu!</button></div>`;
+        html += `<div style="margin-top:10px;"><button class="sensei-chip" onclick="triggerSenseiQuizMe()">Teste mich jetzt dazu!</button></div>`;
         appendSenseiMessage('tutor', html);
     }
     window.triggerSenseiMiniLesson = triggerSenseiMiniLesson;
@@ -29518,10 +29567,10 @@
         if (choice === answer) {
             playSound('correct');
             addXP(10);
-            appendSenseiMessage('tutor', `✅ <b>Richtig! (+10 XP)</b> 「${word.kanji || word.kana}」 (${word.kana}) bedeutet <b>${word.de}</b>. Weiter so!`);
+            appendSenseiMessage('tutor', `<b>Richtig! (+10 XP)</b> 「${word.kanji || word.kana}」 (${word.kana}) bedeutet <b>${word.de}</b>. Weiter so!`);
         } else {
             playSound('wrong');
-            appendSenseiMessage('tutor', `❌ Fast! 「${word.kanji || word.kana}」 (${word.kana}) bedeutet <b>${word.de}</b> (Wortart: ${word.type}). Merk es dir gut!`);
+            appendSenseiMessage('tutor', `Fast! 「${word.kanji || word.kana}」 (${word.kana}) bedeutet <b>${word.de}</b> (Wortart: ${word.type}). Merk es dir gut!`);
         }
         if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
             window.AdaptiveLearning.recordAttempt('vocab', state.level, {
@@ -29549,7 +29598,7 @@
                 ${bp.focusAreas.map(f => `• ${f}`).join('<br>')}<br><br>
                 <b>3. Könnensziele:</b><br>
                 ${bp.canDo.map(c => `✓ ${c}`).join('<br>')}<br><br>
-                <button class="sensei-chip" onclick="switchTab('reach')">🎯 Im JLPT Reach Dashboard öffnen</button>
+                <button class="sensei-chip" onclick="switchTab('reach')">Im JLPT Reach Dashboard öffnen</button>
             `;
             appendSenseiMessage('tutor', html);
         } else if (key === 'explain_grammar' || key === 'grammar_overview') {
@@ -29560,7 +29609,7 @@
             const sec = g.explanation?.sections?.[0];
             const exs = sec?.examples || [];
             appendSenseiMessage('tutor', `
-                <b>📐 ${g.title} (${lvl}):</b><br>
+                <b>${g.title} (${lvl}):</b><br>
                 ${g.explanation?.introduction || g.summary}<br><br>
                 ${sec ? `<b>${sec.title}:</b> ${sec.content}<br>` : ''}
                 ${exs.map(e => `• <b>${e.jp}</b> → <i>${e.de}</i>`).join('<br>')}
@@ -29568,7 +29617,7 @@
         } else if (key === 'wa_vs_ga') {
             appendSenseiMessage('user', 'Was ist der genaue Unterschied zwischen は (wa) und が (ga)?');
             appendSenseiMessage('tutor', `
-                <b>⚖️ Kenji-senseis goldene Regel zu は (wa) vs. が (ga):</b><br><br>
+                <b>Kenji-senseis goldene Regel zu は (wa) vs. が (ga):</b><br><br>
                 <b>1. は (wa) = Das Scheinwerfer-Thema („Was X betrifft...“)</b><br>
                 • Hebt ein bekanntes Thema hervor oder drückt einen <b>Kontrast</b> aus.<br>
                 • Der Fokus liegt auf dem, was <i>nach</i> は kommt: <b>私は学生です</b> (Was mich betrifft: Ich bin Student).<br><br>
@@ -29578,7 +29627,7 @@
         } else if (key === 'ni_vs_de') {
             appendSenseiMessage('user', 'Wann benutze ich bei Orten に (ni) und wann で (de)?');
             appendSenseiMessage('tutor', `
-                <b>📍 Orts-Partikeln に (ni) vs. で (de) einfach gemerkt:</b><br><br>
+                <b>Orts-Partikeln に (ni) vs. で (de) einfach gemerkt:</b><br><br>
                 • <b>に (ni) = Statische Existenz oder Zielpunkt</b><br>
                 Verwende に bei <b>いる / ある / 住む</b> (wo sich etwas befindet) oder als Ziel einer Bewegung (行く / 来る / 乗る):<br>
                 <i>Beispiel:</i> 部屋<b>に</b>机があります (Im Zimmer <i>befindet sich</i> ein Tisch).<br><br>
@@ -29593,7 +29642,7 @@
             if (!k) return;
             const combos = (window.vocabData[lvl] || []).filter(v => v.kanji && v.kanji.includes(k.kanji)).slice(0, 3);
             appendSenseiMessage('tutor', `
-                <b>🦉 Prof. Akiras Kanji-Spotlight (${lvl}): 「${k.kanji}」</b><br><br>
+                <b>Prof. Akiras Kanji-Spotlight (${lvl}): 「${k.kanji}」</b><br><br>
                 • <b>Bedeutung:</b> ${k.de}<br>
                 • <b>On-Lesung (Chinesisch, in Komposita):</b> ${k.on || '-'}<br>
                 • <b>Kun-Lesung (Japanisch, einzeln/mit Okurigana):</b> ${k.kun || '-'}<br>
@@ -29605,10 +29654,10 @@
             appendSenseiMessage('user', 'Welche Vokabeln bereiten mir aktuell Schwierigkeiten?');
             const weak = (window.vocabData[lvl] || []).filter(w => (w.mistakeCount && w.mistakeCount > 0) || w.srsBox === 1).slice(0, 5);
             if (weak.length === 0) {
-                appendSenseiMessage('tutor', `🌟 Fantastisch! Du hast aktuell keine Problemwörter in ${lvl}. Starte einen neuen Vokabel- oder Grammatiktest, um dich weiter herauszufordern!`);
+                appendSenseiMessage('tutor', `Fantastisch! Du hast aktuell keine Problemwörter in ${lvl}. Starte einen neuen Vokabel- oder Grammatiktest, um dich weiter herauszufordern!`);
             } else {
                 appendSenseiMessage('tutor', `
-                    <b>⚠️ Deine aktuellen Fokus-Wörter in ${lvl}:</b><br><br>
+                    <b>Deine aktuellen Fokus-Wörter in ${lvl}:</b><br><br>
                     ${weak.map(w => `• <b>${w.kanji || w.kana}</b> (${w.kana}) = <b>${w.de}</b> [${w.type}]`).join('<br>')}<br><br>
                     <i>Tipp:</i> Sprich sie laut aus und bilde mit jedem Wort einen kurzen Satz!
                 `);
@@ -29616,7 +29665,7 @@
         } else if (key === 'te_form') {
             appendSenseiMessage('user', 'Wie bilde ich die て-Form (Te-Form) im Japanischen?');
             appendSenseiMessage('tutor', `
-                <b>🔄 Die て-Form (Te-Form) – Kompakt-Spickzettel:</b><br><br>
+                <b>Die て-Form (Te-Form) – Kompakt-Spickzettel:</b><br><br>
                 <b>1. Ichidan-Verben (る-Verben):</b> る weg → <b>て</b><br>
                 • 食べる → <b>食べて</b> · 見る → <b>見て</b><br><br>
                 <b>2. Godan-Verben (う-Verben) – Eselsbrücke:</b><br>
@@ -29631,7 +29680,7 @@
         } else if (key === 'exam_strategy') {
             appendSenseiMessage('user', `Welche Prüfungsstrategie empfiehlst du für JLPT ${lvl}?`);
             appendSenseiMessage('tutor', `
-                <b>🎯 Yuki-coachs Top-3 Prüfungsstrategien für JLPT ${lvl}:</b><br><br>
+                <b>Yuki-coachs Top-3 Prüfungsstrategien für JLPT ${lvl}:</b><br><br>
                 <b>1. Die ★-Stern-Satzbaufragen (問題: ＿ ＿ ★ ＿):</b><br>
                 Schau zuerst direkt <i>vor</i> die erste Lücke und direkt <i>hinter</i> die letzte Lücke! Suche nach festen Grammatik-Paaren (z.B. Partikel + Verb oder Nomen + の + Nomen).<br><br>
                 <b>2. Leseverständnis (読解 Dokkai):</b><br>
@@ -29838,8 +29887,8 @@
                 ${weak.length ? `<b>Fokus-Wörter zum Wiederholen:</b><br>${weak.map(w => `• <b>${w.kanji || w.kana}</b> (${w.kana}) = ${w.de}`).join('<br>')}<br><br>` : ''}
                 <b>Meine Empfehlung jetzt:</b> ${srsDue > 0 ? `Starte zuerst dein <b>Smart Review (${srsDue} Wörter)</b>!` : `Übe heute eine Runde <b>Satz-Kontext</b> für ${lvl}, um Vokabeln im echten Satz zu verankern.`}<br>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-                    <button class="sensei-chip" onclick="setMode('satz'); startLearning(-1);">💬 Satz-Kontext starten</button>
-                    <button class="sensei-chip" onclick="switchTab('reach')">🎯 JLPT Reach öffnen</button>
+                    <button class="sensei-chip" onclick="setMode('satz'); startLearning(-1);">Satz-Kontext starten</button>
+                    <button class="sensei-chip" onclick="switchTab('reach')">JLPT Reach öffnen</button>
                 </div>
             `;
         }
@@ -29847,21 +29896,21 @@
         // 2. Intent: Particle comparisons & individual particles
         if ((q.includes('は') && q.includes('が')) || (q.includes('wa') && q.includes('ga'))) {
             return `
-                <b>⚖️ Unterschied は (wa) vs. が (ga):</b><br><br>
+                <b>Unterschied は (wa) vs. が (ga):</b><br><br>
                 • <b>は (wa)</b> = Thema („Was X betrifft...“) & Kontrast. Fokus liegt auf der Aussage <i>nach</i> は: <b>私は田中です</b>.<br>
                 • <b>が (ga)</b> = Konkretes Subjekt („Genau X ist es!“), neue Infos, Fragewörter (<b>誰が</b>来たの？) und Verben wie ある/いる/好き/わかる (<b>猫がいます</b>).
             `;
         }
         if ((q.includes('に') && q.includes('で')) || (/\bni\b/.test(q) && /\bde\b/.test(q))) {
             return `
-                <b>📍 Unterschied に (ni) vs. で (de):</b><br><br>
+                <b>Unterschied に (ni) vs. で (de):</b><br><br>
                 • <b>に (ni)</b> = Statischer Ort (いる/ある/住む), Ziel einer Bewegung (学校<b>に</b>行く) oder exakter Zeitpunkt (七時<b>に</b>).<br>
                 • <b>で (de)</b> = Aktiver Handlungsort (カフェ<b>で</b>勉強する) oder Mittel/Verkehrsmittel (バス<b>で</b>行く).
             `;
         }
         if (/(te-form|te form|て形|て-form|てフォーム)/i.test(q) && q.length < 30) {
             return `
-                <b>🔄 Bildung der て-Form (Te-Form):</b><br><br>
+                <b>Bildung der て-Form (Te-Form):</b><br><br>
                 • <b>Ichidan (る-Verben):</b> る → <b>て</b> (食べる → 食べて)<br>
                 • <b>Godan:</b> う/つ/る → <b>って</b> · む/ぶ/ぬ → <b>んで</b> · く → <b>いて</b> (Ausnahme: 行く → 行って) · ぐ → <b>いで</b> · す → <b>して</b><br>
                 • <b>Unregelmäßig:</b> する → <b>して</b> · 来る → <b>来て (きて)</b><br><br>
@@ -29870,14 +29919,14 @@
         }
         if (/(keigo|höflich|sonkeigo|kenjougo|敬語)/i.test(q)) {
             return `
-                <b>🙇‍♂️ Keigo (敬語) – Die 3 Höflichkeitsstufen:</b><br><br>
+                <b>Keigo (敬語) – Die 3 Höflichkeitsstufen:</b><br><br>
                 1. <b>Teineigo (丁寧語 – Höflich):</b> です / ます – Standard gegenüber Fremden & Kollegen.<br>
                 2. <b>Sonkeigo (尊敬語 – Respektsprache):</b> Hebt das Gegenüber an (z.B. 食べる → 召し上がる, 行く → いらっしゃる).<br>
                 3. <b>Kenjōgo (謙譲語 – Bescheidenheitssprache):</b> Senkt die eigene Handlung ab (z.B. 食べる → いただく, 行く → 参る).
             `;
         }
         if (/(partikel|joshi|助詞)/i.test(q) && q.length < 30) {
-            return `<b>🧩 Die wichtigsten japanischen Partikeln:</b><br><br>` +
+            return `<b>Die wichtigsten japanischen Partikeln:</b><br><br>` +
                 ['は','が','を','に','で','へ','と','の','も'].map(p => `• ${SENSEI_PARTICLE_GUIDE[p]}`).join('<br>');
         }
         if (SENSEI_PARTICLE_GUIDE[trimmed]) {
@@ -29904,10 +29953,10 @@
             return `
                 <b>${active.avatar} ${active.name} – Satz-Analyse:</b><br>
                 <div style="margin:6px 0 10px 0; padding:8px 12px; background:var(--subtle-bg); border-radius:10px; font-weight:700; color:var(--primary-dark);">
-                    「${escapeHtmlStr(extracted)}」 <button class="sensei-chip" style="margin-left:6px;" onclick="speak('${analysis.escSent}')">🔊 Anhören</button>
+                    「${escapeHtmlStr(extracted)}」 <button class="sensei-chip" style="margin-left:6px;" onclick="speak('${analysis.escSent}')">Anhören</button>
                 </div>
-                ${analysis.foundVocab.length ? `<b>📚 Erkannte Vokabeln:</b><br>${analysis.foundVocab.map(v => `• <b>${v.kanji || v.kana}</b> (${v.kana}) = ${v.de} <span class="badge">${v.level} · ${v.type}</span>`).join('<br>')}<br><br>` : ''}
-                ${analysis.particles.length ? `<b>🧩 Verwendete Partikeln:</b><br>${analysis.particles.map(p => `• ${SENSEI_PARTICLE_GUIDE[p]}`).join('<br>')}<br><br>` : ''}
+                ${analysis.foundVocab.length ? `<b>Erkannte Vokabeln:</b><br>${analysis.foundVocab.map(v => `• <b>${v.kanji || v.kana}</b> (${v.kana}) = ${v.de} <span class="badge">${v.level} · ${v.type}</span>`).join('<br>')}<br><br>` : ''}
+                ${analysis.particles.length ? `<b>Verwendete Partikeln:</b><br>${analysis.particles.map(p => `• ${SENSEI_PARTICLE_GUIDE[p]}`).join('<br>')}<br><br>` : ''}
                 ${analysis.kanjiInfos.length ? `<b>漢 Kanji-Aufschlüsselung:</b><br>${analysis.kanjiInfos.map(k => `• ${k}`).join('<br>')}` : ''}
             `;
         }
@@ -29949,7 +29998,7 @@
                     }
                     return `
                         <b>${active.avatar} ${active.name} – Kanji-Analyse (${l}): 「${foundK.kanji}」</b>
-                        <button class="sensei-chip" style="margin-left:6px;" onclick="speak('${foundK.kanji}')">🔊</button><br><br>
+                        <button class="sensei-chip" style="margin-left:6px;" onclick="speak('${foundK.kanji}')">Audio</button><br><br>
                         • <b>Bedeutung:</b> ${foundK.de}<br>
                         • <b>On-Lesung:</b> ${foundK.on || '-'} | <b>Kun-Lesung:</b> ${foundK.kun || '-'}<br>
                         • <b>Striche:</b> ${foundK.strokes || '-'}<br><br>
@@ -29997,7 +30046,7 @@
                 if (c) {
                     conjHtml = `
                         <div style="margin-top:10px; padding:10px; background:var(--subtle-bg); border-radius:10px; border:1px solid var(--border-color);">
-                            <b>🔄 Verb-Konjugation (${c.group}):</b>
+                            <b>Verb-Konjugation (${c.group}):</b>
                             <table class="sensei-conj-table">
                                 <tr><td>Höflich (ます)</td><td><b>${c.masu}</b></td></tr>
                                 <tr><td>て-Form</td><td><b>${c.te}</b></td></tr>
@@ -30013,7 +30062,7 @@
                 if (a) {
                     conjHtml = `
                         <div style="margin-top:10px; padding:10px; background:var(--subtle-bg); border-radius:10px; border:1px solid var(--border-color);">
-                            <b>🎨 Adjektiv-Formen (${a.group}):</b>
+                            <b>Adjektiv-Formen (${a.group}):</b>
                             <table class="sensei-conj-table">
                                 <tr><td>Gegenwart</td><td><b>${a.present}</b></td></tr>
                                 <tr><td>Verneinung</td><td><b>${a.negative}</b></td></tr>
@@ -30037,11 +30086,11 @@
 
             return `
                 <b>${active.avatar} ${active.name} – Erklärung & Kontext:</b>
-                <button class="sensei-chip" style="margin-left:6px;" onclick="speak('${escWord}')">🔊 Wort</button><br><br>
+                <button class="sensei-chip" style="margin-left:6px;" onclick="speak('${escWord}')">Wort</button><br><br>
                 ${matches.map(m => `• <b>${m.kanji || m.kana}</b> (${m.kana}) = <b>${m.de}</b> <span class="badge">${m.level} · ${m.type}</span>`).join('<br>')}
                 ${kParts.length ? `<div style="margin-top:8px; font-size:13px;">漢 <b>Kanji-Bausteine:</b> ${kParts.join(' + ')}</div>` : ''}
                 ${ctx ? `<div style="margin-top:10px; padding:10px 12px; background:var(--subtle-bg); border-left:3px solid var(--accent-pink); border-radius:8px;">
-                    <div><b>💬 Beispielsatz:</b> ${ctx.jpHighlighted} <button class="sensei-chip" style="padding:2px 8px; margin-left:4px;" onclick="speak('${escSent}')">🔊</button></div>
+                    <div><b>Beispielsatz:</b> ${ctx.jpHighlighted} <button class="sensei-chip" style="padding:2px 8px; margin-left:4px;" onclick="speak('${escSent}')">Audio</button></div>
                     <div style="color:var(--text-light); margin-top:3px;">→ ${ctx.de}</div>
                 </div>` : ''}
                 ${conjHtml}
@@ -30145,8 +30194,8 @@
         const active = getActiveSensei();
         box.innerHTML = `
             <div style="font-weight:800; color:var(--primary-dark); margin-bottom:4px;">${active.avatar} ${active.name} – Denkansatz & Hinweis:</div>
-            ${q.translation ? `<div>💡 <b>Satzbedeutung:</b> „${q.translation}“</div>` : ''}
-            <div style="margin-top:4px;">🔍 <b>Grammatik-/Vokabel-Hinweis:</b> ${q.explanation ? q.explanation.split('.')[0] + '.' : 'Achte auf die Partikeln und den Kontext vor und nach der Lücke.'}</div>
+            ${q.translation ? `<div><b>Satzbedeutung:</b> „${q.translation}“</div>` : ''}
+            <div style="margin-top:4px;"><b>Grammatik-/Vokabel-Hinweis:</b> ${q.explanation ? q.explanation.split('.')[0] + '.' : 'Achte auf die Partikeln und den Kontext vor und nach der Lücke.'}</div>
         `;
         box.classList.toggle('hidden');
     }
@@ -30231,7 +30280,7 @@
             }
             opts.sort(() => Math.random() - 0.5);
             return {
-                cat: `📚 Vokabeln (${level})`,
+                cat: `Vokabeln (${level})`,
                 format: qFmt,
                 prompt,
                 subprompt: `Wortart: ${v.type || 'Vokabel'}`,
@@ -30268,7 +30317,7 @@
                 const eq = examGrammarQs[Math.floor(Math.random() * examGrammarQs.length)];
                 const qFmt = eq.options ? resolveFmt() : 'write';
                 return {
-                    cat: `📐 Grammatik (${level})`,
+                    cat: `Grammatik (${level})`,
                     format: eq.options ? qFmt : 'write',
                     prompt: eq.question,
                     subprompt: eq.translation ? `Kontext: „${eq.translation}“` : 'Wähle oder ergänze die grammatikalisch korrekte Form.',
@@ -30291,7 +30340,7 @@
             }
             opts.sort(() => Math.random() - 0.5);
             return {
-                cat: `📐 Grammatik: ${gq.title}`,
+                cat: `Grammatik: ${gq.title}`,
                 format: qFmt,
                 prompt: gq.sentence,
                 subprompt: `Regel: ${gq.summary}`,
@@ -30335,9 +30384,9 @@
             if (Math.random() < 0.45 && listeningExamQs.length > 0) {
                 const eq = listeningExamQs[Math.floor(Math.random() * listeningExamQs.length)];
                 return {
-                    cat: `🔊 Hörverständnis (${level})`,
+                    cat: `Hörverständnis (${level})`,
                     format: 'mc',
-                    prompt: `🎧 Klicke auf „Anhören“: ${eq.question}`,
+                    prompt: `Klicke auf „Anhören“: ${eq.question}`,
                     subprompt: 'Höre genau auf den gesprochenen japanischen Satz.',
                     audio: eq.audioText,
                     autoSpeak: true,
@@ -30356,9 +30405,9 @@
             }
             opts.sort(() => Math.random() - 0.5);
             return {
-                cat: `🔊 Hörverständnis (${level})`,
+                cat: `Hörverständnis (${level})`,
                 format: resolveFmt(),
-                prompt: `🎧 Welches Wort hörst du? (Klicke auf 🔊 Anhören)`,
+                prompt: `Welches Wort hörst du? (Klicke auf Anhören)`,
                 subprompt: `Bestimme die deutsche Bedeutung des gehörten Wortes.`,
                 audio: v.kana || v.kanji,
                 autoSpeak: true,
@@ -30374,7 +30423,7 @@
             if (Math.random() < 0.5 && readingExamQs.length > 0) {
                 const eq = readingExamQs[Math.floor(Math.random() * readingExamQs.length)];
                 return {
-                    cat: `📖 Leseverständnis (${level})`,
+                    cat: `Leseverständnis (${level})`,
                     format: 'mc',
                     prompt: eq.question,
                     subprompt: 'Lies den Textabschnitt sorgfältig und wähle die passende Aussage.',
@@ -30397,7 +30446,7 @@
             }
             opts.sort(() => Math.random() - 0.5);
             return {
-                cat: `📖 Leseverständnis: ${textObj.title}`,
+                cat: `Leseverständnis: ${textObj.title}`,
                 format: 'mc',
                 prompt: `Was bedeutet dieser Satz (ohne Furigana)?<br><span style="font-size:20px; display:block; margin-top:8px;">「${cleanJp}」</span>`,
                 subprompt: `Aus dem Text: ${textObj.title}`,
@@ -30497,7 +30546,7 @@
         fb.innerHTML = `
             <div style="font-weight:800; color:var(--primary-dark); margin-bottom:4px;">${active.avatar} ${active.name} – Tutor-Hilfe & Erklärung:</div>
             <div>${q.explanation || 'Achte auf die Wortart und den Satzkontext.'}</div>
-            ${!modularTestState.answeredCurrent ? `<div style="font-size:12px; color:var(--accent-pink); margin-top:4px;">💡 Tipp: Anfangsbuchstabe/Zeichen der Lösung ist „<b>${String(q.correct || '').slice(0, 1)}...</b>“</div>` : ''}
+            ${!modularTestState.answeredCurrent ? `<div style="font-size:12px; color:var(--accent-pink); margin-top:4px;">Tipp: Anfangsbuchstabe/Zeichen der Lösung ist „<b>${String(q.correct || '').slice(0, 1)}...</b>“</div>` : ''}
         `;
     }
     window.askSenseiAboutModularQuestion = askSenseiAboutModularQuestion;
@@ -30884,8 +30933,8 @@
         const headerTitle = document.getElementById('sctx-header-title');
         if (headerTitle) {
             headerTitle.innerText = state.currentBlockTitle
-                ? `💬 Satz-Kontext · ${state.currentBlockTitle}`
-                : '💬 Satz-Kontext Training';
+                ? `Satz-Kontext · ${state.currentBlockTitle}`
+                : 'Satz-Kontext Training';
         }
         document.getElementById('sctx-current-num').innerText = state.currentIndex + 1;
         document.getElementById('sctx-total-num').innerText = state.currentQueue.length;
@@ -30915,13 +30964,13 @@
         if (sentenceCtxSubMode === 'study') {
             // Mode 1: Kontext-Karte (Entdecken & Verstehen)
             spotlightEl.classList.remove('hidden');
-            spotlightEl.innerHTML = `🎯 Fokus-Vokabel: <b>${displayWord}</b>`;
+            spotlightEl.innerHTML = `Fokus-Vokabel: <b>${displayWord}</b>`;
             jpEl.innerHTML = ctx.jpHighlighted;
             readEl.innerText = 'Lies den ganzen Satz und überlege dir die Bedeutung im Kontext.';
             deEl.classList.add('hidden');
             deEl.innerHTML = `
-                <div style="font-size:17px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">🇩🇪 ${transSentence}</div>
-                <div style="font-size:14px; color:var(--accent-pink); font-weight:700;">📌 ${displayWord} = ${transWord}</div>
+                <div style="font-size:17px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">${transSentence}</div>
+                <div style="font-size:14px; color:var(--accent-pink); font-weight:700;">${displayWord} = ${transWord}</div>
             `;
             studyArea.classList.remove('hidden');
             document.getElementById('sctx-btn-reveal').classList.remove('hidden');
@@ -30929,11 +30978,11 @@
         } else if (sentenceCtxSubMode === 'cloze') {
             // Mode 2: Satz-Lückentext Quiz
             spotlightEl.classList.remove('hidden');
-            spotlightEl.innerHTML = `🧩 Ergänze die passende Vokabel für: <b>„${transWord}“</b>`;
+            spotlightEl.innerHTML = `Ergänze die passende Vokabel für: <b>„${transWord}“</b>`;
             jpEl.innerHTML = ctx.jpCloze;
             readEl.innerText = 'Wähle das japanische Wort, das in die Lücke passt:';
             deEl.classList.remove('hidden');
-            deEl.innerHTML = `💬 <i>${transSentence}</i>`;
+            deEl.innerHTML = `<i>${transSentence}</i>`;
 
             clozeArea.classList.remove('hidden');
             const pool = (window.vocabData[state.level] || state.currentQueue).filter(w => w !== word);
@@ -30964,19 +31013,19 @@
             inp.disabled = false;
 
             if (isJpToDe) {
-                spotlightEl.innerHTML = `✍️ Übersetze das markierte Wort im Satz: <b>${displayWord}</b>`;
+                spotlightEl.innerHTML = `Übersetze das markierte Wort im Satz: <b>${displayWord}</b>`;
                 jpEl.innerHTML = ctx.jpHighlighted;
                 readEl.innerText = 'Schreibe die deutsche Bedeutung des markierten Wortes:';
                 deEl.classList.add('hidden');
-                deEl.innerHTML = `💬 <i>${transSentence}</i>`;
+                deEl.innerHTML = `<i>${transSentence}</i>`;
                 inp.placeholder = isEn ? 'English meaning of the highlighted word...' : 'Deutsche Bedeutung des markierten Wortes...';
                 document.getElementById('sctx-write-hint').innerText = 'Nach deiner Antwort wird die komplette Satzübersetzung eingeblendet.';
             } else {
-                spotlightEl.innerHTML = `✍️ Schreibe das fehlende japanische Wort für: <b>„${transWord}“</b>`;
+                spotlightEl.innerHTML = `Schreibe das fehlende japanische Wort für: <b>„${transWord}“</b>`;
                 jpEl.innerHTML = ctx.jpCloze;
                 readEl.innerText = 'Gib Kana, Kanji oder Romaji für die Lücke ein:';
                 deEl.classList.remove('hidden');
-                deEl.innerHTML = `💬 <i>${transSentence}</i>`;
+                deEl.innerHTML = `<i>${transSentence}</i>`;
                 inp.placeholder = 'Fehlendes Wort auf Japanisch (Kana, Kanji oder Romaji)...';
                 document.getElementById('sctx-write-hint').innerText = 'Live Romaji → Kana ist aktiv.';
             }

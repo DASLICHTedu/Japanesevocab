@@ -15,14 +15,14 @@
     const PASS_SCORES = { N5: 80, N4: 90, N3: 95, N2: 90, N1: 100 };
 
     const TOPICS = {
-        vocab:     { id: 'vocab',     label: 'Vokabeln',  icon: '📚', color: '#3b82f6', targetTab: 'lernen' },
+        vocab:     { id: 'vocab',     label: 'Vokabeln',  icon: 'V', color: '#3b82f6', targetTab: 'lernen' },
         kanji:     { id: 'kanji',     label: 'Kanji',     icon: '漢', color: '#8b5cf6', targetTab: 'kanji' },
-        particles: { id: 'particles', label: 'Partikel',  icon: '🧩', color: '#ec4899', targetTab: 'grammatik' },
-        grammar:   { id: 'grammar',   label: 'Grammatik', icon: '📐', color: '#f59e0b', targetTab: 'grammatik' },
-        reading:   { id: 'reading',   label: 'Lesen',     icon: '📖', color: '#10b981', targetTab: 'lesen' },
-        listening: { id: 'listening', label: 'Hören',     icon: '🎧', color: '#06b6d4', targetTab: 'hoeren' },
+        particles: { id: 'particles', label: 'Partikel',  icon: 'P', color: '#ec4899', targetTab: 'grammatik' },
+        grammar:   { id: 'grammar',   label: 'Grammatik', icon: 'G', color: '#f59e0b', targetTab: 'grammatik' },
+        reading:   { id: 'reading',   label: 'Lesen',     icon: 'L', color: '#10b981', targetTab: 'lesen' },
+        listening: { id: 'listening', label: 'Hören',     icon: 'H', color: '#06b6d4', targetTab: 'hoeren' },
         kana:      { id: 'kana',      label: 'Kana',      icon: 'あア', color: '#f43f5e', targetTab: 'kana' },
-        alltag:    { id: 'alltag',    label: 'Alltag',    icon: '🗾', color: '#14b8a6', targetTab: 'alltag' }
+        alltag:    { id: 'alltag',    label: 'Alltag',    icon: 'A', color: '#14b8a6', targetTab: 'alltag' }
     };
     const TOPIC_IDS = Object.keys(TOPICS);
 
@@ -476,10 +476,10 @@
         const estimatedDays = remainingPct === 0 ? 0 : Math.max(3, Math.round(remainingPct * levelDifficultyFactor));
 
         let verdict = 'Aufbauphase';
-        if (overallPct >= 80) verdict = 'Prüfungsreif! 🏆';
+        if (overallPct >= 80) verdict = 'Prüfungsreif! ';
         else if (isReady) verdict = 'Bestehen wahrscheinlich ✓';
-        else if (overallPct >= 45) verdict = 'Guter Fortschritt 📈';
-        else if (overallPct >= 15) verdict = 'Grundlagen aktiv 🌱';
+        else if (overallPct >= 45) verdict = 'Guter Fortschritt ';
+        else if (overallPct >= 15) verdict = 'Grundlagen aktiv ';
 
         return {
             level: lvl,
@@ -515,7 +515,7 @@
                 badge: 'Priorität 1 · Fehler-Fokus',
                 title: `${mistakes.length} fehlerhafte Aufgaben wiederholen`,
                 desc: `Fokus auf: ${topTopics}. Fehler werden automatisch häufiger eingestreut, bis sie sicher sitzen.`,
-                actionLabel: '🔁 Fehler-Repeat starten',
+                actionLabel: 'Fehler-Repeat starten',
                 actionFn: `window.AdaptiveLearning.startSession('mistakes')`,
                 color: '#ef4444'
             });
@@ -545,7 +545,7 @@
                 badge: 'Hörverständnis · JLPT Pflichtteil',
                 title: `JLPT ${lvl} Listening-Übung absolvieren`,
                 desc: 'Hörverständnis macht ein Drittel der JLPT-Prüfung aus. Trainiere Dialoge & Durchsagen mit Audio.',
-                actionLabel: '🎧 Hören öffnen',
+                actionLabel: 'Hören öffnen',
                 actionFn: `switchTab('hoeren')`,
                 color: '#06b6d4'
             });
@@ -560,7 +560,7 @@
             desc: strongTopics.length > 0
                 ? `Starke Themen (${strongTopics.join(', ')}) werden seltener abgefragt, schwächere dafür öfter.`
                 : 'Kombiniert Vokabeln, Kanji, Partikel, Lesen & Hören passend zu deinem Niveau.',
-            actionLabel: '🧠 Adaptiven Mix starten',
+            actionLabel: 'Adaptiven Mix starten',
             actionFn: `window.AdaptiveLearning.startSession('adaptive')`,
             color: '#8b5cf6'
         });
@@ -572,7 +572,7 @@
                 badge: `JLPT ${lvl} Check · ~${readiness.estimatedPoints}/180 Pkt`,
                 title: `Probetest im JLPT Center starten`,
                 desc: `Du bist bei ${readiness.overallPct}% Prüfungsreife. Ein Probetest kalibriert deine Schätzung noch genauer.`,
-                actionLabel: '🏆 Zum JLPT Center',
+                actionLabel: 'Zum JLPT Center',
                 actionFn: `switchTab('test-center')`,
                 color: '#10b981'
             });
@@ -776,7 +776,7 @@
                     id: `alltag-${pick.kana}`,
                     topic: 'alltag',
                     prompt: pick.kanji && pick.kanji !== pick.kana ? `${pick.kanji} (${pick.kana})` : pick.kana,
-                    subPrompt: `🗾 Alltag (${pick.cat}) – Was bedeutet dieser Ausdruck?`,
+                    subPrompt: `Alltag (${pick.cat}) – Was bedeutet dieser Ausdruck?`,
                     audio: pick.kana,
                     options: shuffle([pick.de, ...distractors]),
                     correct: pick.de,
@@ -891,10 +891,10 @@
             wrong: 0,
             answered: false,
             title: mode === 'mistakes'
-                ? `🔁 Fehler-Repeat (${level})`
+                ? `Fehler-Repeat (${level})`
                 : (mode === 'topic' && TOPICS[topicFilter]
                     ? `${TOPICS[topicFilter].icon} ${TOPICS[topicFilter].label}-Training (${level})`
-                    : `🧠 Adaptiver Mix (${level})`)
+                    : `Adaptiver Mix (${level})`)
         };
 
         openSessionModal();
@@ -949,7 +949,7 @@
                 <span class="adaptive-pill" style="background:${topicMeta.color}18; color:${topicMeta.color}; border:1px solid ${topicMeta.color}40;">
                     ${topicMeta.icon} ${topicMeta.label}
                 </span>
-                ${q.isMistakeRepeat ? `<span class="adaptive-pill" style="background:#ef444418; color:#ef4444; border:1px solid #ef444440;">🔁 Fehler-Wiederholung</span>` : ''}
+                ${q.isMistakeRepeat ? `<span class="adaptive-pill" style="background:#ef444418; color:#ef4444; border:1px solid #ef444440;">Fehler-Wiederholung</span>` : ''}
                 <span style="font-size:12px; color:var(--text-light); font-weight:700;">Aufgabe ${activeSession.index + 1} / ${activeSession.queue.length}</span>
             </div>
 
@@ -965,14 +965,14 @@
                                        style="width:100%; max-width:420px; height:40px; border-radius:10px;">
                                 </audio>
                                 <div style="display:flex; justify-content:center; gap:6px; margin-top:8px; flex-wrap:wrap;">
-                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(0.75)">🐢 0.75x</button>
-                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">▶️ 1.0x</button>
-                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(1.15)">⚡ 1.15x</button>
-                                    ${q.transcriptPdf ? `<a href="${escapeHtml(q.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none;">📄 PDF</a>` : ''}
+                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(0.75)">0.75x</button>
+                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">1.0x</button>
+                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(1.15)">1.15x</button>
+                                    ${q.transcriptPdf ? `<a href="${escapeHtml(q.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none;">PDF</a>` : ''}
                                 </div>
                             </div>
                         ` : `
-                            <button class="duo-audio-btn" style="width:68px; height:68px; font-size:28px; margin-bottom:10px;" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">🔊</button>
+                            <button class="duo-audio-btn" style="width:68px; height:68px; font-size:15px; font-weight:800; margin-bottom:10px;" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">Play</button>
                         `}
                         ${q.imageUrl ? `
                             <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:8px; margin:10px auto; text-align:center;">
@@ -986,7 +986,7 @@
                     <div style="font-size:${(q.prompt || '').length <= 3 ? '46px' : '22px'}; font-weight:800; color:var(--primary-dark); line-height:1.45; margin:8px 0;">
                         ${q.promptHtml || escapeHtml(q.prompt || '')}
                     </div>
-                    ${q.audio ? `<button class="btn-stroke-ctl" style="margin-top:6px;" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">🔊 Anhören</button>` : ''}
+                    ${q.audio ? `<button class="btn-stroke-ctl" style="margin-top:6px;" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">Anhören</button>` : ''}
                 `}
             </div>
 
@@ -1116,7 +1116,7 @@
 
         box.innerHTML = `
             <div style="text-align:center; padding:10px 6px;">
-                <div style="font-size:52px; margin-bottom:8px;">${pct >= 80 ? '🏆' : (pct >= 50 ? '🎯' : '💪')}</div>
+                
                 <h2 style="color:var(--primary-dark); margin-bottom:6px;">Adaptive Runde abgeschlossen!</h2>
                 <p style="color:var(--text-light); font-size:13.5px; margin-bottom:18px;">
                     Dein Lernprofil für <b>JLPT ${activeSession.level}</b> wurde aktualisiert und synchronisiert.
@@ -1133,7 +1133,7 @@
                 </div>
                 <div style="display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap;">
                     <button class="btn-main" style="margin:0; flex:1; min-width:160px;" onclick="window.AdaptiveLearning.closeSession()">Zurück zum Lern-Hub</button>
-                    <button class="btn-stroke-ctl" style="padding:12px 18px; border-radius:14px;" onclick="window.AdaptiveLearning.startSession('${activeSession.mode}', ${activeSession.topicFilter ? `'${activeSession.topicFilter}'` : 'null'})">Noch eine Runde 🔁</button>
+                    <button class="btn-stroke-ctl" style="padding:12px 18px; border-radius:14px;" onclick="window.AdaptiveLearning.startSession('${activeSession.mode}', ${activeSession.topicFilter ? `'${activeSession.topicFilter}'` : 'null'})">Noch eine Runde </button>
                 </div>
             </div>
         `;
@@ -1157,8 +1157,12 @@
         const userName = session && session.user && session.user.name ? session.user.name.split(' ')[0] : '';
         const xp = parseInt(localStorage.getItem('userXP') || '0', 10);
         const playerLvl = Math.floor(xp / 100) + 1;
-        const streak = parseInt(localStorage.getItem('streakCount') || '0', 10);
-        const today = new Date().toISOString().slice(0, 10);
+        const streak = typeof window.getEffectiveStreak === 'function'
+            ? window.getEffectiveStreak()
+            : parseInt(localStorage.getItem('streakCount') || '0', 10);
+        const today = typeof window.getLocalDateStr === 'function'
+            ? window.getLocalDateStr()
+            : new Date().toISOString().slice(0, 10);
         const dailyCount = localStorage.getItem('dailyGoalDate') === today ? parseInt(localStorage.getItem('dailyGoalCount') || '0', 10) : 0;
 
         // Level overview readiness strip for N5-N1
@@ -1181,16 +1185,16 @@
                 <div class="daily-goal-top" style="flex-wrap:wrap; gap:10px;">
                     <div>
                         <div style="font-size:20px; font-weight:800;">
-                            ${userName ? `Willkommen zurück, ${escapeHtml(userName)}! 👋` : 'Dein Adaptiver Lern-Hub 🇯🇵'}
+                            ${userName ? `Willkommen zurück, ${escapeHtml(userName)}! ` : 'Dein Adaptiver Lern-Hub '}
                         </div>
                         <div style="font-size:12.5px; opacity:0.9; margin-top:3px;">
-                            ⭐ Level ${playerLvl} · ${xp} XP · Tagesziel: <b>${dailyCount} / 20</b> Aufgaben
-                            ${session ? ' · ☁️ Duckling Sync aktiv' : ''}
+                            Level ${playerLvl} · ${xp} XP · Tagesziel: <b>${dailyCount} / 20</b> Aufgaben
+                            ${session ? ' · Duckling Sync aktiv' : ''}
                         </div>
                     </div>
                     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                        <span class="xp-badge">🔥 ${streak} ${streak === 1 ? 'Tag' : 'Tage'}</span>
-                        ${!session ? `<button class="xp-badge" style="border:1px solid rgba(255,255,255,0.5); cursor:pointer; color:#fff;" onclick="window.DucklingAuth && DucklingAuth.toggleModal(true)">🦆 Account verbinden</button>` : ''}
+                        <span class="xp-badge">Streak: ${streak} ${streak === 1 ? 'Tag' : 'Tage'}</span>
+                        ${!session ? `<button class="xp-badge" style="border:1px solid rgba(255,255,255,0.5); cursor:pointer; color:#fff;" onclick="window.DucklingAuth && DucklingAuth.toggleModal(true)">Account verbinden</button>` : ''}
                     </div>
                 </div>
                 <div class="daily-goal-bar" style="margin-top:12px;">
@@ -1211,7 +1215,7 @@
                             ${readiness.estimatedDays > 0 ? ` · ca. <b>${readiness.estimatedDays} Lerntage</b> bis prüfungsreif` : ' · Du bist bereit für den Probetest!'}
                         </div>
                     </div>
-                    <button class="btn-stroke-ctl active" onclick="switchTab('test-center')" style="padding:10px 16px;">🏆 Probetest</button>
+                    <button class="btn-stroke-ctl active" onclick="switchTab('test-center')" style="padding:10px 16px;">Probetest</button>
                 </div>
 
                 <div class="progress-bar" style="height:12px; margin:14px 0 12px 0; border-radius:999px;">
@@ -1221,11 +1225,11 @@
                 <!-- 5 Pillars Breakdown -->
                 <div class="hub-pillars-grid">
                     ${[
-                        { label: '📚 Vokabeln', val: readiness.pillars.vocab },
+                        { label: 'Vokabeln', val: readiness.pillars.vocab },
                         { label: '漢 Kanji', val: readiness.pillars.kanji },
-                        { label: '🧩 Grammatik/Partikel', val: readiness.pillars.grammar },
-                        { label: '📖 Lesen', val: readiness.pillars.reading },
-                        { label: '🎧 Hören', val: readiness.pillars.listening }
+                        { label: 'Grammatik/Partikel', val: readiness.pillars.grammar },
+                        { label: 'Lesen', val: readiness.pillars.reading },
+                        { label: 'Hören', val: readiness.pillars.listening }
                     ].map(p => `
                         <div class="hub-pillar-chip">
                             <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; margin-bottom:4px;">
@@ -1254,7 +1258,7 @@
             <div class="hub-action-grid">
                 <div class="hub-action-card accent-red" onclick="window.AdaptiveLearning.startSession('mistakes')">
                     <div class="hub-action-top">
-                        <span>🔁 Fehler wiederholen</span>
+                        <span>Fehler wiederholen</span>
                         <span class="smart-count-pill" style="background:#ef4444;">${mistakes.length}</span>
                     </div>
                     <p>Fehlerhafte Aufgaben aus allen Themen gezielt öfter wiederholen, bis sie sitzen.</p>
@@ -1262,7 +1266,7 @@
 
                 <div class="hub-action-card accent-purple" onclick="window.AdaptiveLearning.startSession('adaptive')">
                     <div class="hub-action-top">
-                        <span>🧠 Adaptiver Mix</span>
+                        <span>Adaptiver Mix</span>
                         <span class="smart-count-pill" style="background:#8b5cf6;">Auto</span>
                     </div>
                     <p>Schwache Themen häufiger, starke Themen mit hoher Trefferquote seltener abfragen.</p>
@@ -1270,7 +1274,7 @@
 
                 <div class="hub-action-card accent-cyan" onclick="switchTab('hoeren')">
                     <div class="hub-action-top">
-                        <span>🎧 Listening (${level})</span>
+                        <span>Listening (${level})</span>
                         <span class="smart-count-pill" style="background:#06b6d4;">${listeningCount}+</span>
                     </div>
                     <p>Hörverständnis-Dialoge, Durchsagen & Audio-Drills für jedes JLPT-Level.</p>
@@ -1278,7 +1282,7 @@
 
                 <div class="hub-action-card accent-amber" onclick="${topWeakness ? `window.AdaptiveLearning.startSession('topic', '${topWeakness.id}')` : `window.AdaptiveLearning.startSession('topic', 'particles')`}">
                     <div class="hub-action-top">
-                        <span>🎯 ${topWeakness ? `Schwäche: ${topWeakness.label}` : 'Partikel-Drill'}</span>
+                        <span>${topWeakness ? `Schwäche: ${topWeakness.label}` : 'Partikel-Drill'}</span>
                         <span class="smart-count-pill" style="background:#f59e0b;">${topWeakness && topWeakness.accuracy !== null ? topWeakness.accuracy + '%' : 'Fokus'}</span>
                     </div>
                     <p>${topWeakness ? `Automatisch erkannte Schwäche in ${topWeakness.label} direkt gezielt trainieren.` : 'Trainiere japanische Partikel (は, が, を, に, で...) im Satzkontext.'}</p>
@@ -1336,14 +1340,14 @@
             </div>
 
             <!-- 6. LISTENING QUICK-WIDGET DIREKT IM LERN-HUB -->
-            <div class="section-label">🎧 Hörverständnis-Schnellübung (${level})</div>
+            <div class="section-label">Hörverständnis-Schnellübung (${level})</div>
             <div class="hub-card" id="lernhub-listening-widget"></div>
 
             <!-- 7. ALLE THEMEN IM ÜBERBLICK -->
             <div class="section-label">Alle Themen im Überblick (${level})</div>
             <div class="hub-topics-grid">
                 <div class="hub-topic-tile" onclick="switchTab('lernen')">
-                    <div class="hub-topic-icon">📚</div>
+                    <div class="hub-topic-icon">V</div>
                     <div class="hub-topic-title">Vokabeln</div>
                     <div class="hub-topic-meta">${learnedVocab} / ${vocabList.length} gelernt</div>
                 </div>
@@ -1353,22 +1357,22 @@
                     <div class="hub-topic-meta">${learnedKanji} / ${kanjiList.length} gelernt</div>
                 </div>
                 <div class="hub-topic-tile" onclick="switchTab('grammatik')">
-                    <div class="hub-topic-icon">📐</div>
+                    <div class="hub-topic-icon">G</div>
                     <div class="hub-topic-title">Grammatik</div>
                     <div class="hub-topic-meta">${grammarList.length} Lektionen</div>
                 </div>
                 <div class="hub-topic-tile" onclick="window.AdaptiveLearning.startSession('topic', 'particles')">
-                    <div class="hub-topic-icon">🧩</div>
+                    <div class="hub-topic-icon">P</div>
                     <div class="hub-topic-title">Partikel</div>
                     <div class="hub-topic-meta">Adaptiver Drill</div>
                 </div>
                 <div class="hub-topic-tile" onclick="switchTab('lesen')">
-                    <div class="hub-topic-icon">📖</div>
+                    <div class="hub-topic-icon">L</div>
                     <div class="hub-topic-title">Lesen</div>
                     <div class="hub-topic-meta">${readingList.length} Lesetexte</div>
                 </div>
                 <div class="hub-topic-tile" onclick="switchTab('hoeren')">
-                    <div class="hub-topic-icon">🎧</div>
+                    <div class="hub-topic-icon">H</div>
                     <div class="hub-topic-title">Hören</div>
                     <div class="hub-topic-meta">${listeningCount}+ Audio-Übungen</div>
                 </div>
@@ -1378,17 +1382,17 @@
                     <div class="hub-topic-meta">Hiragana & Katakana</div>
                 </div>
                 <div class="hub-topic-tile" onclick="switchTab('alltag')">
-                    <div class="hub-topic-icon">🗾</div>
+                    <div class="hub-topic-icon">A</div>
                     <div class="hub-topic-title">Alltag</div>
                     <div class="hub-topic-meta">Reale Situationen</div>
                 </div>
                 <div class="hub-topic-tile" onclick="switchTab('pfad')">
-                    <div class="hub-topic-icon">🗺️</div>
+                    <div class="hub-topic-icon">PF</div>
                     <div class="hub-topic-title">Lernpfad</div>
                     <div class="hub-topic-meta">Strukturierte Units</div>
                 </div>
                 <div class="hub-topic-tile" onclick="switchTab('test-center')">
-                    <div class="hub-topic-icon">🏆</div>
+                    <div class="hub-topic-icon">JLPT</div>
                     <div class="hub-topic-title">JLPT Center</div>
                     <div class="hub-topic-meta">Probetests (${level})</div>
                 </div>
@@ -1396,7 +1400,7 @@
 
             <!-- 8. CREDITS FOOTER -->
             <div class="hub-card" style="margin-top:22px; padding:14px 18px; background:var(--subtle-bg); font-size:12px; color:var(--text-light); line-height:1.55;">
-                <b style="color:var(--primary-dark);">🙏 Credits:</b>
+                <b style="color:var(--primary-dark);">Credits:</b>
                 JLPT-Hörverständnis-Audios (N5–N1), Illustrationen &amp; Transkript-PDFs stammen von
                 <a href="https://japanesetest4you.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-pink); font-weight:700; text-decoration:underline;">JapaneseTest4You (japanesetest4you.com)</a>.
             </div>
@@ -1467,12 +1471,12 @@
                 <div class="hub-card" style="margin:14px 0 20px 0; padding:18px; border-left:4px solid #8b5cf6;">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                         <div>
-                            <div style="font-size:11px; font-weight:800; color:#8b5cf6; text-transform:uppercase;">🧠 ADAPTIVES PROFIL · JLPT ${level} (${readiness.overallPct}% REIFE)</div>
+                            <div style="font-size:11px; font-weight:800; color:#8b5cf6; text-transform:uppercase;">ADAPTIVES PROFIL · JLPT ${level} (${readiness.overallPct}% REIFE)</div>
                             <div style="font-size:16px; font-weight:800; color:var(--primary-dark);">${escapeHtml(cfg.title)}</div>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                            <button class="btn-stroke-ctl active" style="background:#8b5cf6; border-color:#8b5cf6;" onclick="window.AdaptiveLearning.startSession('adaptive')">🧠 Adaptiver Mix</button>
-                            ${mistakes.length > 0 ? `<button class="btn-stroke-ctl active" style="background:#ef4444; border-color:#ef4444;" onclick="window.AdaptiveLearning.startSession('mistakes')">🔁 ${mistakes.length} Fehler</button>` : ''}
+                            <button class="btn-stroke-ctl active" style="background:#8b5cf6; border-color:#8b5cf6;" onclick="window.AdaptiveLearning.startSession('adaptive')">Adaptiver Mix</button>
+                            ${mistakes.length > 0 ? `<button class="btn-stroke-ctl active" style="background:#ef4444; border-color:#ef4444;" onclick="window.AdaptiveLearning.startSession('mistakes')">${mistakes.length} Fehler</button>` : ''}
                         </div>
                     </div>
                     <div class="hub-weakness-grid">
@@ -1506,24 +1510,24 @@
             ? `window.AdaptiveLearning.startSession('topic', '${cfg.topic}')`
             : (weaknesses[0] ? `window.AdaptiveLearning.startSession('topic', '${weaknesses[0].id}')` : `window.AdaptiveLearning.startSession('adaptive')`);
         const primaryLabel = cfg.topic
-            ? `🧠 Adaptiv üben`
-            : (weaknesses[0] ? `🎯 Schwäche: ${weaknesses[0].label}` : `🧠 Adaptiver Mix`);
+            ? `Adaptiv üben`
+            : (weaknesses[0] ? `Schwäche: ${weaknesses[0].label}` : `Adaptiver Mix`);
 
         banner.innerHTML = `
             <div class="hub-path-card" style="margin:12px 0 18px 0; border-left:4px solid ${accentColor}; background:var(--white);">
                 <div style="flex:1; min-width:200px;">
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-                        <span style="font-size:11px; font-weight:800; color:${accentColor}; text-transform:uppercase;">🧠 ADAPTIVE LEARNING · JLPT ${level}</span>
+                        <span style="font-size:11px; font-weight:800; color:${accentColor}; text-transform:uppercase;">ADAPTIVE LEARNING · JLPT ${level}</span>
                         <span class="adaptive-pill" style="background:var(--subtle-bg); color:var(--primary-dark); font-size:11px;">${escapeHtml(statusBadge)}</span>
-                        ${topicMistakes.length > 0 ? `<span class="adaptive-pill" style="background:#fee2e2; color:#b91c1c; font-size:11px;">🔁 ${topicMistakes.length} offen</span>` : ''}
+                        ${topicMistakes.length > 0 ? `<span class="adaptive-pill" style="background:#fee2e2; color:#b91c1c; font-size:11px;">${topicMistakes.length} offen</span>` : ''}
                     </div>
                     <div style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-bottom:2px;">${escapeHtml(cfg.title)}</div>
                     <div style="font-size:12.5px; color:var(--text-light);">${escapeHtml(cfg.desc)}</div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                     <button class="btn-stroke-ctl active" style="background:${accentColor}; border-color:${accentColor}; white-space:nowrap;" onclick="${primaryAction}">${primaryLabel}</button>
-                    ${cfg.extraTopic ? `<button class="btn-stroke-ctl" style="white-space:nowrap;" onclick="window.AdaptiveLearning.startSession('topic', '${cfg.extraTopic}')">🧩 Partikel-Drill</button>` : ''}
-                    ${topicMistakes.length > 0 ? `<button class="btn-stroke-ctl" style="border-color:#ef4444; color:#ef4444; white-space:nowrap;" onclick="window.AdaptiveLearning.startSession('mistakes')">🔁 Fehler (${topicMistakes.length})</button>` : ''}
+                    ${cfg.extraTopic ? `<button class="btn-stroke-ctl" style="white-space:nowrap;" onclick="window.AdaptiveLearning.startSession('topic', '${cfg.extraTopic}')">Partikel-Drill</button>` : ''}
+                    ${topicMistakes.length > 0 ? `<button class="btn-stroke-ctl" style="border-color:#ef4444; color:#ef4444; white-space:nowrap;" onclick="window.AdaptiveLearning.startSession('mistakes')">Fehler (${topicMistakes.length})</button>` : ''}
                 </div>
             </div>
         `;
@@ -1553,7 +1557,7 @@
         banner.innerHTML = `
             <div class="hub-path-card" style="margin-bottom:20px; border-left:4px solid ${topStep.color}; background:var(--white);">
                 <div style="flex:1;">
-                    <div style="font-size:11px; font-weight:800; color:${topStep.color}; text-transform:uppercase;">🧠 Dynamische Pfad-Empfehlung (${level})</div>
+                    <div style="font-size:11px; font-weight:800; color:${topStep.color}; text-transform:uppercase;">Dynamische Pfad-Empfehlung (${level})</div>
                     <div style="font-size:15px; font-weight:800; color:var(--primary-dark); margin:2px 0;">${escapeHtml(topStep.title)}</div>
                     <div style="font-size:12.5px; color:var(--text-light);">${escapeHtml(topStep.desc)}</div>
                 </div>

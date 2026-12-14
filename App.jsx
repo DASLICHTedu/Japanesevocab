@@ -14413,7 +14413,7 @@ export default function JapanischApp() {
 
             {streak > 0 && (
                 <div style={{ position: 'fixed', bottom: 20, right: 20, background: '#ff9800', color: 'white', padding: '10px', borderRadius: '50%', fontWeight: 'bold', boxShadow: '0 2px 10px rgba(0,0,0,0.2)' }}>
-                    🔥 {streak}
+                    {streak}
                 </div>
             )}
         </div>

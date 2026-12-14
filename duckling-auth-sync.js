@@ -996,7 +996,9 @@
             Object.values(stats.learnedKanji).forEach(arr => { if (Array.isArray(arr)) kanjiCount += arr.length; });
         }
         const xp = parseInt(localStorage.getItem('userXP') || '0', 10) || 0;
-        const streak = parseInt(localStorage.getItem('streakCount') || '0', 10) || 0;
+        const streak = typeof window.getEffectiveStreak === 'function'
+            ? window.getEffectiveStreak()
+            : (parseInt(localStorage.getItem('streakCount') || '0', 10) || 0);
         const path = safeJsonParse(localStorage.getItem('pathProgress'), []);
         return { vocabCount, kanjiCount, xp, streak, pathCount: Array.isArray(path) ? path.length : 0 };
     }
@@ -1019,7 +1021,7 @@
                     if (session.user.picture) {
                         headerAvatar.innerHTML = `<img src="${session.user.picture}" alt="" style="width:18px;height:18px;border-radius:50%;object-fit:cover;display:block;" />`;
                     } else {
-                        headerAvatar.textContent = '🦆';
+                        headerAvatar.textContent = '';
                     }
                 }
                 if (headerDot) {
@@ -1029,7 +1031,7 @@
                 }
             } else {
                 headerLabel.textContent = 'Duckling Login';
-                if (headerAvatar) headerAvatar.textContent = '🦆';
+                if (headerAvatar) headerAvatar.textContent = '';
                 if (headerDot) headerDot.classList.add('hidden');
             }
         }
@@ -1050,7 +1052,7 @@
                 if (session.user.picture) {
                     avatarEl.innerHTML = `<img src="${session.user.picture}" alt="Avatar" style="width:46px;height:46px;border-radius:50%;object-fit:cover;" />`;
                 } else {
-                    avatarEl.textContent = '🦆';
+                    avatarEl.textContent = 'D';
                 }
             }
             if (nameEl) nameEl.textContent = session.user.name || 'Duckling Account';
@@ -1113,12 +1115,12 @@
 
     function getSyncStatusText() {
         switch (currentSyncState) {
-            case 'syncing': return '🔄 Synchronisiere...';
-            case 'synced': return '🟢 Cloud-Sync aktiv';
-            case 'offline': return '🟠 Offline (wartet auf Netz)';
-            case 'local-only': return '🟡 Eingeloggt (Cloud-URL fehlt)';
-            case 'error': return '🔴 Sync-Fehler';
-            default: return '⚪ Bereit';
+            case 'syncing': return 'Synchronisiere...';
+            case 'synced': return 'Cloud-Sync aktiv';
+            case 'offline': return 'Offline (wartet auf Netz)';
+            case 'local-only': return 'Eingeloggt (Cloud-URL fehlt)';
+            case 'error': return 'Sync-Fehler';
+            default: return 'Bereit';
         }
     }
 
