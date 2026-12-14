@@ -1,491 +1,336 @@
 /**
- * Always-Working JLPT Listening Module (N5, N4, N3, N2, N1)
- * - Reliable Japanese TTS engine with voice discovery, multi-speaker pitch, speed control & graceful fallback
- * - Curated JLPT-style listening dialogues & monologues for EVERY level (N5-N1)
- * - Dynamic Vocab Listening & Sentence Listening drills
- * - Full tab renderer (#view-hoeren) + embedded Lern-Hub mini widget
+ * JLPT Listening Module (N5, N4, N3, N2, N1) powered by JapaneseTest4You Audio Exercises
+ * - Uses native HTML5 <audio> MP3 playback (works 100% WITHOUT browser TTS / speech client extensions)
+ * - Includes real JLPT listening exercises (MP3 + question images + answers + PDF transcripts) for N5–N1
+ * - Supports standard Exercise Sets (Exercise 01–03) AND Adaptive Listening mode (prioritizes mistakes)
+ * - Full tab renderer (#view-hoeren) + embedded Lern-Hub mini widget + Adaptive Session tasks
  * - Reports all attempts directly to window.AdaptiveLearning
+ *
+ * Credits: All JLPT listening audio files, illustrations, and transcript PDFs are provided by
+ * JapaneseTest4You (https://japanesetest4you.com/).
  */
 (function () {
     'use strict';
 
     const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
-    // =========================================================================
-    // 1. RELIABLE JAPANESE AUDIO ENGINE (ALWAYS WORKS)
-    // =========================================================================
-    let cachedJaVoices = [];
-    let activeFallbackTimer = null;
-    let currentPlaybackToken = 0;
-
-    function refreshVoices() {
-        if (!('speechSynthesis' in window)) return [];
-        const all = window.speechSynthesis.getVoices() || [];
-        cachedJaVoices = all.filter(v => (v.lang || '').toLowerCase().startsWith('ja'));
-        return cachedJaVoices;
-    }
-
-    if ('speechSynthesis' in window) {
-        refreshVoices();
-        if (typeof window.speechSynthesis.addEventListener === 'function') {
-            window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
-        } else {
-            window.speechSynthesis.onvoiceschanged = refreshVoices;
-        }
-    }
-
-    function playChimeCue(freq) {
-        try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            const ctx = new AudioCtx();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq || 587.33, ctx.currentTime);
-            gain.gain.setValueAtTime(0.06, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.18);
-        } catch (e) {}
-    }
-
-    function stopAudio() {
-        currentPlaybackToken++;
-        if (activeFallbackTimer) {
-            clearTimeout(activeFallbackTimer);
-            activeFallbackTimer = null;
-        }
-        if ('speechSynthesis' in window) {
-            try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
-    }
-
-    /**
-     * Speaks a single text or an array of dialogue lines [{ speaker: 'A'|'B', text: '...' }]
-     * Always provides visual status feedback and never fails silently.
-     */
-    function speakListening(input, options) {
-        const opts = options || {};
-        const rate = opts.rate || 1.0;
-        const statusEl = opts.statusEl || null;
-        const onEnd = typeof opts.onEnd === 'function' ? opts.onEnd : null;
-
-        stopAudio();
-        const myToken = currentPlaybackToken;
-
-        const lines = Array.isArray(input)
-            ? input.filter(l => l && l.text)
-            : [{ speaker: 'A', text: String(input || '') }].filter(l => l.text);
-
-        if (lines.length === 0) return;
-
-        const hasTTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-        const jaVoices = hasTTS ? refreshVoices() : [];
-
-        if (!hasTTS) {
-            runVisualFallback(lines, statusEl, myToken, onEnd);
-            return;
-        }
-
-        if (statusEl) {
-            statusEl.innerHTML = jaVoices.length > 0
-                ? `🔊 Spielt japanisches Audio ab (${rate}x)...`
-                : `🔊 Spielt Audio ab (${rate}x · System-Stimme)...`;
-        }
-
-        let idx = 0;
-        let startedAny = false;
-
-        // Safety watchdog: if browser blocks TTS completely without firing onstart/onerror, activate visual fallback
-        const watchdog = setTimeout(() => {
-            if (myToken === currentPlaybackToken && !startedAny) {
-                runVisualFallback(lines, statusEl, myToken, onEnd);
-            }
-        }, 1800);
-
-        function speakNext() {
-            if (myToken !== currentPlaybackToken) {
-                clearTimeout(watchdog);
-                return;
-            }
-            if (idx >= lines.length) {
-                clearTimeout(watchdog);
-                if (statusEl) statusEl.innerHTML = '✅ Wiedergabe beendet – klicke 🔊 zum erneuten Anhören.';
-                if (onEnd) onEnd();
-                return;
-            }
-
-            const line = lines[idx++];
-            const utter = new SpeechSynthesisUtterance(line.text);
-            utter.lang = 'ja-JP';
-            utter.rate = Math.max(0.5, Math.min(1.5, rate));
-            // Subtle pitch differentiation between Speaker A and Speaker B for dialogues
-            utter.pitch = line.speaker === 'B' ? 0.88 : 1.05;
-
-            if (jaVoices.length > 0) {
-                const voiceIdx = line.speaker === 'B' && jaVoices.length > 1 ? 1 : 0;
-                utter.voice = jaVoices[voiceIdx];
-            }
-
-            utter.onstart = () => {
-                startedAny = true;
-                clearTimeout(watchdog);
-                if (statusEl && lines.length > 1) {
-                    const spLabel = line.speaker === 'B' ? 'Sprecher B' : 'Sprecher A';
-                    statusEl.innerHTML = `🔊 ${spLabel} spricht (${idx}/${lines.length})...`;
-                }
-            };
-
-            utter.onend = () => {
-                if (myToken !== currentPlaybackToken) return;
-                activeFallbackTimer = setTimeout(speakNext, 260);
-            };
-
-            utter.onerror = () => {
-                clearTimeout(watchdog);
-                if (myToken !== currentPlaybackToken) return;
-                if (!startedAny) {
-                    runVisualFallback(lines, statusEl, myToken, onEnd);
-                } else {
-                    speakNext();
-                }
-            };
-
-            try {
-                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-                window.speechSynthesis.speak(utter);
-            } catch (e) {
-                clearTimeout(watchdog);
-                runVisualFallback(lines, statusEl, myToken, onEnd);
-            }
-        }
-
-        speakNext();
-    }
-
-    function runVisualFallback(lines, statusEl, myToken, onEnd) {
-        if (myToken !== currentPlaybackToken) return;
-        playChimeCue(620);
-        if (statusEl) {
-            const joined = lines.map(l => (lines.length > 1 ? `${l.speaker}: ${l.text}` : l.text)).join(' / ');
-            statusEl.innerHTML = `
-                <div style="background:var(--subtle-bg); border:1px solid var(--border-color); border-radius:10px; padding:8px 10px; margin-top:6px; text-align:left; font-size:12.5px;">
-                    <div style="font-weight:700; color:var(--accent-pink); margin-bottom:3px;">🔇 Browser-Sprachausgabe nicht verfügbar – Live-Transkript aktiv:</div>
-                    <div style="color:var(--primary-dark); font-weight:700; line-height:1.5;">${escapeHtml(joined)}</div>
-                </div>
-            `;
-        }
-        if (onEnd) onEnd();
-    }
-
-    window.ListeningAudio = {
-        speak: speakListening,
-        stop: stopAudio,
-        getJapaneseVoices: refreshVoices
+    const JT4Y_CATEGORY_URLS = {
+        N5: 'https://japanesetest4you.com/category/jlpt-n5/jlpt-n5-listening-test/',
+        N4: 'https://japanesetest4you.com/category/jlpt-n4/jlpt-n4-listening-test/',
+        N3: 'https://japanesetest4you.com/category/jlpt-n3/jlpt-n3-listening-test/',
+        N2: 'https://japanesetest4you.com/category/jlpt-n2/jlpt-n2-listening-test/',
+        N1: 'https://japanesetest4you.com/category/jlpt-n1/jlpt-n1-listening-test/'
     };
 
     // =========================================================================
-    // 2. CURATED JLPT LISTENING BANK (N5, N4, N3, N2, N1)
+    // 1. JAPANESETEST4YOU AUDIO EXERCISE BANK (N5 – N1, 75 REAL MP3 QUESTIONS)
     // =========================================================================
-    const LISTENING_BANK = {
+    const JT4Y_EXERCISES = {
         N5: [
             {
-                id: 'l-n5-1',
-                category: 'Alltagsdialog',
-                situation: 'Im Café – Zwei Freunde bestellen Getränke.',
-                lines: [
-                    { speaker: 'A', text: 'すみません、コーヒーを一つください。' },
-                    { speaker: 'B', text: 'ホットですか、アイスですか。' },
-                    { speaker: 'A', text: '今日は暑いですね。アイスコーヒーをお願いします。' }
-                ],
-                question: 'Was bestellt Person A?',
-                options: ['Einen Eiskaffee', 'Einen heißen Kaffee', 'Zwei Eiskaffees', 'Einen grünen Tee'],
-                correct: 'Einen Eiskaffee',
-                translation: 'A: Entschuldigung, bitte einen Kaffee. B: Heiß oder kalt? A: Heute ist es heiß. Bitte einen Eiskaffee.',
-                explanation: 'Person A sagt „アイスコーヒーをお願いします“ (Bitte einen Eiskaffee) und „一つ“ (einen).'
+                setId: 'jt4y-n5-ex1',
+                setTitle: 'JLPT N5 – Listening Exercise 01',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n5-listening-exercise-1/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n5-listening-1.pdf',
+                questions: [
+                    { id: 'jt4y-n5-1-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_1.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz1.jpg', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n5-1-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_2.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz2.jpg', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n5-1-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_3.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz3.jpg', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n5-1-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_4.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz4.jpg', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n5-1-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_5.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz5.jpg', options: ['1', '2', '3', '4'], correct: '1' }
+                ]
             },
             {
-                id: 'l-n5-2',
-                category: 'Zeit & Treffpunkt',
-                situation: 'Zwei Studenten verabreden sich für morgen.',
-                lines: [
-                    { speaker: 'A', text: '明日、何時に駅で会いましょうか。' },
-                    { speaker: 'B', text: '映画は十時からですから、九時半はどうですか。' },
-                    { speaker: 'A', text: 'いいですね。じゃあ、九時半に駅の前で会いましょう。' }
-                ],
-                question: 'Um wie viel Uhr treffen sich die beiden am Bahnhof?',
-                options: ['Um 9:30 Uhr', 'Um 10:00 Uhr', 'Um 9:00 Uhr', 'Um 10:30 Uhr'],
-                correct: 'Um 9:30 Uhr',
-                translation: 'A: Wann treffen wir uns morgen am Bahnhof? B: Da der Film um 10 Uhr beginnt, wie wäre es mit 9:30 Uhr? A: Gut, dann um 9:30 Uhr vor dem Bahnhof.',
-                explanation: '九時半 (kujihan) bedeutet 9:30 Uhr. Der Film beginnt erst um 10 Uhr (十時).'
+                setId: 'jt4y-n5-ex2',
+                setTitle: 'JLPT N5 – Listening Exercise 02',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n5-listening-exercise-2/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n5-listening-2.pdf',
+                questions: [
+                    { id: 'jt4y-n5-2-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_6.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz6.jpg', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n5-2-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_7.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz7.jpg', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n5-2-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_8.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz8.jpg', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n5-2-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_9.mp3', imageUrl: 'https://japanesetest4you.com/image/2007_04_listen_quiz9.jpg', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n5-2-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_10.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n5-listening-2-05.gif', options: ['1', '2', '3', '4'], correct: '4' }
+                ]
             },
             {
-                id: 'l-n5-3',
-                category: 'Einkaufen',
-                situation: 'In einem Obstladen.',
-                lines: [
-                    { speaker: 'A', text: 'このりんごはいくらですか。' },
-                    { speaker: 'B', text: '一つ百五十円です。三つで四百円ですよ。' },
-                    { speaker: 'A', text: 'じゃあ、三つください。' }
-                ],
-                question: 'Wie viel bezahlt Person A insgesamt?',
-                options: ['400 Yen', '150 Yen', '450 Yen', '300 Yen'],
-                correct: '400 Yen',
-                translation: 'A: Wie viel kostet dieser Apfel? B: Einer kostet 150 Yen. Drei für 400 Yen. A: Dann bitte drei.',
-                explanation: '„三つで四百円“ bedeutet 3 Stück für 400 Yen (Sonderpreis).'
-            },
-            {
-                id: 'l-n5-4',
-                category: 'Wochenende',
-                situation: 'Zwei Kollegen sprechen über das Wochenende.',
-                lines: [
-                    { speaker: 'A', text: '週末はどこかへ行きましたか。' },
-                    { speaker: 'B', text: 'いいえ、雨が降っていましたから、家で本を読みました。' }
-                ],
-                question: 'Was hat Person B am Wochenende gemacht?',
-                options: ['Zu Hause ein Buch gelesen', 'Im Park spazieren gegangen', 'Einen Film im Kino gesehen', 'Freunde besucht'],
-                correct: 'Zu Hause ein Buch gelesen',
-                translation: 'A: Bist du am Wochenende irgendwohin gegangen? B: Nein, weil es geregnet hat, habe ich zu Hause ein Buch gelesen.',
-                explanation: '„家で本を読みました“ = Ich habe zu Hause ein Buch gelesen.'
-            },
-            {
-                id: 'l-n5-5',
-                category: 'Wegbeschreibung',
-                situation: 'Jemand fragt nach der Bibliothek.',
-                lines: [
-                    { speaker: 'A', text: 'すみません、図書館はどこですか。' },
-                    { speaker: 'B', text: 'この道をまっすぐ行って、二つ目の角を右に曲がってください。郵便局の隣です。' }
-                ],
-                question: 'Wo befindet sich die Bibliothek?',
-                options: ['Neben der Post', 'Gegenüber dem Bahnhof', 'Links an der ersten Ecke', 'Hinter der Schule'],
-                correct: 'Neben der Post',
-                translation: 'A: Entschuldigung, wo ist die Bibliothek? B: Gehen Sie diese Straße geradeaus und biegen Sie an der zweiten Ecke rechts ab. Sie ist neben der Post.',
-                explanation: '„郵便局の隣“ bedeutet „neben der Post“.'
+                setId: 'jt4y-n5-ex3',
+                setTitle: 'JLPT N5 – Listening Exercise 03',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n5-listening-exercise-3/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n5-listening-3.pdf',
+                questions: [
+                    { id: 'jt4y-n5-3-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_11.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n5-listening-3-01.gif', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n5-3-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_12.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n5-listening-3-02.gif', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n5-3-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_13.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n5-listening-3-03.gif', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n5-3-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_14.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n5-listening-3-04.gif', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n5-3-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0002/n5_1_15.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n5-listening-3-05.gif', options: ['1', '2', '3', '4'], correct: '3' }
+                ]
             }
         ],
         N4: [
             {
-                id: 'l-n4-1',
-                category: 'Terminänderung',
-                situation: 'Ein Anruf im Büro wegen eines Treffens.',
-                lines: [
-                    { speaker: 'A', text: 'もしもし、田中です。今日の三時の会議ですが、電車が遅れていて、少し遅れそうなんです。' },
-                    { speaker: 'B', text: '分かりました。では、会議は三時半からにしましょうか。' },
-                    { speaker: 'A', text: 'すみません、助かります。三時半までには必ず着きます。' }
-                ],
-                question: 'Wann beginnt die Besprechung nun?',
-                options: ['Um 15:30 Uhr', 'Um 15:00 Uhr', 'Um 16:00 Uhr', 'Sie fällt aus'],
-                correct: 'Um 15:30 Uhr',
-                translation: 'A: Hallo, hier ist Tanaka. Wegen der Besprechung um 3 Uhr: mein Zug hat Verspätung. B: Verstanden, beginnen wir um 3:30 Uhr. A: Danke, bis 3:30 Uhr bin ich sicher da.',
-                explanation: 'Wegen der Zugverspätung (電車が遅れていて) wird die Konferenz auf 三時半 (15:30) verschoben.'
+                setId: 'jt4y-n4-ex1',
+                setTitle: 'JLPT N4 – Listening Exercise 01',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n4-listening-exercise-1/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n4-listening-1.pdf',
+                questions: [
+                    { id: 'jt4y-n4-1-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_1.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz1.gif', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n4-1-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_2.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz2.gif', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n4-1-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_3.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz3.gif', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n4-1-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_4.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz4.gif', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n4-1-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_5.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz5.gif', options: ['1', '2', '3', '4'], correct: '4' }
+                ]
             },
             {
-                id: 'l-n4-2',
-                category: 'Reiseplanung',
-                situation: 'Zwei Freunde planen einen Ausflug nach Kyoto.',
-                lines: [
-                    { speaker: 'A', text: '来週の京都旅行、新幹線で行くことにしたの？' },
-                    { speaker: 'B', text: '最初は新幹線のつもりだったんだけど、夜行バスの方がずっと安いから、バスにしたよ。' },
-                    { speaker: 'A', text: 'へえ、そうなんだ。でも、疲れないように気をつけてね。' }
-                ],
-                question: 'Wie fährt Person B nach Kyoto?',
-                options: ['Mit dem Nachtbus', 'Mit dem Shinkansen', 'Mit dem Flugzeug', 'Mit dem eigenen Auto'],
-                correct: 'Mit dem Nachtbus',
-                translation: 'A: Hast du entschieden, mit dem Shinkansen nach Kyoto zu fahren? B: Zuerst wollte ich, aber der Nachtbus ist viel billiger, also nehme ich den Bus.',
-                explanation: '„夜行バスの方がずっと安いから、バスにした“ = Weil der Nachtbus viel billiger ist, habe ich den Bus gewählt.'
+                setId: 'jt4y-n4-ex2',
+                setTitle: 'JLPT N4 – Listening Exercise 02',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n4-listening-exercise-2/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n4-listening-2.pdf',
+                questions: [
+                    { id: 'jt4y-n4-2-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_6.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz6.gif', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n4-2-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_7.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz7.gif', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n4-2-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_8.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz8.gif', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n4-2-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_9.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz9.gif', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n4-2-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1_10.mp3', imageUrl: 'https://japanesetest4you.com/image/2005_03_listen_quiz10.gif', options: ['1', '2', '3', '4'], correct: '1' }
+                ]
             },
             {
-                id: 'l-n4-3',
-                category: 'Gesundheit',
-                situation: 'Ein Student spricht mit seiner Lehrerin.',
-                lines: [
-                    { speaker: 'A', text: '先生、すみません。昨日から熱があって、今日のテストを受けられそうにありません。' },
-                    { speaker: 'B', text: 'それは大変ですね。今日は無理をしないで、病院へ行ってゆっくり休んでください。テストは来週の月曜日に受けられますよ。' }
-                ],
-                question: 'Wann kann der Student den Test nachholen?',
-                options: ['Nächsten Montag', 'Morgen Nachmittag', 'Nächsten Freitag', 'Gar nicht'],
-                correct: 'Nächsten Montag',
-                translation: 'A: Lehrerin, ich habe seit gestern Fieber und kann den Test heute nicht schreiben. B: Ruhen Sie sich aus und gehen Sie zum Arzt. Sie können den Test nächsten Montag schreiben.',
-                explanation: '„来週の月曜日“ bedeutet „nächsten Montag“.'
-            },
-            {
-                id: 'l-n4-4',
-                category: 'Durchsage',
-                situation: 'Eine Durchsage im Kaufhaus.',
-                lines: [
-                    { speaker: 'A', text: 'お客様にお知らせいたします。本日、五階のレストラン街は改装工事のためお休みとなっております。お食事は地下一階のフードコートをご利用ください。' }
-                ],
-                question: 'Wo können Kunden heute essen?',
-                options: ['Im Foodcourt im 1. Untergeschoss', 'Im 5. Stock', 'Auf dem Dach', 'Alle Restaurants sind geschlossen'],
-                correct: 'Im Foodcourt im 1. Untergeschoss',
-                translation: 'Hinweis an unsere Kunden: Heute ist die Restaurant-Etage im 5. Stock wegen Umbau geschlossen. Bitte nutzen Sie den Foodcourt im 1. Untergeschoss (B1).',
-                explanation: '„地下一階のフードコート“ = Foodcourt im 1. Untergeschoss (B1).'
+                setId: 'jt4y-n4-ex3',
+                setTitle: 'JLPT N4 – Listening Exercise 03',
+                sourceUrl: 'https://japanesetest4you.com/jlpt-n4-listening-exercise-3/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n4-listening-3.pdf',
+                questions: [
+                    { id: 'jt4y-n4-3-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1b_1.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n4-listening-3-01.gif', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n4-3-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1b_2.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n4-listening-3-02.gif', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n4-3-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1b_3.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n4-listening-3-03.gif', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n4-3-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1b_4.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n4-listening-3-04.gif', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n4-3-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0004/n4_1b_5.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n4-listening-3-05.gif', options: ['1', '2', '3', '4'], correct: '4' }
+                ]
             }
         ],
         N3: [
             {
-                id: 'l-n3-1',
-                category: 'Arbeitsplatz',
-                situation: 'Zwei Kollegen sprechen über eine Präsentation.',
-                lines: [
-                    { speaker: 'A', text: '明日のプレゼンの資料、もう印刷しておいた方がいいかな。' },
-                    { speaker: 'B', text: 'あ、さっき部長から連絡があって、グラフの数字を少し修正してほしいって言われたんだ。修正が終わってから印刷しよう。' },
-                    { speaker: 'A', text: '教えてくれてありがとう。危なく無駄にするところだったよ。' }
-                ],
-                question: 'Was sollen die beiden als Nächstes tun?',
-                options: ['Zuerst die Zahlen im Diagramm korrigieren', 'Die Unterlagen sofort ausdrucken', 'Den Abteilungsleiter anrufen', 'Die Präsentation absagen'],
-                correct: 'Zuerst die Zahlen im Diagramm korrigieren',
-                translation: 'A: Soll ich die Präsentationsunterlagen schon ausdrucken? B: Der Abteilungsleiter bat gerade darum, die Zahlen im Diagramm etwas zu korrigieren. Drucken wir erst danach.',
-                explanation: '„修正が終わってから印刷しよう“ = Lass uns drucken, nachdem die Korrektur fertig ist.'
+                setId: 'jt4y-n3-ex1',
+                setTitle: 'JLPT N3 – Listening Exercise 01',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n3-listening-exercise-1/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n3-listening-1.pdf',
+                questions: [
+                    { id: 'jt4y-n3-1-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_1.mp3', imageUrl: 'https://japanesetest4you.com/image/2010_07_listen_quiz1.png', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n3-1-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_2.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-1-02.gif', options: ['1. 400円', '2. 500円', '3. 600円', '4. 700円'], correct: '3. 600円' },
+                    { id: 'jt4y-n3-1-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_3.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-1-03.gif', options: ['1. 帽子を送ります', '2. ファックスをします', '3. メールします', '4. 写真を送ります'], correct: '3. メールします' },
+                    { id: 'jt4y-n3-1-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_4.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-1-04.gif', options: ['1. ラジオを聞きます', '2. 歌を歌います', '3. ラジオ局に電話します', '4. インターネットします'], correct: '4. インターネットします' },
+                    { id: 'jt4y-n3-1-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_5.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-1-05.gif', options: ['1. 休みます', '2. 会議に出ます', '3. 田中さんに電話します', '4. 書類の準備をします'], correct: '3. 田中さんに電話します' }
+                ]
             },
             {
-                id: 'l-n3-2',
-                category: 'Wetter & Event',
-                situation: 'Eine Ansage zu einem Sommerfest.',
-                lines: [
-                    { speaker: 'A', text: '本日の花火大会についてお知らせします。夕方に雨が降る予報ですが、小雨の場合は予定通り七時から開催いたします。ただし、風が強くなった場合は中止となります。' }
-                ],
-                question: 'Unter welcher Bedingung wird das Feuerwerk abgesagt?',
-                options: ['Wenn der Wind stark wird', 'Bei jedem leichten Regen', 'Wenn es zu kalt wird', 'Es wurde bereits abgesagt'],
-                correct: 'Wenn der Wind stark wird',
-                translation: 'Zum heutigen Feuerwerk: Für den Abend ist Regen gemeldet, bei leichtem Regen findet es wie geplant um 19 Uhr statt. Sollte jedoch starker Wind aufkommen, wird es abgesagt.',
-                explanation: '„風が強くなった場合は中止となります“ = Falls der Wind stark wird, wird es abgesagt (中止).'
+                setId: 'jt4y-n3-ex2',
+                setTitle: 'JLPT N3 – Listening Exercise 02',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n3-listening-exercise-2/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n3-listening-2.pdf',
+                questions: [
+                    { id: 'jt4y-n3-2-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_6.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-2-01.gif', options: ['1. 四時', '2. 四時半', '3. 五時', '4. 五時半'], correct: '4. 五時半' },
+                    { id: 'jt4y-n3-2-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_7.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-2-02.gif', options: ['1. サッカー', '2. バスケット', '3. テニス', '4. 卓球'], correct: '4. 卓球' },
+                    { id: 'jt4y-n3-2-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_8.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-2-03.gif', options: ['1. おいしい料理を食べること', '2. 子供と遊ぶこと', '3. 写真をもらうこと', '4. 日本の習慣を習うこと'], correct: '2. 子供と遊ぶこと' },
+                    { id: 'jt4y-n3-2-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_9.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-2-04.gif', options: ['1. このグループの歌が好きだから。', '2. 友達がこのグループのファンだから。', '3. グループのリーダーが好きだから。', '4. グループのリーダーのポスターがほしいから。'], correct: '2. 友達がこのグループのファンだから。' },
+                    { id: 'jt4y-n3-2-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1_10.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-2-05.gif', options: ['1. 虫に食べられた傷があるから。', '2. 薬を使ってしまうから。', '3. 味は普通のりんごほどよくないから。', '4. 台風で落ちてしまって、表面に傷があるから。'], correct: '4. 台風で落ちてしまって、表面に傷があるから。' }
+                ]
             },
             {
-                id: 'l-n3-3',
-                category: 'Alltagsproblem',
-                situation: 'Ein Gespräch über ein neues Smartphone.',
-                lines: [
-                    { speaker: 'A', text: '新しいスマホ、使い心地はどう？' },
-                    { speaker: 'B', text: 'カメラの画質はすごくきれいなんだけど、前のより少し重くて、片手で操作しにくいんだよね。' },
-                    { speaker: 'A', text: 'なるほど、画面が大きいとどうしても重くなるもんね。' }
-                ],
-                question: 'Was stört Person B an dem neuen Smartphone?',
-                options: ['Es ist schwer und schwer mit einer Hand zu bedienen', 'Die Kameraqualität ist schlecht', 'Der Akku hält nicht lange', 'Es war viel zu teuer'],
-                correct: 'Es ist schwer und schwer mit einer Hand zu bedienen',
-                translation: 'A: Wie bedient sich das neue Smartphone? B: Die Kamera ist super, aber es ist etwas schwerer als das alte und schwer mit einer Hand zu bedienen.',
-                explanation: '„少し重くて、片手で操作しにくい“ = etwas schwer und schwer mit einer Hand (片手) zu bedienen.'
-            },
-            {
-                id: 'l-n3-4',
-                category: 'Bibliothek',
-                situation: 'Eine Studentin am Schalter der Universitätsbibliothek.',
-                lines: [
-                    { speaker: 'A', text: 'すみません、この本を借りたいのですが、貸出期間を延長することはできますか。' },
-                    { speaker: 'B', text: '次に予約している人がいなければ、インターネットから一度だけ二週間延長できますよ。' }
-                ],
-                question: 'Wann darf man das Buch verlängern?',
-                options: ['Wenn es keine weitere Reservierung gibt', 'Nur persönlich am Schalter', 'Beliebig oft um eine Woche', 'Nur für Professoren'],
-                correct: 'Wenn es keine weitere Reservierung gibt',
-                translation: 'A: Kann man die Ausleihfrist verlängern? B: Wenn niemand anderes es reserviert hat, können Sie es einmalig online um zwei Wochen verlängern.',
-                explanation: '„次に予約している人がいなければ“ = Wenn niemand als Nächstes reserviert hat.'
+                setId: 'jt4y-n3-ex3',
+                setTitle: 'JLPT N3 – Listening Exercise 03',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n3-listening-exercise-3/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n3-listening-3.pdf',
+                questions: [
+                    { id: 'jt4y-n3-3-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1b_1.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-3-01.gif', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n3-3-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1b_2.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-3-02.gif', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n3-3-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1b_3.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-3-03.gif', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n3-3-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1b_4.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-3-04.gif', options: ['1', '2', '3'], correct: '2' },
+                    { id: 'jt4y-n3-3-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0006/n3_1b_5.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n3-listening-3-05.gif', options: ['1', '2', '3'], correct: '3' }
+                ]
             }
         ],
         N2: [
             {
-                id: 'l-n2-1',
-                category: 'Geschäftsgespräch',
-                situation: 'Diskussion über Remote Work in einem Unternehmen.',
-                lines: [
-                    { speaker: 'A', text: 'リモートワークを導入してから、社員の通勤時間が減って満足度は上がっているようです。' },
-                    { speaker: 'B', text: 'ええ、生産性も維持できていますね。ただ、新入社員からは、ちょっとした疑問を気軽に相談しづらいという声も上がっています。' },
-                    { speaker: 'A', text: 'なるほど。週に二回ほど出社日を設けるなど、ハイブリッド型を検討すべきかもしれませんね。' }
-                ],
-                question: 'Welches Problem wird bei Remote Work genannt?',
-                options: ['Neue Mitarbeiter tun sich schwer, spontan Fragen zu stellen', 'Die Produktivität ist stark gesunken', 'Die Pendelzeiten sind gestiegen', 'Die technischen Kosten sind zu hoch'],
-                correct: 'Neue Mitarbeiter tun sich schwer, spontan Fragen zu stellen',
-                translation: 'A: Seit Remote Work steigt die Zufriedenheit. B: Ja, aber neue Mitarbeiter sagen, es sei schwer, kleine Fragen locker zu besprechen. A: Vielleicht sollten wir ein Hybrid-Modell prüfen.',
-                explanation: '„ちょっとした疑問を気軽に相談しづらい“ = Es ist schwer, kleine Fragen locker zu besprechen.'
+                setId: 'jt4y-n2-ex1',
+                setTitle: 'JLPT N2 – Listening Exercise 01',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n2-listening-exercise-1/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n2-listening-1.pdf',
+                questions: [
+                    { id: 'jt4y-n2-1-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_1.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz1.jpg', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n2-1-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_2.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz2.jpg', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n2-1-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_3.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz3.jpg', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n2-1-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_4.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz4.jpg', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n2-1-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_5.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz5.jpg', options: ['1', '2', '3', '4'], correct: '2' }
+                ]
             },
             {
-                id: 'l-n2-2',
-                category: 'Nachrichten',
-                situation: 'Ein kurzer Radiobeitrag über lokale Landwirtschaft.',
-                lines: [
-                    { speaker: 'A', text: '近年、都市部から地方へ移住し、農業を始める若者が増えています。背景には、働き方の多様化に加え、自治体が提供する研修制度や資金面の支援が充実してきたことが挙げられます。' }
-                ],
-                question: 'Was wird als Grund für die Zunahme junger Landwirte genannt?',
-                options: ['Vielfältigere Arbeitsmodelle sowie Trainings- und Finanzhilfen der Gemeinden', 'Steigende Lebensmittelpreise in den Städten', 'Pflichtprogramme an Universitäten', 'Günstige Landmaschinen aus dem Ausland'],
-                correct: 'Vielfältigere Arbeitsmodelle sowie Trainings- und Finanzhilfen der Gemeinden',
-                translation: 'In letzter Zeit ziehen mehr junge Menschen aufs Land, um Landwirtschaft zu betreiben. Gründe sind vielfältigere Arbeitsweisen sowie bessere Schulungs- und Förderprogramme der Gemeinden.',
-                explanation: '„働き方の多様化“ (Vielfalt der Arbeitsformen) und „研修制度や資金面の支援“ (Trainings- und Finanzhilfen).'
+                setId: 'jt4y-n2-ex2',
+                setTitle: 'JLPT N2 – Listening Exercise 02',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n1-listening-exercise-2-2/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n2-listening-2.pdf',
+                questions: [
+                    { id: 'jt4y-n2-2-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_6.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz6.jpg', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n2-2-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_7.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz7.jpg', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n2-2-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_8.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz8.jpg', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n2-2-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_9.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz9.jpg', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n2-2-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1_10.mp3', imageUrl: 'https://japanesetest4you.com/image/2009_02_listen_quiz10.jpg', options: ['1', '2', '3', '4'], correct: '4' }
+                ]
             },
             {
-                id: 'l-n2-3',
-                category: 'Kundenservice',
-                situation: 'Ein Anruf wegen einer fehlerhaften Lieferung.',
-                lines: [
-                    { speaker: 'A', text: '先日注文した家具が届いたのですが、部品が一つ足りないようなんです。' },
-                    { speaker: 'B', text: '申し訳ございません。確認の上、本日中に不足している部品を速達でお送りいたします。商品のご返送は不要ですので、そのままお待ちください。' }
-                ],
-                question: 'Was muss der Kunde tun?',
-                options: ['Nichts zurücksenden und auf das fehlende Teil warten', 'Das gesamte Möbelstück zurückschicken', 'Das Teil selbst im Laden abholen', 'Eine neue Bestellung aufgeben'],
-                correct: 'Nichts zurücksenden und auf das fehlende Teil warten',
-                translation: 'A: Ein Teil der gelieferten Möbel fehlt. B: Entschuldigung! Wir schicken das fehlende Teil heute per Express. Eine Rücksendung der Ware ist nicht nötig.',
-                explanation: '„商品のご返送は不要ですので“ = Eine Rücksendung der Ware ist nicht erforderlich.'
+                setId: 'jt4y-n2-ex3',
+                setTitle: 'JLPT N2 – Listening Exercise 03',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n2-listening-exercise-3/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n2-listening-3.pdf',
+                questions: [
+                    { id: 'jt4y-n2-3-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1b_1.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n2-listening-3-01.gif', options: ['1', '2', '3', '4'], correct: '4' },
+                    { id: 'jt4y-n2-3-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1b_2.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n2-listening-3-02.gif', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n2-3-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1b_3.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n2-listening-3-03.gif', options: ['1', '2', '3', '4'], correct: '2' },
+                    { id: 'jt4y-n2-3-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1b_4.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n2-listening-3-04.gif', options: ['1', '2', '3', '4'], correct: '3' },
+                    { id: 'jt4y-n2-3-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0001/n2_1b_5.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n2-listening-3-05.gif', options: ['1', '2', '3', '4'], correct: '3' }
+                ]
             }
         ],
         N1: [
             {
-                id: 'l-n1-1',
-                category: 'Vortrag / Essay',
-                situation: 'Ausschnitt aus einem Vortrag über Stadtentwicklung.',
-                lines: [
-                    { speaker: 'A', text: '都市の再開発にあたっては、単に老朽化した建物を最新の高層ビルに建て替えるだけでは不十分です。その土地が長年培ってきた歴史的文脈や地域住民の交流の場をいかに継承するかが、持続可能な街づくりの鍵を握っています。' }
-                ],
-                question: 'Was ist laut dem Sprecher entscheidend für nachhaltige Stadtentwicklung?',
-                options: ['Historischen Kontext und Begegnungsorte der Bewohner zu bewahren', 'Alle alten Gebäude durch moderne Hochhäuser zu ersetzen', 'Den Tourismus stärker zu regulieren', 'Möglichst schnell kostengünstig zu bauen'],
-                correct: 'Historischen Kontext und Begegnungsorte der Bewohner zu bewahren',
-                translation: 'Bei der Stadterneuerung reicht es nicht, alte Gebäude durch Hochhäuser zu ersetzen. Wie man den historischen Kontext und Begegnungsorte der Bewohner bewahrt, ist der Schlüssel.',
-                explanation: '„歴史的文脈や地域住民の交流の場をいかに継承するかが鍵を握っています“.'
+                setId: 'jt4y-n1-ex1',
+                setTitle: 'JLPT N1 – Listening Exercise 01',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n1-listening-exercise-1/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n1-listening-1.pdf',
+                questions: [
+                    { id: 'jt4y-n1-1-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_1.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-1-01.gif', options: ['1. 水の量を増やす', '2. 水の量を減らす', '3. ひりょうを増やす', '4. ひりょうを減らす'], correct: '2. 水の量を減らす' },
+                    { id: 'jt4y-n1-1-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_2.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-1-02.gif', options: ['1. ゴミ袋を買う', '2. 清掃用具を買う', '3. お知らせの内容を書き足す', '4. 役所にゴミ回収を依頼する'], correct: '3. お知らせの内容を書き足す' },
+                    { id: 'jt4y-n1-1-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_3.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-1-03.gif', options: ['1. パッケージのデザイン', '2. クリームの種類', '3. 一箱に入れるクッキーの量', '4. 販売価格'], correct: '2. クリームの種類' },
+                    { id: 'jt4y-n1-1-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_4.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-1-04.gif', options: ['1. 一年間の契約をする', '2. 二年件の契約をする', '3. 携帯電話を買い換える', '4. 手数料を払う'], correct: '2. 二年件の契約をする' },
+                    { id: 'jt4y-n1-1-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_5.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-1-05.gif', options: ['1. 野菜を収穫する', '2. 牛の世話をする', '3. 食事の準備をする', '4. 若手グループの話を聞く'], correct: '2. 牛の世話をする' }
+                ]
             },
             {
-                id: 'l-n1-2',
-                category: 'Diskussion',
-                situation: 'Zwei Forscher sprechen über KI-Übersetzungen.',
-                lines: [
-                    { speaker: 'A', text: '翻訳技術の飛躍的な進歩により、外国語を学ぶ意義が薄れたという意見もありますが、どう思われますか。' },
-                    { speaker: 'B', text: '確かに情報の伝達だけなら機械で事足りる場面も増えました。しかし、言語の裏にある文化的背景や微妙なニュアンスを汲み取り、信頼関係を築く上では、依然として直接言葉を交わす価値は揺るがないと思います。' }
-                ],
-                question: 'Welche Haltung vertritt Person B zum Fremdsprachenlernen?',
-                options: ['Direkte Kommunikation bleibt für Nuancen und Vertrauen unverzichtbar', 'Fremdsprachenlernen ist durch KI völlig überflüssig geworden', 'Maschinelle Übersetzung ist noch zu ungenau für Fakten', 'Nur Literaturübersetzer brauchen noch Fremdsprachen'],
-                correct: 'Direkte Kommunikation bleibt für Nuancen und Vertrauen unverzichtbar',
-                translation: 'A: Verliert Fremdsprachenlernen durch Übersetzungstechnik an Bedeutung? B: Für reine Infoübermittlung reicht Technik oft, aber für kulturelle Nuancen und Vertrauen bleibt direktes Sprechen unverzichtbar.',
-                explanation: '„微妙なニュアンスを汲み取り、信頼関係を築く上では…価値は揺るがない“.'
+                setId: 'jt4y-n1-ex2',
+                setTitle: 'JLPT N1 – Listening Exercise 02',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n1-listening-exercise-2/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n1-listening-2.pdf',
+                questions: [
+                    { id: 'jt4y-n1-2-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_6.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-2-01.gif', options: ['1. 商品の開発', '2. 新人研修', '3. 主任研修', '4. 商品の製造'], correct: '1. 商品の開発' },
+                    { id: 'jt4y-n1-2-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_7.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-2-02.gif', options: ['1. 外出するときにマスクをすること', '2. うがいと手洗いをすること', '3. 体を休めるために十分に寝ること', '4. えいようがある食事をとること'], correct: '3. 体を休めるために十分に寝ること' },
+                    { id: 'jt4y-n1-2-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_8.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-2-03.gif', options: ['1. 薬品の量を間違えたこと', '2. 実験の順番を間違えたこと', '3. 温度設定をしなかったこと', '4. 温度設定をしたこと'], correct: '3. 温度設定をしなかったこと' },
+                    { id: 'jt4y-n1-2-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_9.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-2-04.gif', options: ['1. すでに他社から類似の製品が出ているため', '2. 商品化に莫大な費用がかかるため', '3. 商品化に長時間かかると予想されるから', '4. 買う人が限定されると考えられるため'], correct: '1. すでに他社から類似の製品が出ているため' },
+                    { id: 'jt4y-n1-2-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1_10.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-2-05.gif', options: ['1. 形が個性的なところ', '2. 色の使い方がざんしんなところ', '3. ブランド品で高級に見えるところ', '4. 値段が手ごろなところ'], correct: '1. 形が個性的なところ' }
+                ]
             },
             {
-                id: 'l-n1-3',
-                category: 'Unternehmensstrategie',
-                situation: 'Kommentar einer Beraterin in einem Meeting.',
-                lines: [
-                    { speaker: 'A', text: '短期的な利益の確保に目を奪われるあまり、品質管理への投資を怠れば、長年にわたり築き上げてきた顧客からの信頼を一瞬にして失いかねません。目先のコスト削減よりも、中長期的なブランド価値の維持を優先すべきです。' }
-                ],
-                question: 'Wovor warnt die Beraterin?',
-                options: ['Dass Sparen bei der Qualitätskontrolle das Kundenvertrauen zerstören könnte', 'Dass langfristige Investitionen zu wenig Rendite bringen', 'Dass die Marketingkosten zu niedrig sind', 'Dass neue Produkte zu langsam entwickelt werden'],
-                correct: 'Dass Sparen bei der Qualitätskontrolle das Kundenvertrauen zerstören könnte',
-                translation: 'Wenn man aus Fokus auf kurzfristigen Gewinn Investitionen in Qualitätskontrolle vernachlässigt, riskiert man, jahrelang aufgebautes Kundenvertrauen sofort zu verlieren.',
-                explanation: '„品質管理への投資を怠れば…信頼を一瞬にして失いかねません“ (失いかねない = könnte leicht verlieren).'
+                setId: 'jt4y-n1-ex3',
+                setTitle: 'JLPT N1 – Listening Exercise 03',
+                sourceUrl: 'https://japanesetest4you.com/japanese-language-proficiency-test-jlpt-n1-listening-exercise-3/',
+                transcriptPdf: 'https://japanesetest4you.com/pdf/n1-listening-3.pdf',
+                questions: [
+                    { id: 'jt4y-n1-3-1', qNum: 1, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1b_1.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-3-01.gif', options: ['1. テレビコマーシャルで商品の説明をする', '2. 商品をテレビドラマに登場させる', '3. テレビコマーシャルに人気俳優を起用する', '4. バッケージを目立つデザインにする'], correct: '2. 商品をテレビドラマに登場させる' },
+                    { id: 'jt4y-n1-3-2', qNum: 2, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1b_2.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-3-02.gif', options: ['1. ユニークなアイデアが出せること', '2. 皆の前で自分をアピールできること', '3. 議論の流れをふまえた意見が言えること', '4. 専門的知識に基づく意見が言えること'], correct: '3. 議論の流れをふまえた意見が言えること' },
+                    { id: 'jt4y-n1-3-3', qNum: 3, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1b_3.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-3-03.gif', options: ['1. げんそうできな世界を楽しみたいから', '2. 電気代を節約したいから', '3. 省エネへの意識を持ち続けたいから', '4. 家族のきずなが深まるから'], correct: '3. 省エネへの意識を持ち続けたいから' },
+                    { id: 'jt4y-n1-3-4', qNum: 4, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1b_4.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-3-04.gif', options: ['1', '2', '3', '4'], correct: '1' },
+                    { id: 'jt4y-n1-3-5', qNum: 5, audioUrl: 'https://japanesetest4you.com/choukai/0008/n1_1b_5.mp3', imageUrl: 'https://japanesetest4you.com/image/jlpt-n1-listening-3-05.gif', options: ['1', '2', '3', '4'], correct: '2' }
+                ]
             }
         ]
     };
 
     // =========================================================================
-    // 3. STATE & HELPERS
+    // 2. NATIVE HTML5 AUDIO CONTROLLER (NO SPEECH EXTENSIONS REQUIRED!)
     // =========================================================================
-    const listenState = {
-        mode: 'dialogue', // 'dialogue' | 'vocab' | 'sentence'
-        rate: 1.0,
-        currentIndex: 0,
-        answered: false,
-        showTranscript: false,
-        dynamicPool: [],
-        sessionCorrect: 0,
-        sessionTotal: 0
+    let activeAudioEl = null;
+
+    function stopAudio() {
+        if (activeAudioEl) {
+            try {
+                activeAudioEl.pause();
+                activeAudioEl.currentTime = 0;
+            } catch (e) {}
+            activeAudioEl = null;
+        }
+        document.querySelectorAll('audio.jt4y-audio-el').forEach(a => {
+            try { a.pause(); } catch (e) {}
+        });
+        if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+    }
+
+    function playAudioElement(audioId, rate, statusEl) {
+        const el = document.getElementById(audioId);
+        if (!el) return;
+        document.querySelectorAll('audio.jt4y-audio-el').forEach(a => {
+            if (a !== el) {
+                try { a.pause(); } catch (e) {}
+            }
+        });
+        el.playbackRate = rate || 1.0;
+        activeAudioEl = el;
+        el.currentTime = 0;
+        const p = el.play();
+        if (p && typeof p.then === 'function') {
+            p.then(() => {
+                if (statusEl) statusEl.innerHTML = `🔊 Spielt Original-MP3 ab (${el.playbackRate}x) · JapaneseTest4You`;
+            }).catch(() => {
+                if (statusEl) statusEl.innerHTML = '▶️ Klicke auf den Play-Button im Audio-Player unten.';
+            });
+        }
+    }
+
+    function playUrl(url, options) {
+        const opts = options || {};
+        const rate = opts.rate || 1.0;
+        const statusEl = opts.statusEl || null;
+        stopAudio();
+        try {
+            const audio = new Audio(url);
+            audio.playbackRate = rate;
+            activeAudioEl = audio;
+            if (statusEl) statusEl.innerHTML = `🔊 Lädt Original-Audio (${rate}x)...`;
+            audio.onplaying = () => {
+                if (statusEl) statusEl.innerHTML = `🔊 Spielt Original-MP3 ab (${rate}x) · JapaneseTest4You`;
+            };
+            audio.onended = () => {
+                if (statusEl) statusEl.innerHTML = '✅ Wiedergabe beendet – erneut abspielbar.';
+            };
+            audio.onerror = () => {
+                if (statusEl) statusEl.innerHTML = '⚠️ Audio konnte nicht direkt geladen werden. Öffne die Übung direkt über den Link unten.';
+            };
+            audio.play().catch(() => {
+                if (statusEl) statusEl.innerHTML = '▶️ Bitte Play im Audio-Player anklicken.';
+            });
+        } catch (e) {
+            if (statusEl) statusEl.innerHTML = '⚠️ Audio-Fehler.';
+        }
+    }
+
+    // Legacy compatibility helper for non-listening quick vocab/kanji speak calls
+    function speakCompat(input, options) {
+        if (typeof input === 'string' && /^https?:\/\/.+\.(mp3|ogg|wav|m4a)/i.test(input)) {
+            playUrl(input, options);
+            return;
+        }
+        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+            try {
+                window.speechSynthesis.cancel();
+                const text = Array.isArray(input) ? input.map(l => l.text).join(' ') : String(input || '');
+                if (!text) return;
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ja-JP';
+                u.rate = (options && options.rate) || 1.0;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+    }
+
+    window.ListeningAudio = {
+        playUrl,
+        playAudioElement,
+        speak: speakCompat,
+        stop: stopAudio
     };
 
+    // =========================================================================
+    // 3. HELPERS & FLATTENING
+    // =========================================================================
     function getActiveLevel() {
         return (window.state && window.state.level && LEVELS.includes(window.state.level)) ? window.state.level : 'N5';
     }
@@ -507,215 +352,283 @@
         return a;
     }
 
-    function getLevelExerciseCount(level) {
+    function getAllQuestionsForLevel(level) {
         const lvl = LEVELS.includes(level) ? level : getActiveLevel();
-        const dialogues = (LISTENING_BANK[lvl] || []).length;
-        const vocabCount = ((window.vocabData && window.vocabData[lvl]) || []).length;
-        return dialogues + Math.min(20, Math.floor(vocabCount / 10));
-    }
-
-    function buildDynamicPool(mode, level) {
-        const lvl = LEVELS.includes(level) ? level : getActiveLevel();
-
-        if (mode === 'dialogue') {
-            return (LISTENING_BANK[lvl] || LISTENING_BANK.N5).map(item => ({
-                ...item,
-                options: shuffle(item.options)
-            }));
-        }
-
-        if (mode === 'vocab') {
-            const vocab = (window.vocabData && window.vocabData[lvl]) || [];
-            if (vocab.length < 4) return buildDynamicPool('dialogue', lvl);
-
-            // Prioritize words with mistakes first!
-            const sorted = [...vocab].sort((a, b) => (b.mistakeCount || 0) - (a.mistakeCount || 0));
-            const topMistakes = sorted.filter(v => (v.mistakeCount || 0) > 0).slice(0, 4);
-            const randomOthers = shuffle(vocab.filter(v => !topMistakes.includes(v))).slice(0, 8 - topMistakes.length);
-            const picks = shuffle([...topMistakes, ...randomOthers]);
-
-            return picks.map(v => {
-                const distractors = shuffle(vocab.filter(x => x.de !== v.de)).slice(0, 3).map(x => x.de);
-                return {
-                    id: `lv-${lvl}-${v.kana}`,
-                    category: 'Vokabel-Hören',
-                    situation: `Höre genau hin und wähle die passende Bedeutung (${lvl}).`,
-                    lines: [{ speaker: 'A', text: v.kana }],
-                    question: 'Was hast du gehört?',
-                    options: shuffle([v.de, ...distractors]),
-                    correct: v.de,
-                    translation: `${v.kanji || v.kana} (${v.kana}) = ${v.de}`,
-                    explanation: `Gesprochen wurde: ${v.kanji ? v.kanji + ' (' + v.kana + ')' : v.kana} → ${v.de}`
-                };
-            });
-        }
-
-        // 'sentence' mode: uses readingData sentences or dialogue lines
-        const rList = (window.readingData && window.readingData[lvl]) || [];
-        const lines = [];
-        rList.forEach((story, sIdx) => {
-            (story.content || []).forEach((line, lIdx) => {
-                if (line.jp && line.de) {
-                    const plain = String(line.jp).replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '').trim();
-                    if (plain.length >= 6) {
-                        lines.push({ id: `ls-${lvl}-${sIdx}-${lIdx}`, plain, de: line.de, story: story.title });
-                    }
-                }
+        const sets = JT4Y_EXERCISES[lvl] || JT4Y_EXERCISES.N5;
+        const flat = [];
+        sets.forEach((set, setIdx) => {
+            set.questions.forEach(q => {
+                flat.push({
+                    ...q,
+                    level: lvl,
+                    setIdx,
+                    setId: set.setId,
+                    setTitle: set.setTitle,
+                    sourceUrl: set.sourceUrl,
+                    transcriptPdf: set.transcriptPdf,
+                    categoryUrl: JT4Y_CATEGORY_URLS[lvl]
+                });
             });
         });
-
-        if (lines.length >= 4) {
-            const picks = shuffle(lines).slice(0, 8);
-            return picks.map(item => {
-                const distractors = shuffle(lines.filter(x => x.de !== item.de)).slice(0, 3).map(x => x.de);
-                return {
-                    id: item.id,
-                    category: 'Satz-Hörverständnis',
-                    situation: `Aus "${item.story}" – Höre den japanischen Satz an.`,
-                    lines: [{ speaker: 'A', text: item.plain }],
-                    question: 'Welche Aussage entspricht dem gehörten Satz?',
-                    options: shuffle([item.de, ...distractors]),
-                    correct: item.de,
-                    translation: item.de,
-                    explanation: `Gehörter Satz: ${item.plain}`
-                };
-            });
-        }
-
-        return buildDynamicPool('dialogue', lvl);
+        return flat;
     }
 
+    function getLevelExerciseCount(level) {
+        return getAllQuestionsForLevel(level).length;
+    }
+
+    // Used by AdaptiveLearning.generateTaskForTopic('listening', ...)
     function getRandomListeningTask(level, usedIds) {
         const lvl = LEVELS.includes(level) ? level : getActiveLevel();
-        const bank = LISTENING_BANK[lvl] || LISTENING_BANK.N5;
-        const candidates = bank.filter(item => !usedIds || !usedIds.has(item.id));
-        const pick = (candidates.length ? candidates : bank)[Math.floor(Math.random() * (candidates.length || bank.length))];
+        const all = getAllQuestionsForLevel(lvl);
+        const candidates = all.filter(q => !usedIds || !usedIds.has(q.id));
+        const pick = (candidates.length ? candidates : all)[Math.floor(Math.random() * (candidates.length || all.length))];
         if (!pick) return null;
         return {
             id: pick.id,
             topic: 'listening',
-            prompt: pick.question,
-            subPrompt: `🎧 ${pick.category} (${lvl}) · ${pick.situation}`,
-            audio: pick.lines,
-            options: shuffle(pick.options),
+            prompt: `${pick.setTitle} – Frage ${pick.qNum}`,
+            subPrompt: `🎧 Höre dir die Original-Aufnahme (JLPT ${lvl}) an und wähle die richtige Antwort (1–${pick.options.length}).`,
+            audioUrl: pick.audioUrl,
+            imageUrl: pick.imageUrl,
+            transcriptPdf: pick.transcriptPdf,
+            sourceUrl: pick.sourceUrl,
+            options: [...pick.options],
             correct: pick.correct,
-            explanation: pick.explanation,
-            transcript: pick.lines.map(l => `${l.speaker}: ${l.text}`).join(' / ')
+            explanation: `Offizielle Lösung: Antwort ${pick.correct}. Quelle: JapaneseTest4You (${pick.setTitle}).`
         };
     }
 
     // =========================================================================
-    // 4. FULL LISTENING TAB RENDERER (#view-hoeren)
+    // 4. STATE FOR #view-hoeren
+    // =========================================================================
+    const listenState = {
+        mode: 'sets',      // 'sets' | 'adaptive'
+        selectedSetIdx: 0, // 0, 1, 2
+        currentIndex: 0,
+        rate: 1.0,
+        answered: false,
+        pool: [],
+        sessionCorrect: 0,
+        sessionTotal: 0,
+        _lastLevel: null
+    };
+
+    function buildPool(level) {
+        const lvl = LEVELS.includes(level) ? level : getActiveLevel();
+        const sets = JT4Y_EXERCISES[lvl] || JT4Y_EXERCISES.N5;
+
+        if (listenState.mode === 'adaptive') {
+            const all = getAllQuestionsForLevel(lvl);
+            const mistakeIds = new Set();
+            if (window.AdaptiveLearning && typeof window.AdaptiveLearning.getMistakeItems === 'function') {
+                window.AdaptiveLearning.getMistakeItems(lvl)
+                    .filter(m => m.topic === 'listening')
+                    .forEach(m => mistakeIds.add(m.id));
+            }
+            const prioritized = all.filter(q => mistakeIds.has(q.id)).map(q => ({ ...q, isMistakeRepeat: true }));
+            const rest = shuffle(all.filter(q => !mistakeIds.has(q.id)));
+            return [...prioritized, ...rest];
+        }
+
+        const safeIdx = Math.max(0, Math.min(sets.length - 1, listenState.selectedSetIdx));
+        listenState.selectedSetIdx = safeIdx;
+        const set = sets[safeIdx];
+        return set.questions.map(q => ({
+            ...q,
+            level: lvl,
+            setIdx: safeIdx,
+            setId: set.setId,
+            setTitle: set.setTitle,
+            sourceUrl: set.sourceUrl,
+            transcriptPdf: set.transcriptPdf,
+            categoryUrl: JT4Y_CATEGORY_URLS[lvl]
+        }));
+    }
+
+    // =========================================================================
+    // 5. FULL LISTENING TAB RENDERER (#view-hoeren)
     // =========================================================================
     function renderListeningTab(resetPool) {
         const container = document.getElementById('hoeren-content');
         if (!container) return;
 
         const level = getActiveLevel();
-        if (resetPool || !listenState.dynamicPool.length || listenState._lastLevel !== level) {
+        const sets = JT4Y_EXERCISES[level] || JT4Y_EXERCISES.N5;
+
+        if (resetPool || !listenState.pool.length || listenState._lastLevel !== level) {
+            if (listenState._lastLevel !== level) {
+                listenState.selectedSetIdx = 0;
+            }
             listenState._lastLevel = level;
-            listenState.dynamicPool = buildDynamicPool(listenState.mode, level);
+            listenState.pool = buildPool(level);
             listenState.currentIndex = 0;
             listenState.answered = false;
-            listenState.showTranscript = false;
         }
 
-        const item = listenState.dynamicPool[listenState.currentIndex];
-        const voices = refreshVoices();
-        const voiceBadge = voices.length > 0
-            ? `<span class="adaptive-pill" style="background:#dcfce7; color:#166534;">🔊 Japanische Stimme aktiv (${voices.length})</span>`
-            : `<span class="adaptive-pill" style="background:#fef3c7; color:#92400e;">🔊 Audio + Live-Transkript Fallback bereit</span>`;
+        const item = listenState.pool[listenState.currentIndex];
+        const catUrl = JT4Y_CATEGORY_URLS[level];
 
         container.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                 <div>
                     <h1 style="margin-bottom:4px;">🎧 JLPT ${level} Hörverständnis</h1>
-                    <p class="subtitle" style="margin-bottom:0;">Funktionierende Listening-Übungen für jedes JLPT-Level (N5–N1) mit Audio, Tempo-Steuerung & Transkript.</p>
+                    <p class="subtitle" style="margin-bottom:0;">Original-MP3 Audio-Übungen für alle JLPT-Level (N5–N1) – funktioniert direkt im Browser ohne Sprach-Client-Extensions.</p>
                 </div>
-                ${voiceBadge}
+                <span class="adaptive-pill" style="background:#dcfce7; color:#166534;">🎵 Echtes MP3-Audio · Kein TTS nötig</span>
             </div>
 
+            <!-- Adaptive Category Banner Placeholder -->
+            <div id="adaptive-banner-hoeren"></div>
+
             <!-- Level Quick-Selector -->
-            <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
                 ${LEVELS.map(l => `
                     <button class="hub-lvl-pill ${l === level ? 'active' : ''}" onclick="selectLevel('${l}', true)">
-                        <b>JLPT ${l}</b>
+                        <b>JLPT ${l}</b> <span style="opacity:0.75;">(${getLevelExerciseCount(l)})</span>
                     </button>
                 `).join('')}
             </div>
 
             <!-- Mode Tabs -->
-            <div class="kana-hub-tabs" style="margin-bottom:18px;">
-                <button class="kana-hub-tab ${listenState.mode === 'dialogue' ? 'active' : ''}" onclick="window.ListeningModule.setMode('dialogue')">💬 JLPT Dialoge</button>
-                <button class="kana-hub-tab ${listenState.mode === 'vocab' ? 'active' : ''}" onclick="window.ListeningModule.setMode('vocab')">📚 Vokabel-Hören</button>
-                <button class="kana-hub-tab ${listenState.mode === 'sentence' ? 'active' : ''}" onclick="window.ListeningModule.setMode('sentence')">📝 Satz-Hören</button>
+            <div class="kana-hub-tabs" style="margin-bottom:14px;">
+                <button class="kana-hub-tab ${listenState.mode === 'sets' ? 'active' : ''}" onclick="window.ListeningModule.setMode('sets')">🎧 JapaneseTest4You Übungen</button>
+                <button class="kana-hub-tab ${listenState.mode === 'adaptive' ? 'active' : ''}" onclick="window.ListeningModule.setMode('adaptive')">🧠 Adaptives Hören (Fehler-Fokus)</button>
             </div>
 
+            ${listenState.mode === 'sets' ? `
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+                    ${sets.map((s, idx) => `
+                        <button class="btn-stroke-ctl ${listenState.selectedSetIdx === idx ? 'active' : ''}" onclick="window.ListeningModule.selectSet(${idx})">
+                            Exercise 0${idx + 1} (${s.questions.length} Fragen)
+                        </button>
+                    `).join('')}
+                </div>
+            ` : ''}
+
             ${item ? renderExerciseCardHtml(item, level) : '<div class="hub-card">Keine Übungen verfügbar.</div>'}
+
+            <!-- Credits Box -->
+            <div class="hub-card" style="margin-top:18px; padding:16px 20px; background:var(--subtle-bg); border:1px solid var(--border-color);">
+                <div style="font-size:13px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">
+                    🙏 Credits &amp; Quellenangabe – JapaneseTest4You
+                </div>
+                <p style="font-size:12.5px; color:var(--text-light); line-height:1.55; margin-bottom:10px;">
+                    Alle JLPT-Hörverständnis-Audiodateien (MP3), Aufgaben-Illustrationen und Transkript-PDFs für die Level N5 bis N1 stammen von
+                    <a href="https://japanesetest4you.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-pink); font-weight:700; text-decoration:underline;">JapaneseTest4You (japanesetest4you.com)</a>.
+                    Vielen Dank an JapaneseTest4You für diese großartigen kostenlosen JLPT-Übungsmaterialien!
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="${catUrl}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
+                        🔗 Alle JLPT ${level} Listening Tests auf JapaneseTest4You ↗
+                    </a>
+                    ${item ? `
+                        <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
+                            🌐 Original-Übungsseite ↗
+                        </a>
+                        <a href="${item.transcriptPdf}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
+                            📄 Transkript (PDF) ↗
+                        </a>
+                    ` : ''}
+                </div>
+            </div>
         `;
+
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.renderCategoryBanner === 'function') {
+            window.AdaptiveLearning.renderCategoryBanner('hoeren');
+        }
     }
 
     function renderExerciseCardHtml(item, level) {
-        const total = listenState.dynamicPool.length;
-        const transcriptHtml = item.lines.map(l => `
-            <div style="margin-bottom:4px;">
-                ${item.lines.length > 1 ? `<b style="color:var(--accent-pink);">${l.speaker}:</b> ` : ''}
-                <span>${escapeHtml(l.text)}</span>
-            </div>
-        `).join('');
+        const total = listenState.pool.length;
+        const audioId = 'jt4y-main-audio';
 
         return `
-            <div class="hub-card" style="padding:24px;">
+            <div class="hub-card" style="padding:22px;">
+                <!-- Header row -->
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-                    <span class="adaptive-pill" style="background:var(--badge-blue-bg); color:var(--badge-blue-text);">
-                        ${escapeHtml(item.category)} · JLPT ${level}
-                    </span>
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                        <span class="adaptive-pill" style="background:var(--badge-blue-bg); color:var(--badge-blue-text);">
+                            ${escapeHtml(item.setTitle)} · Frage ${item.qNum}
+                        </span>
+                        ${item.isMistakeRepeat ? `<span class="adaptive-pill" style="background:#fee2e2; color:#b91c1c;">🔁 Fehler-Repeat</span>` : ''}
+                    </div>
                     <span style="font-size:12.5px; font-weight:700; color:var(--text-light);">
-                        Übung ${listenState.currentIndex + 1} / ${total} · Treffer: ${listenState.sessionCorrect}/${listenState.sessionTotal}
+                        Aufgabe ${listenState.currentIndex + 1} / ${total} · Treffer: ${listenState.sessionCorrect}/${listenState.sessionTotal}
                     </span>
                 </div>
 
-                <div style="font-size:13.5px; color:var(--text-light); margin-bottom:16px;">
-                    ${escapeHtml(item.situation)}
-                </div>
-
-                <!-- Audio Player Box -->
-                <div style="background:var(--subtle-bg); border:1px solid var(--border-color); border-radius:16px; padding:20px; text-align:center; margin-bottom:18px;">
-                    <button class="duo-audio-btn" style="margin-bottom:14px;" onclick="window.ListeningModule.playCurrent()" title="Audio abspielen">🔊</button>
-                    <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                        <button class="btn-stroke-ctl ${listenState.rate === 0.75 ? 'active' : ''}" onclick="window.ListeningModule.setRate(0.75)">🐢 0.75x Langsam</button>
-                        <button class="btn-stroke-ctl ${listenState.rate === 1.0 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.0)">▶️ 1.0x Normal</button>
-                        <button class="btn-stroke-ctl ${listenState.rate === 1.15 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.15)">⚡ 1.15x Prüfung</button>
-                        <button class="btn-stroke-ctl" onclick="window.ListeningModule.toggleTranscript()">
-                            ${listenState.showTranscript ? '🙈 Transkript ausblenden' : '📄 Transkript anzeigen'}
+                <!-- Question Navigator Pills -->
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
+                    ${listenState.pool.map((q, idx) => `
+                        <button class="btn-stroke-ctl ${idx === listenState.currentIndex ? 'active' : ''}"
+                                style="padding:5px 11px; font-size:12px;"
+                                onclick="window.ListeningModule.jumpTo(${idx})">
+                            ${listenState.mode === 'sets' ? `Frage ${q.qNum}` : `#${idx + 1}`}
                         </button>
+                    `).join('')}
+                </div>
+
+                <!-- Native HTML5 MP3 Player Box -->
+                <div style="background:var(--subtle-bg); border:1px solid var(--border-color); border-radius:16px; padding:18px; text-align:center; margin-bottom:18px;">
+                    <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+                        <button class="duo-audio-btn" style="width:62px; height:62px; font-size:26px; margin:0;"
+                                onclick="window.ListeningModule.playCurrent()" title="Original-MP3 abspielen">▶️</button>
+                        <audio id="${audioId}" class="jt4y-audio-el" controls preload="none" referrerpolicy="no-referrer"
+                               src="${escapeHtml(item.audioUrl)}"
+                               style="flex:1; min-width:220px; max-width:440px; height:42px; border-radius:10px;"
+                               onplay="this.playbackRate=${listenState.rate};">
+                            Dein Browser unterstützt das HTML5-Audio-Element nicht.
+                        </audio>
                     </div>
-                    <div id="hoeren-audio-status" style="font-size:12.5px; color:var(--text-light); min-height:18px;">
-                        Klicke auf 🔊, um die Aufnahme zu starten.
+
+                    <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                        <button class="btn-stroke-ctl ${listenState.rate === 0.75 ? 'active' : ''}" onclick="window.ListeningModule.setRate(0.75)">🐢 0.75x</button>
+                        <button class="btn-stroke-ctl ${listenState.rate === 1.0 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.0)">▶️ 1.0x Normal</button>
+                        <button class="btn-stroke-ctl ${listenState.rate === 1.15 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.15)">⚡ 1.15x</button>
+                        <button class="btn-stroke-ctl ${listenState.rate === 1.25 ? 'active' : ''}" onclick="window.ListeningModule.setRate(1.25)">🚀 1.25x</button>
+                        <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none;">
+                            📄 Transkript (PDF) ↗
+                        </a>
                     </div>
-                    <div id="hoeren-transcript-box" class="${listenState.showTranscript ? '' : 'hidden'}" style="margin-top:12px; padding:12px; background:var(--white); border-radius:12px; border:1px solid var(--border-color); text-align:left; font-size:14.5px; line-height:1.6;">
-                        ${transcriptHtml}
-                        ${listenState.answered && item.translation ? `<div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-color); font-size:12.5px; color:var(--text-light);"><b>Übersetzung:</b> ${escapeHtml(item.translation)}</div>` : ''}
+                    <div id="hoeren-audio-status" style="font-size:12px; color:var(--text-light); min-height:16px;">
+                        Klicke auf ▶️ oder nutze den Player oben, um die JLPT ${level} Aufnahme anzuhören.
                     </div>
                 </div>
 
-                <!-- Question & Options -->
-                <div style="font-size:17px; font-weight:800; color:var(--primary-dark); margin-bottom:14px;">
-                    ❓ ${escapeHtml(item.question)}
+                <!-- Question Illustration / Visual Choices -->
+                ${item.imageUrl ? `
+                    <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:14px; padding:12px; text-align:center; margin-bottom:18px;">
+                        <img src="${escapeHtml(item.imageUrl)}"
+                             alt="${escapeHtml(item.setTitle)} Frage ${item.qNum}"
+                             referrerpolicy="no-referrer"
+                             style="max-width:100%; max-height:360px; height:auto; border-radius:8px; display:inline-block;"
+                             onerror="this.parentElement.innerHTML='<div style=\\'color:#64748b;font-size:12.5px;padding:10px;\\'>🖼️ Bild konnte nicht geladen werden – öffne die <a href=\\'${escapeHtml(item.sourceUrl)}\\' target=\\'_blank\\'>Original-Übungsseite ↗</a>.</div>';" />
+                    </div>
+                ` : ''}
+
+                <!-- Answer Options -->
+                <div style="font-size:15.5px; font-weight:800; color:var(--primary-dark); margin-bottom:12px;">
+                    ❓ Wähle die richtige Antwort (JLPT ${level} · Frage ${item.qNum}):
                 </div>
 
                 <div class="adaptive-options-grid" id="hoeren-options">
                     ${item.options.map((opt, idx) => `
-                        <button class="adaptive-opt-btn" onclick="window.ListeningModule.answer(${idx})">${escapeHtml(opt)}</button>
+                        <button class="adaptive-opt-btn" onclick="window.ListeningModule.answer(${idx})">
+                            ${opt.length <= 2 ? `Antwort ${escapeHtml(opt)}` : escapeHtml(opt)}
+                        </button>
                     `).join('')}
                 </div>
 
                 <div id="hoeren-feedback" class="hidden" style="margin-top:16px; padding:14px; border-radius:12px; font-size:13.5px; line-height:1.5;"></div>
 
+                <!-- Footer Controls -->
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:10px; flex-wrap:wrap;">
                     <button class="btn-stroke-ctl" onclick="window.ListeningModule.prev()">← Vorherige</button>
-                    <button class="btn-stroke-ctl" onclick="window.ListeningModule.reshuffle()">🔀 Neue Auswahl</button>
-                    <button class="btn-stroke-ctl active" onclick="window.ListeningModule.next()">Nächste Übung →</button>
+                    <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:var(--text-light); text-decoration:underline;">
+                        Quelle: JapaneseTest4You ↗
+                    </a>
+                    <button class="btn-stroke-ctl active" onclick="window.ListeningModule.next()">Nächste Frage →</button>
                 </div>
             </div>
         `;
@@ -727,29 +640,36 @@
         renderListeningTab(true);
     }
 
+    function selectSet(idx) {
+        stopAudio();
+        listenState.selectedSetIdx = idx;
+        renderListeningTab(true);
+    }
+
+    function jumpTo(idx) {
+        stopAudio();
+        if (idx < 0 || idx >= listenState.pool.length) return;
+        listenState.currentIndex = idx;
+        listenState.answered = false;
+        renderListeningTab(false);
+    }
+
     function setRate(rate) {
         listenState.rate = rate;
+        const el = document.getElementById('jt4y-main-audio');
+        if (el) el.playbackRate = rate;
         renderListeningTab(false);
         playCurrent();
     }
 
-    function toggleTranscript() {
-        listenState.showTranscript = !listenState.showTranscript;
-        const box = document.getElementById('hoeren-transcript-box');
-        if (box) box.classList.toggle('hidden', !listenState.showTranscript);
-        renderListeningTab(false);
-    }
-
     function playCurrent() {
-        const item = listenState.dynamicPool[listenState.currentIndex];
-        if (!item) return;
         const statusEl = document.getElementById('hoeren-audio-status');
-        speakListening(item.lines, { rate: listenState.rate, statusEl });
+        playAudioElement('jt4y-main-audio', listenState.rate, statusEl);
     }
 
     function answerCurrent(optIdx) {
         if (listenState.answered) return;
-        const item = listenState.dynamicPool[listenState.currentIndex];
+        const item = listenState.pool[listenState.currentIndex];
         if (!item) return;
 
         listenState.answered = true;
@@ -778,31 +698,27 @@
         if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
             window.AdaptiveLearning.recordAttempt('listening', getActiveLevel(), {
                 id: item.id,
-                prompt: item.question,
-                subPrompt: `🎧 ${item.category} (${getActiveLevel()}) · ${item.situation}`,
-                audio: item.lines,
+                prompt: `${item.setTitle} – Frage ${item.qNum}`,
+                subPrompt: `🎧 JapaneseTest4You JLPT ${getActiveLevel()}`,
+                audioUrl: item.audioUrl,
+                imageUrl: item.imageUrl,
                 options: item.options,
                 answer: item.correct,
-                explanation: item.explanation,
+                explanation: `Offizielle Lösung: ${item.correct} (Quelle: JapaneseTest4You)`,
                 task: {
-                    prompt: item.question,
-                    subPrompt: `🎧 ${item.category} (${getActiveLevel()}) · ${item.situation}`,
-                    audio: item.lines,
+                    prompt: `${item.setTitle} – Frage ${item.qNum}`,
+                    subPrompt: `🎧 Höre dir die Original-Aufnahme (JLPT ${getActiveLevel()}) an und wähle die richtige Antwort.`,
+                    audioUrl: item.audioUrl,
+                    imageUrl: item.imageUrl,
+                    transcriptPdf: item.transcriptPdf,
+                    sourceUrl: item.sourceUrl,
                     options: item.options,
                     correct: item.correct,
-                    explanation: item.explanation,
-                    transcript: item.lines.map(l => `${l.speaker}: ${l.text}`).join(' / ')
+                    explanation: `Offizielle Lösung: ${item.correct}. Quelle: JapaneseTest4You (${item.setTitle}).`
                 }
             }, isCorrect);
-        }
-
-        // Reveal transcript & explanation automatically after answering
-        listenState.showTranscript = true;
-        const tBox = document.getElementById('hoeren-transcript-box');
-        if (tBox) {
-            tBox.classList.remove('hidden');
-            if (item.translation && !tBox.innerHTML.includes('Übersetzung:')) {
-                tBox.innerHTML += `<div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-color); font-size:12.5px; color:var(--text-light);"><b>Übersetzung:</b> ${escapeHtml(item.translation)}</div>`;
+            if (typeof window.AdaptiveLearning.renderCategoryBanner === 'function') {
+                window.AdaptiveLearning.renderCategoryBanner('hoeren');
             }
         }
 
@@ -814,37 +730,37 @@
             fb.style.border = `1px solid ${isCorrect ? '#86efac' : '#fca5a5'}`;
             fb.innerHTML = `
                 <div style="font-weight:800; margin-bottom:4px;">${isCorrect ? '✓ Richtig verstanden!' : '✕ Nicht ganz – wird im adaptiven Fehler-Repeat gespeichert.'}</div>
-                ${!isCorrect ? `<div>Richtige Antwort: <b>${escapeHtml(item.correct)}</b></div>` : ''}
-                ${item.explanation ? `<div style="margin-top:4px;">${escapeHtml(item.explanation)}</div>` : ''}
+                ${!isCorrect ? `<div>Offizielle Lösung: <b>${escapeHtml(item.correct)}</b></div>` : ''}
+                <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
+                        📄 Transkript-PDF ansehen ↗
+                    </a>
+                    <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:12px;">
+                        🌐 Auf JapaneseTest4You öffnen ↗
+                    </a>
+                </div>
             `;
         }
     }
 
     function nextExercise() {
         stopAudio();
-        if (!listenState.dynamicPool.length) return;
-        listenState.currentIndex = (listenState.currentIndex + 1) % listenState.dynamicPool.length;
+        if (!listenState.pool.length) return;
+        listenState.currentIndex = (listenState.currentIndex + 1) % listenState.pool.length;
         listenState.answered = false;
-        listenState.showTranscript = false;
         renderListeningTab(false);
     }
 
     function prevExercise() {
         stopAudio();
-        if (!listenState.dynamicPool.length) return;
-        listenState.currentIndex = (listenState.currentIndex - 1 + listenState.dynamicPool.length) % listenState.dynamicPool.length;
+        if (!listenState.pool.length) return;
+        listenState.currentIndex = (listenState.currentIndex - 1 + listenState.pool.length) % listenState.pool.length;
         listenState.answered = false;
-        listenState.showTranscript = false;
         renderListeningTab(false);
     }
 
-    function reshuffleExercises() {
-        stopAudio();
-        renderListeningTab(true);
-    }
-
     // =========================================================================
-    // 5. EMBEDDED MINI LISTENING WIDGET FOR THE LERN-HUB STARTPAGE
+    // 6. EMBEDDED MINI LISTENING WIDGET FOR THE LERN-HUB STARTPAGE
     // =========================================================================
     let miniCurrentItem = null;
     let miniAnswered = false;
@@ -853,10 +769,9 @@
         const el = document.getElementById(containerId);
         if (!el) return;
         const lvl = LEVELS.includes(level) ? level : getActiveLevel();
-        const bank = LISTENING_BANK[lvl] || LISTENING_BANK.N5;
-        if (!miniCurrentItem || miniCurrentItem._lvl !== lvl) {
-            const pick = bank[Math.floor(Math.random() * bank.length)];
-            miniCurrentItem = { ...pick, _lvl: lvl, options: shuffle(pick.options) };
+        const all = getAllQuestionsForLevel(lvl);
+        if (!miniCurrentItem || miniCurrentItem.level !== lvl) {
+            miniCurrentItem = all[Math.floor(Math.random() * all.length)];
             miniAnswered = false;
         }
 
@@ -864,30 +779,36 @@
         el.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                 <div>
-                    <div style="font-weight:800; font-size:15px; color:var(--primary-dark);">🎧 ${escapeHtml(item.category)} (${lvl})</div>
-                    <div style="font-size:12.5px; color:var(--text-light);">${escapeHtml(item.situation)}</div>
+                    <div style="font-weight:800; font-size:15px; color:var(--primary-dark);">🎧 ${escapeHtml(item.setTitle)} · Frage ${item.qNum}</div>
+                    <div style="font-size:12px; color:var(--text-light);">Echtes MP3-Audio von <a href="https://japanesetest4you.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-pink); font-weight:700;">JapaneseTest4You</a> (kein Sprach-Client nötig)</div>
                 </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button class="btn-stroke-ctl active" onclick="window.ListeningModule.playMini(1.0)">🔊 Anhören</button>
-                    <button class="btn-stroke-ctl" onclick="window.ListeningModule.playMini(0.75)">🐢 Langsam</button>
-                    <button class="btn-stroke-ctl" onclick="switchTab('hoeren')">Alle Übungen →</button>
-                </div>
+                <button class="btn-stroke-ctl" onclick="switchTab('hoeren')">Alle ${all.length} Übungen →</button>
             </div>
-            <div id="mini-listen-status" style="font-size:12px; color:var(--text-light); margin-bottom:10px;"></div>
-            <div style="font-weight:700; font-size:14.5px; color:var(--primary-dark); margin-bottom:10px;">❓ ${escapeHtml(item.question)}</div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                <audio id="jt4y-mini-audio" class="jt4y-audio-el" controls preload="none" referrerpolicy="no-referrer"
+                       src="${escapeHtml(item.audioUrl)}"
+                       style="flex:1; min-width:200px; height:38px;">
+                </audio>
+                <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none; font-size:11.5px;">📄 PDF</a>
+            </div>
+
+            ${item.imageUrl ? `
+                <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:8px; text-align:center; margin-bottom:10px;">
+                    <img src="${escapeHtml(item.imageUrl)}" alt="Listening Frage ${item.qNum}" referrerpolicy="no-referrer"
+                         style="max-width:100%; max-height:220px; height:auto; border-radius:6px;" />
+                </div>
+            ` : ''}
+
             <div class="adaptive-options-grid" id="mini-listen-options">
                 ${item.options.map((opt, idx) => `
-                    <button class="adaptive-opt-btn" style="padding:10px 12px; font-size:13.5px;" onclick="window.ListeningModule.answerMini(${idx})">${escapeHtml(opt)}</button>
+                    <button class="adaptive-opt-btn" style="padding:10px 12px; font-size:13.5px;" onclick="window.ListeningModule.answerMini(${idx})">
+                        ${opt.length <= 2 ? `Antwort ${escapeHtml(opt)}` : escapeHtml(opt)}
+                    </button>
                 `).join('')}
             </div>
             <div id="mini-listen-feedback" class="hidden" style="margin-top:10px; padding:10px 12px; border-radius:10px; font-size:12.5px;"></div>
         `;
-    }
-
-    function playMini(rate) {
-        if (!miniCurrentItem) return;
-        const statusEl = document.getElementById('mini-listen-status');
-        speakListening(miniCurrentItem.lines, { rate: rate || 1.0, statusEl });
     }
 
     function answerMini(optIdx) {
@@ -913,14 +834,26 @@
         }
 
         if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
-            window.AdaptiveLearning.recordAttempt('listening', item._lvl, {
+            window.AdaptiveLearning.recordAttempt('listening', item.level, {
                 id: item.id,
-                prompt: item.question,
-                subPrompt: `🎧 ${item.category} (${item._lvl})`,
-                audio: item.lines,
+                prompt: `${item.setTitle} – Frage ${item.qNum}`,
+                subPrompt: `🎧 JapaneseTest4You JLPT ${item.level}`,
+                audioUrl: item.audioUrl,
+                imageUrl: item.imageUrl,
                 options: item.options,
                 answer: item.correct,
-                explanation: item.explanation
+                explanation: `Offizielle Lösung: ${item.correct} (JapaneseTest4You)`,
+                task: {
+                    prompt: `${item.setTitle} – Frage ${item.qNum}`,
+                    subPrompt: `🎧 Höre dir die Original-Aufnahme (JLPT ${item.level}) an und wähle die richtige Antwort.`,
+                    audioUrl: item.audioUrl,
+                    imageUrl: item.imageUrl,
+                    transcriptPdf: item.transcriptPdf,
+                    sourceUrl: item.sourceUrl,
+                    options: item.options,
+                    correct: item.correct,
+                    explanation: `Offizielle Lösung: ${item.correct} (Quelle: JapaneseTest4You).`
+                }
             }, isCorrect);
         }
 
@@ -931,9 +864,9 @@
             fb.style.color = isCorrect ? '#166534' : '#991b1b';
             fb.innerHTML = `
                 <b>${isCorrect ? '✓ Richtig!' : '✕ Falsch – Richtig: ' + escapeHtml(item.correct)}</b>
-                <div style="margin-top:3px;">${escapeHtml(item.explanation)}</div>
-                <div style="margin-top:6px;">
+                <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                     <button class="btn-stroke-ctl" style="padding:4px 10px; font-size:11.5px;" onclick="window.ListeningModule.nextMini()">Nächste Hör-Übung →</button>
+                    <a href="${escapeHtml(item.transcriptPdf)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; color:inherit; text-decoration:underline;">Transkript-PDF ↗</a>
                 </div>
             `;
         }
@@ -942,28 +875,29 @@
     function nextMini() {
         stopAudio();
         const lvl = getActiveLevel();
-        const bank = LISTENING_BANK[lvl] || LISTENING_BANK.N5;
-        const others = bank.filter(b => !miniCurrentItem || b.id !== miniCurrentItem.id);
-        const pick = (others.length ? others : bank)[Math.floor(Math.random() * (others.length || bank.length))];
-        miniCurrentItem = { ...pick, _lvl: lvl, options: shuffle(pick.options) };
+        const all = getAllQuestionsForLevel(lvl);
+        const others = all.filter(b => !miniCurrentItem || b.id !== miniCurrentItem.id);
+        miniCurrentItem = (others.length ? others : all)[Math.floor(Math.random() * (others.length || all.length))];
         miniAnswered = false;
         renderMiniWidget('lernhub-listening-widget', lvl);
     }
 
     window.ListeningModule = {
+        JT4Y_CATEGORY_URLS,
+        JT4Y_EXERCISES,
         renderListeningTab,
         renderMiniWidget,
         getLevelExerciseCount,
+        getAllQuestionsForLevel,
         getRandomListeningTask,
         setMode,
+        selectSet,
+        jumpTo,
         setRate,
-        toggleTranscript,
         playCurrent,
         answer: answerCurrent,
         next: nextExercise,
         prev: prevExercise,
-        reshuffle: reshuffleExercises,
-        playMini,
         answerMini,
         nextMini
     };

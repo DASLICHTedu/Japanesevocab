@@ -3214,6 +3214,9 @@
         if (renderFunctions[activeTabId]) {
             renderFunctions[activeTabId]();
         }
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.renderCategoryBanner === 'function') {
+            window.AdaptiveLearning.renderCategoryBanner(activeTabId);
+        }
     }
 
     // --- NEUE FUNKTIONEN FÜR LEVEL-AUSWAHL-MODAL ---
@@ -3506,7 +3509,8 @@
 
     function startAlltagLesson(elOrCat, maybeCat) {
         const cat = typeof elOrCat === 'string' ? elOrCat : maybeCat;
-        startLearning(-1, window.everydayVocabData[cat]);
+        const tagged = (window.everydayVocabData[cat] || []).map(w => ({ ...w, _adaptiveTopic: 'alltag', _alltagCat: cat }));
+        startLearning(-1, tagged);
     }
 
     function updateUILanguage() {
@@ -25708,8 +25712,9 @@
             addXP(2);
         }
         if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
-            window.AdaptiveLearning.recordAttempt('vocab', state.level, {
-                id: word.kana,
+            const targetTopic = word._adaptiveTopic === 'alltag' ? 'alltag' : 'vocab';
+            window.AdaptiveLearning.recordAttempt(targetTopic, state.level, {
+                id: targetTopic === 'alltag' ? `alltag-${word.kana}` : word.kana,
                 prompt: word.kanji && word.kanji !== word.kana ? `${word.kanji} (${word.kana})` : word.kana,
                 answer: word.de,
                 audio: word.kana
@@ -25900,6 +25905,9 @@
         if (tabId === 'kanji') renderKanjiBlocks();
         if (tabId === 'stats') renderStats();
         if (tabId === 'kana') switchKanaHubView('duo');
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.renderCategoryBanner === 'function') {
+            window.AdaptiveLearning.renderCategoryBanner(tabId);
+        }
     }
     window.switchTab = switchTab;
 
@@ -28503,7 +28511,15 @@
     }
 
     function selectDuoChoice(selected, correct, btn) {
-        if (selected === correct) {
+        const isCorrect = selected === correct;
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
+            window.AdaptiveLearning.recordAttempt('kana', state.level, {
+                id: `kana-${correct}`,
+                prompt: String(correct),
+                answer: String(correct)
+            }, isCorrect);
+        }
+        if (isCorrect) {
             playSound('correct');
             btn.classList.add('correct');
             speak(selected);
@@ -29527,6 +29543,13 @@
             playSound('wrong');
             appendSenseiMessage('tutor', `❌ Fast! 「${word.kanji || word.kana}」 (${word.kana}) bedeutet <b>${word.de}</b> (Wortart: ${word.type}). Merk es dir gut!`);
         }
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
+            window.AdaptiveLearning.recordAttempt('vocab', state.level, {
+                id: word.kana,
+                prompt: word.kanji || word.kana,
+                answer: word.de
+            }, choice === answer);
+        }
     }
     window.answerSenseiChatQuiz = answerSenseiChatQuiz;
 
@@ -30523,6 +30546,22 @@
             if (q.wordRef) updateWordSRS(q.wordRef, false);
             fb.innerHTML = `<b style="color:var(--accent-pink);">✕ Nicht ganz! Richtige Antwort: „${q.correct}“</b><br>${active.avatar} <b>${active.name}:</b> ${q.explanation}`;
         }
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
+            const catStr = String(q.tag || modularTestState.category || 'vocab').toLowerCase();
+            const mTopic = catStr.includes('kanji') ? 'kanji'
+                : (catStr.includes('partikel') || catStr.includes('particle')) ? 'particles'
+                : (catStr.includes('gramm') || catStr.includes('konjug') || catStr.includes('verb')) ? 'grammar'
+                : catStr.includes('kana') ? 'kana'
+                : catStr.includes('les') ? 'reading'
+                : 'vocab';
+            window.AdaptiveLearning.recordAttempt(mTopic, modularTestState.level || state.level, {
+                id: `mod-${mTopic}-${String(q.prompt || q.correct).slice(0, 32)}`,
+                prompt: q.prompt,
+                answer: q.correct,
+                options: q.options || null,
+                explanation: q.explanation || ''
+            }, isCorrect);
+        }
         document.getElementById('mod-test-next-btn').classList.remove('hidden');
     }
     window.submitModularMcAnswer = submitModularMcAnswer;
@@ -30563,6 +30602,21 @@
             playSound('wrong');
             if (q.wordRef) updateWordSRS(q.wordRef, false);
             fb.innerHTML = `<b style="color:var(--accent-pink);">✕ Falsch. Richtige Lösung: „${q.correct}“</b><br>${active.avatar} <b>${active.name}:</b> ${q.explanation}`;
+        }
+        if (window.AdaptiveLearning && typeof window.AdaptiveLearning.recordAttempt === 'function') {
+            const catStr = String(q.tag || modularTestState.category || 'vocab').toLowerCase();
+            const mTopic = catStr.includes('kanji') ? 'kanji'
+                : (catStr.includes('partikel') || catStr.includes('particle')) ? 'particles'
+                : (catStr.includes('gramm') || catStr.includes('konjug') || catStr.includes('verb')) ? 'grammar'
+                : catStr.includes('kana') ? 'kana'
+                : catStr.includes('les') ? 'reading'
+                : 'vocab';
+            window.AdaptiveLearning.recordAttempt(mTopic, modularTestState.level || state.level, {
+                id: `modw-${mTopic}-${String(q.prompt || q.correct).slice(0, 32)}`,
+                prompt: q.prompt,
+                answer: q.correct,
+                explanation: q.explanation || ''
+            }, isCorrect);
         }
         document.getElementById('mod-test-next-btn').classList.remove('hidden');
     }

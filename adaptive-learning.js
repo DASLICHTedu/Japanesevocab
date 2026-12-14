@@ -20,9 +20,31 @@
         particles: { id: 'particles', label: 'Partikel',  icon: '🧩', color: '#ec4899', targetTab: 'grammatik' },
         grammar:   { id: 'grammar',   label: 'Grammatik', icon: '📐', color: '#f59e0b', targetTab: 'grammatik' },
         reading:   { id: 'reading',   label: 'Lesen',     icon: '📖', color: '#10b981', targetTab: 'lesen' },
-        listening: { id: 'listening', label: 'Hören',     icon: '🎧', color: '#06b6d4', targetTab: 'hoeren' }
+        listening: { id: 'listening', label: 'Hören',     icon: '🎧', color: '#06b6d4', targetTab: 'hoeren' },
+        kana:      { id: 'kana',      label: 'Kana',      icon: 'あア', color: '#f43f5e', targetTab: 'kana' },
+        alltag:    { id: 'alltag',    label: 'Alltag',    icon: '🗾', color: '#14b8a6', targetTab: 'alltag' }
     };
     const TOPIC_IDS = Object.keys(TOPICS);
+
+    const KANA_ADAPTIVE_BANK = [
+        { c: 'あ', r: 'a', t: 'Hiragana' }, { c: 'い', r: 'i', t: 'Hiragana' }, { c: 'う', r: 'u', t: 'Hiragana' }, { c: 'え', r: 'e', t: 'Hiragana' }, { c: 'お', r: 'o', t: 'Hiragana' },
+        { c: 'か', r: 'ka', t: 'Hiragana' }, { c: 'き', r: 'ki', t: 'Hiragana' }, { c: 'く', r: 'ku', t: 'Hiragana' }, { c: 'け', r: 'ke', t: 'Hiragana' }, { c: 'こ', r: 'ko', t: 'Hiragana' },
+        { c: 'さ', r: 'sa', t: 'Hiragana' }, { c: 'し', r: 'shi', t: 'Hiragana' }, { c: 'す', r: 'su', t: 'Hiragana' }, { c: 'せ', r: 'se', t: 'Hiragana' }, { c: 'そ', r: 'so', t: 'Hiragana' },
+        { c: 'た', r: 'ta', t: 'Hiragana' }, { c: 'ち', r: 'chi', t: 'Hiragana' }, { c: 'つ', r: 'tsu', t: 'Hiragana' }, { c: 'て', r: 'te', t: 'Hiragana' }, { c: 'と', r: 'to', t: 'Hiragana' },
+        { c: 'な', r: 'na', t: 'Hiragana' }, { c: 'に', r: 'ni', t: 'Hiragana' }, { c: 'ぬ', r: 'nu', t: 'Hiragana' }, { c: 'ね', r: 'ne', t: 'Hiragana' }, { c: 'の', r: 'no', t: 'Hiragana' },
+        { c: 'は', r: 'ha', t: 'Hiragana' }, { c: 'ひ', r: 'hi', t: 'Hiragana' }, { c: 'ふ', r: 'fu', t: 'Hiragana' }, { c: 'へ', r: 'he', t: 'Hiragana' }, { c: 'ほ', r: 'ho', t: 'Hiragana' },
+        { c: 'ま', r: 'ma', t: 'Hiragana' }, { c: 'み', r: 'mi', t: 'Hiragana' }, { c: 'む', r: 'mu', t: 'Hiragana' }, { c: 'め', r: 'me', t: 'Hiragana' }, { c: 'も', r: 'mo', t: 'Hiragana' },
+        { c: 'ら', r: 'ra', t: 'Hiragana' }, { c: 'り', r: 'ri', t: 'Hiragana' }, { c: 'る', r: 'ru', t: 'Hiragana' }, { c: 'れ', r: 're', t: 'Hiragana' }, { c: 'ろ', r: 'ro', t: 'Hiragana' },
+        { c: 'わ', r: 'wa', t: 'Hiragana' }, { c: 'を', r: 'wo', t: 'Hiragana' }, { c: 'ん', r: 'n', t: 'Hiragana' },
+        { c: 'ア', r: 'a', t: 'Katakana' }, { c: 'イ', r: 'i', t: 'Katakana' }, { c: 'ウ', r: 'u', t: 'Katakana' }, { c: 'エ', r: 'e', t: 'Katakana' }, { c: 'オ', r: 'o', t: 'Katakana' },
+        { c: 'カ', r: 'ka', t: 'Katakana' }, { c: 'キ', r: 'ki', t: 'Katakana' }, { c: 'ク', r: 'ku', t: 'Katakana' }, { c: 'ケ', r: 'ke', t: 'Katakana' }, { c: 'コ', r: 'ko', t: 'Katakana' },
+        { c: 'サ', r: 'sa', t: 'Katakana' }, { c: 'シ', r: 'shi', t: 'Katakana' }, { c: 'ス', r: 'su', t: 'Katakana' }, { c: 'セ', r: 'se', t: 'Katakana' }, { c: 'ソ', r: 'so', t: 'Katakana' },
+        { c: 'タ', r: 'ta', t: 'Katakana' }, { c: 'チ', r: 'chi', t: 'Katakana' }, { c: 'ツ', r: 'tsu', t: 'Katakana' }, { c: 'テ', r: 'te', t: 'Katakana' }, { c: 'ト', r: 'to', t: 'Katakana' },
+        { c: 'ナ', r: 'na', t: 'Katakana' }, { c: 'ニ', r: 'ni', t: 'Katakana' }, { c: 'ヌ', r: 'nu', t: 'Katakana' }, { c: 'ネ', r: 'ne', t: 'Katakana' }, { c: 'ノ', r: 'no', t: 'Katakana' },
+        { c: 'マ', r: 'ma', t: 'Katakana' }, { c: 'ミ', r: 'mi', t: 'Katakana' }, { c: 'ム', r: 'mu', t: 'Katakana' }, { c: 'メ', r: 'me', t: 'Katakana' }, { c: 'モ', r: 'mo', t: 'Katakana' },
+        { c: 'ラ', r: 'ra', t: 'Katakana' }, { c: 'リ', r: 'ri', t: 'Katakana' }, { c: 'ル', r: 'ru', t: 'Katakana' }, { c: 'レ', r: 're', t: 'Katakana' }, { c: 'ロ', r: 'ro', t: 'Katakana' },
+        { c: 'ワ', r: 'wa', t: 'Katakana' }, { c: 'ン', r: 'n', t: 'Katakana' }
+    ];
 
     const PARTICLE_REGEX = /(は|が|を|に|で|へ|と|も|の|から|まで|より|や|か|よ|ね|Partikel|particle|助詞)/i;
 
@@ -722,6 +744,47 @@
             if (lTask) return lTask;
         }
 
+        if (topic === 'kana') {
+            const candidates = KANA_ADAPTIVE_BANK.filter(k => !usedIds.has(`kana-${k.c}`));
+            const pick = (candidates.length ? candidates : KANA_ADAPTIVE_BANK)[Math.floor(Math.random() * (candidates.length || KANA_ADAPTIVE_BANK.length))];
+            const distractors = shuffle(KANA_ADAPTIVE_BANK.filter(k => k.r !== pick.r)).slice(0, 3).map(k => k.r);
+            return {
+                id: `kana-${pick.c}`,
+                topic: 'kana',
+                prompt: pick.c,
+                subPrompt: `${pick.t} – Wie wird dieses Zeichen gelesen (Romaji)?`,
+                audio: pick.c,
+                options: shuffle([pick.r, ...distractors]),
+                correct: pick.r,
+                explanation: `${pick.c} (${pick.t}) wird als „${pick.r}“ gelesen.`
+            };
+        }
+
+        if (topic === 'alltag') {
+            const ev = window.everydayVocabData || {};
+            const allEv = [];
+            Object.entries(ev).forEach(([cat, arr]) => {
+                (arr || []).forEach(item => {
+                    if (item && item.kana && item.de) allEv.push({ ...item, cat });
+                });
+            });
+            if (allEv.length >= 4) {
+                const candidates = allEv.filter(v => !usedIds.has(`alltag-${v.kana}`));
+                const pick = (candidates.length ? candidates : allEv)[Math.floor(Math.random() * (candidates.length || allEv.length))];
+                const distractors = shuffle(allEv.filter(v => v.de !== pick.de)).slice(0, 3).map(v => v.de);
+                return {
+                    id: `alltag-${pick.kana}`,
+                    topic: 'alltag',
+                    prompt: pick.kanji && pick.kanji !== pick.kana ? `${pick.kanji} (${pick.kana})` : pick.kana,
+                    subPrompt: `🗾 Alltag (${pick.cat}) – Was bedeutet dieser Ausdruck?`,
+                    audio: pick.kana,
+                    options: shuffle([pick.de, ...distractors]),
+                    correct: pick.de,
+                    explanation: `${pick.kanji || pick.kana} (${pick.kana}) = ${pick.de} (${pick.cat})`
+                };
+            }
+        }
+
         // Default fallback: vocab
         const vPool = (window.vocabData && window.vocabData[lvl]) || [];
         if (vPool.length >= 4) {
@@ -856,6 +919,8 @@
         if (window.ListeningAudio) window.ListeningAudio.stop();
         activeSession = null;
         renderLernHub();
+        const activeTabId = document.querySelector('.tab.active')?.id.replace('tab-', '');
+        if (activeTabId) renderCategoryBanner(activeTabId);
     }
 
     function renderSessionQuestion() {
@@ -891,14 +956,31 @@
             <div class="adaptive-q-card">
                 <div style="font-size:13px; color:var(--text-light); font-weight:600; margin-bottom:10px;">${escapeHtml(q.subPrompt || '')}</div>
                 ${isListeningTask ? `
-                    <div style="margin:12px 0;">
-                        <button class="duo-audio-btn" style="width:68px; height:68px; font-size:28px; margin-bottom:10px;" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">🔊</button>
-                        <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;">
-                            <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(0.75)">🐢 Langsam</button>
-                            <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">▶️ Normal</button>
-                        </div>
-                        <div id="adaptive-audio-status" style="font-size:12px; color:var(--text-light);"></div>
-                        <div style="font-size:16px; font-weight:700; color:var(--primary-dark); margin-top:8px;">${escapeHtml(q.prompt || '')}</div>
+                    <div style="margin:10px 0;">
+                        <div style="font-size:15.5px; font-weight:800; color:var(--primary-dark); margin-bottom:10px;">${escapeHtml(q.prompt || '')}</div>
+                        ${q.audioUrl ? `
+                            <div style="margin-bottom:10px;">
+                                <audio id="adaptive-jt4y-audio" class="jt4y-audio-el" controls preload="none" referrerpolicy="no-referrer"
+                                       src="${escapeHtml(q.audioUrl)}"
+                                       style="width:100%; max-width:420px; height:40px; border-radius:10px;">
+                                </audio>
+                                <div style="display:flex; justify-content:center; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(0.75)">🐢 0.75x</button>
+                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">▶️ 1.0x</button>
+                                    <button class="btn-stroke-ctl" onclick="window.AdaptiveLearning.playCurrentAudio(1.15)">⚡ 1.15x</button>
+                                    ${q.transcriptPdf ? `<a href="${escapeHtml(q.transcriptPdf)}" target="_blank" rel="noopener noreferrer" class="btn-stroke-ctl" style="text-decoration:none;">📄 PDF</a>` : ''}
+                                </div>
+                            </div>
+                        ` : `
+                            <button class="duo-audio-btn" style="width:68px; height:68px; font-size:28px; margin-bottom:10px;" onclick="window.AdaptiveLearning.playCurrentAudio(1.0)">🔊</button>
+                        `}
+                        ${q.imageUrl ? `
+                            <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:8px; margin:10px auto; text-align:center;">
+                                <img src="${escapeHtml(q.imageUrl)}" alt="Listening Aufgabe" referrerpolicy="no-referrer"
+                                     style="max-width:100%; max-height:240px; height:auto; border-radius:6px;" />
+                            </div>
+                        ` : ''}
+                        <div id="adaptive-audio-status" style="font-size:11.5px; color:var(--text-light);">Audio: JapaneseTest4You</div>
                     </div>
                 ` : `
                     <div style="font-size:${(q.prompt || '').length <= 3 ? '46px' : '22px'}; font-weight:800; color:var(--primary-dark); line-height:1.45; margin:8px 0;">
@@ -910,7 +992,7 @@
 
             <div class="adaptive-options-grid" id="adaptive-options">
                 ${(q.options || []).map((opt, i) => `
-                    <button class="adaptive-opt-btn" onclick="window.AdaptiveLearning.answer(${i})">${escapeHtml(opt)}</button>
+                    <button class="adaptive-opt-btn" onclick="window.AdaptiveLearning.answer(${i})">${opt.length <= 2 && isListeningTask ? `Antwort ${escapeHtml(opt)}` : escapeHtml(opt)}</button>
                 `).join('')}
             </div>
 
@@ -920,7 +1002,7 @@
             </div>
         `;
 
-        if (isListeningTask && q.audio) {
+        if (isListeningTask && q.audio && !q.audioUrl) {
             setTimeout(() => playCurrentAudio(1.0), 250);
         }
     }
@@ -928,8 +1010,13 @@
     function playCurrentAudio(rate) {
         if (!activeSession) return;
         const q = activeSession.queue[activeSession.index];
-        if (!q || !q.audio) return;
+        if (!q) return;
         const statusEl = document.getElementById('adaptive-audio-status');
+        if (q.audioUrl && window.ListeningAudio && typeof window.ListeningAudio.playAudioElement === 'function') {
+            window.ListeningAudio.playAudioElement('adaptive-jt4y-audio', rate || 1.0, statusEl);
+            return;
+        }
+        if (!q.audio) return;
         if (window.ListeningAudio) {
             window.ListeningAudio.speak(q.audio, { rate: rate || 1.0, statusEl });
         } else if (typeof window.speak === 'function') {
@@ -973,6 +1060,8 @@
             prompt: q.prompt,
             subPrompt: q.subPrompt,
             audio: q.audio,
+            audioUrl: q.audioUrl,
+            imageUrl: q.imageUrl,
             options: q.options,
             answer: q.correct,
             explanation: q.explanation,
@@ -982,6 +1071,10 @@
                 promptHtml: q.promptHtml || '',
                 subPrompt: q.subPrompt || '',
                 audio: q.audio || '',
+                audioUrl: q.audioUrl || '',
+                imageUrl: q.imageUrl || '',
+                transcriptPdf: q.transcriptPdf || '',
+                sourceUrl: q.sourceUrl || '',
                 options: q.options,
                 correct: q.correct,
                 explanation: q.explanation || ''
@@ -1300,6 +1393,13 @@
                     <div class="hub-topic-meta">Probetests (${level})</div>
                 </div>
             </div>
+
+            <!-- 8. CREDITS FOOTER -->
+            <div class="hub-card" style="margin-top:22px; padding:14px 18px; background:var(--subtle-bg); font-size:12px; color:var(--text-light); line-height:1.55;">
+                <b style="color:var(--primary-dark);">🙏 Credits:</b>
+                JLPT-Hörverständnis-Audios (N5–N1), Illustrationen &amp; Transkript-PDFs stammen von
+                <a href="https://japanesetest4you.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-pink); font-weight:700; text-decoration:underline;">JapaneseTest4You (japanesetest4you.com)</a>.
+            </div>
         `;
 
         // Render embedded listening widget inside Lern-Hub
@@ -1309,6 +1409,129 @@
 
         // Also update adaptive banner in view-pfad if present
         renderPathAdaptiveBanner(level, dynamicPath);
+    }
+
+    // =========================================================================
+    // UNIVERSAL ADAPTIVE BANNER FOR EVERY CATEGORY VIEW
+    // =========================================================================
+    const TAB_TO_TOPIC_CONFIG = {
+        'lernen':      { topic: 'vocab',     title: 'Adaptives Vokabel-Training',  desc: 'Fehlerhafte Vokabeln werden automatisch häufiger abgefragt, sichere seltener.' },
+        'hoeren':      { topic: 'listening', title: 'Adaptives Hörverständnis',    desc: 'Wiederholt verpasste JapaneseTest4You Audio-Fragen gezielt mit Original-MP3.' },
+        'lesen':       { topic: 'reading',   title: 'Adaptives Lesetraining',      desc: 'Satzverständnis-Übungen angepasst an deine Lese-Trefferquote.' },
+        'kanji':       { topic: 'kanji',     title: 'Adaptives Kanji-Training',    desc: 'Erkennt unsichere Kanji automatisch und streut sie öfter ein.' },
+        'grammatik':   { topic: 'grammar',   title: 'Adaptives Grammatik- & Partikel-Training', desc: 'Kombiniert Grammatik-Regeln und gezielte Partikel-Drills nach Schwäche.', extraTopic: 'particles' },
+        'kana':        { topic: 'kana',      title: 'Adaptives Kana-Training',     desc: 'Hiragana & Katakana gezielt nach Fehlerquote und Sicherheit üben.' },
+        'alltag':      { topic: 'alltag',    title: 'Adaptives Alltag-Training',   desc: 'Alltagsausdrücke & Situationen adaptiv festigen.' },
+        'liste':       { topic: 'vocab',     title: 'Adaptiver Wortschatz-Fokus',  desc: 'Trainiere direkt die Problem-Vokabeln aus deiner Liste.' },
+        'reach':       { topic: null,        title: 'Adaptiver JLPT-Reach Fokus',  desc: 'Stärke automatisch deine schwächste JLPT-Säule für maximale Prüfungsreife.' },
+        'sensei':      { topic: null,        title: 'Adaptiver Sensei-Fokus',      desc: 'Starte ein adaptives Training für deine aktuell erkannte Schwäche.' },
+        'test':        { topic: null,        title: 'Adaptiver Test- & Fehler-Mix', desc: 'Dynamische Fragenauswahl: Schwächen öfter, starke Themen seltener.' },
+        'stats':       { topic: null,        title: 'Adaptives Stärken- & Schwächen-Profil', desc: 'Live-Auswertung aller 8 Lernkategorien für dein aktuelles JLPT-Level.', isStatsSummary: true },
+        'test-center': { topic: null,        title: 'Adaptive Prüfungsreife-Vorbereitung', desc: 'Schließe deine größten Lücken vor dem nächsten JLPT-Probetest.' }
+    };
+
+    function renderCategoryBanner(tabId) {
+        if (!tabId || tabId === 'lernhub') return;
+        const level = getActiveLevel();
+
+        if (tabId === 'pfad') {
+            renderPathAdaptiveBanner(level, buildDynamicLearningPath(level));
+            return;
+        }
+
+        const cfg = TAB_TO_TOPIC_CONFIG[tabId];
+        if (!cfg) return;
+
+        const viewEl = document.getElementById(`view-${tabId}`);
+        if (!viewEl) return;
+
+        let banner = document.getElementById(`adaptive-banner-${tabId}`);
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.id = `adaptive-banner-${tabId}`;
+            const anchor = viewEl.querySelector('.subtitle') || viewEl.querySelector('h1') || viewEl.firstElementChild;
+            if (anchor && anchor.parentNode === viewEl && anchor.nextSibling) {
+                viewEl.insertBefore(banner, anchor.nextSibling);
+            } else {
+                viewEl.prepend(banner);
+            }
+        }
+
+        const analysis = getTopicAnalysis(level);
+        const mistakes = getMistakeItems(level);
+        const weaknesses = detectWeaknesses(level);
+        const readiness = estimateJLPTReadiness(level);
+
+        if (cfg.isStatsSummary) {
+            banner.innerHTML = `
+                <div class="hub-card" style="margin:14px 0 20px 0; padding:18px; border-left:4px solid #8b5cf6;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                        <div>
+                            <div style="font-size:11px; font-weight:800; color:#8b5cf6; text-transform:uppercase;">🧠 ADAPTIVES PROFIL · JLPT ${level} (${readiness.overallPct}% REIFE)</div>
+                            <div style="font-size:16px; font-weight:800; color:var(--primary-dark);">${escapeHtml(cfg.title)}</div>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="btn-stroke-ctl active" style="background:#8b5cf6; border-color:#8b5cf6;" onclick="window.AdaptiveLearning.startSession('adaptive')">🧠 Adaptiver Mix</button>
+                            ${mistakes.length > 0 ? `<button class="btn-stroke-ctl active" style="background:#ef4444; border-color:#ef4444;" onclick="window.AdaptiveLearning.startSession('mistakes')">🔁 ${mistakes.length} Fehler</button>` : ''}
+                        </div>
+                    </div>
+                    <div class="hub-weakness-grid">
+                        ${analysis.map(a => {
+                            const accText = a.accuracy !== null ? `${a.accuracy}%` : 'Neu';
+                            return `
+                                <div class="hub-weakness-row" style="padding:8px 10px;">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12.5px;">
+                                        <b>${a.icon} ${a.label}</b>
+                                        <span style="color:var(--text-light);">${accText} · ${a.statusLabel}</span>
+                                    </div>
+                                    <div style="height:5px; background:var(--subtle-bg); border-radius:4px; overflow:hidden; margin-top:5px;">
+                                        <div style="height:100%; width:${a.accuracy ?? 0}%; background:${a.status === 'weak' ? '#ef4444' : (a.status === 'strong' ? '#10b981' : a.color)};"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const topicStat = cfg.topic ? analysis.find(a => a.id === cfg.topic) : (weaknesses[0] || analysis[0]);
+        const topicMistakes = cfg.topic ? mistakes.filter(m => m.topic === cfg.topic) : mistakes;
+        const accentColor = (topicStat && topicStat.color) || '#8b5cf6';
+        const accLabel = topicStat && topicStat.accuracy !== null ? `${topicStat.accuracy}% Trefferquote` : 'Noch keine Daten';
+        const statusBadge = topicStat ? `${topicStat.statusLabel} · ${accLabel}` : `${readiness.overallPct}% Prüfungsreife`;
+
+        const primaryAction = cfg.topic
+            ? `window.AdaptiveLearning.startSession('topic', '${cfg.topic}')`
+            : (weaknesses[0] ? `window.AdaptiveLearning.startSession('topic', '${weaknesses[0].id}')` : `window.AdaptiveLearning.startSession('adaptive')`);
+        const primaryLabel = cfg.topic
+            ? `🧠 Adaptiv üben`
+            : (weaknesses[0] ? `🎯 Schwäche: ${weaknesses[0].label}` : `🧠 Adaptiver Mix`);
+
+        banner.innerHTML = `
+            <div class="hub-path-card" style="margin:12px 0 18px 0; border-left:4px solid ${accentColor}; background:var(--white);">
+                <div style="flex:1; min-width:200px;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                        <span style="font-size:11px; font-weight:800; color:${accentColor}; text-transform:uppercase;">🧠 ADAPTIVE LEARNING · JLPT ${level}</span>
+                        <span class="adaptive-pill" style="background:var(--subtle-bg); color:var(--primary-dark); font-size:11px;">${escapeHtml(statusBadge)}</span>
+                        ${topicMistakes.length > 0 ? `<span class="adaptive-pill" style="background:#fee2e2; color:#b91c1c; font-size:11px;">🔁 ${topicMistakes.length} offen</span>` : ''}
+                    </div>
+                    <div style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-bottom:2px;">${escapeHtml(cfg.title)}</div>
+                    <div style="font-size:12.5px; color:var(--text-light);">${escapeHtml(cfg.desc)}</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <button class="btn-stroke-ctl active" style="background:${accentColor}; border-color:${accentColor}; white-space:nowrap;" onclick="${primaryAction}">${primaryLabel}</button>
+                    ${cfg.extraTopic ? `<button class="btn-stroke-ctl" style="white-space:nowrap;" onclick="window.AdaptiveLearning.startSession('topic', '${cfg.extraTopic}')">🧩 Partikel-Drill</button>` : ''}
+                    ${topicMistakes.length > 0 ? `<button class="btn-stroke-ctl" style="border-color:#ef4444; color:#ef4444; white-space:nowrap;" onclick="window.AdaptiveLearning.startSession('mistakes')">🔁 Fehler (${topicMistakes.length})</button>` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderAllCategoryBanners() {
+        Object.keys(TAB_TO_TOPIC_CONFIG).forEach(renderCategoryBanner);
+        renderCategoryBanner('pfad');
     }
 
     function renderPathAdaptiveBanner(level, dynamicPath) {
@@ -1415,6 +1638,8 @@
         nextQuestion: nextSessionQuestion,
         playCurrentAudio,
         renderLernHub,
+        renderCategoryBanner,
+        renderAllCategoryBanners,
         mergeAdaptiveDataStrings,
         STORAGE_KEY
     };
